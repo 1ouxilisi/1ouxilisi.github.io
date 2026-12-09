@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>服务与报价 · 张鸿鑫</title>
+<style>
+  :root{
+    --ink:#17140f; --muted:#6f675b; --faint:#9a9184; --line:#e4dfd4; --bg:#fcfbf8;
+    --accent:#a63d1f;
+    --serif:"Noto Serif CJK SC","Songti SC",Georgia,serif;
+    --sans:"Noto Sans CJK SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#efece5}
+  body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .page{width:900px;margin:32px auto;background:var(--bg);padding:60px 72px 52px;
+        box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 48px rgba(40,32,20,.10)}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(166,61,31,.35)}
+  h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:.01em}
+
+  .hero-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .name{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.06em}
+  .name .alias{color:var(--faint);font-weight:400;font-size:15px;letter-spacing:.02em}
+  .contact{font-size:11.5px;color:var(--muted);letter-spacing:.02em;text-align:right;line-height:1.9}
+  .contact b{font-weight:500;color:var(--ink)}
+
+  h1{font-size:44px;line-height:1.2;margin:28px 0 0}
+  .lede{margin:18px 0 0;font-size:15px;line-height:2.0;color:#3d372e;max-width:680px}
+  .lede em{font-style:normal;color:var(--accent)}
+
+  .sec{margin-top:44px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+  .sec-head .num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.12em}
+  .sec-head h2{font-size:22px}
+  .sec-head .note{margin-left:auto;font-size:11px;color:var(--faint)}
+
+  .svc{padding:24px 0 22px;border-bottom:1px solid var(--line)}
+  .svc:last-child{border-bottom:none;padding-bottom:2px}
+  .svc-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .svc-head h3{font-size:20px;line-height:1.35}
+  .price{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--accent);white-space:nowrap}
+  .svc p{margin:9px 0 0;font-size:13px;line-height:1.9;color:#413a31}
+  .svc .row{margin:8px 0 0;font-size:12.5px;line-height:1.85;color:#4a4338}
+  .svc .row b{font-weight:600;color:var(--ink)}
+  .tagline{margin-top:6px;font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+
+  ul.plain{margin:16px 0 0;padding:0;list-style:none}
+  ul.plain li{position:relative;padding-left:16px;margin:9px 0;font-size:13px;line-height:1.9;color:#413a31}
+  ul.plain li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--accent)}
+  ul.no li:before{background:#b9b1a2}
+
+  .note-box{margin:20px 0 0;padding:14px 18px;background:#f5f2ea;border-left:2.5px solid var(--accent);font-size:12.5px;line-height:1.9;color:#4a4338}
+
+  .start{margin:22px 0 0;font-size:13px;line-height:2.05;color:#413a31}
+  .start b{font-weight:600}
+
+  footer{margin-top:44px;border-top:1.5px solid var(--ink);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline}
+  footer .f-l{font-family:var(--serif);font-size:14px;letter-spacing:.04em}
+  footer .f-r{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.06em}
+
+  .back{display:inline-block;margin-top:26px;font-family:var(--mono);font-size:11.5px;color:var(--muted);border-bottom:none}
+  .back:hover{color:var(--accent)}
+
+  @media screen and (max-width:760px){
+    html,body{background:var(--bg)}
+    .page{width:auto;margin:0;padding:28px 22px 34px;box-shadow:none}
+    .hero-top{flex-direction:column;gap:10px}
+    .contact{text-align:left}
+    h1{font-size:33px}
+    .lede{font-size:14px;line-height:1.9}
+    .sec{margin-top:34px}
+    .sec-head{flex-wrap:wrap;gap:8px}
+    .sec-head .note{display:none}
+    .svc-head h3{font-size:18px}
+    .price{margin-left:0}
+    footer{flex-direction:column;gap:6px;align-items:flex-start}
+  }
+  @media print{
+    html,body{background:#fff}
+    .page{width:auto;margin:0;padding:0;box-shadow:none}
+    @page{size:A4;margin:14mm 15mm}
+    .back{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero-top">
+    <div class="name">张鸿鑫 <span class="alias">/ 欧西</span></div>
+    <div class="contact">
+      <b>github.com/1ouxilisi</b>　·　云南（UTC+8）　·　全远程<br>
+      1401360873@qq.com　·　微信 ouxijunshen
+    </div>
+  </div>
+
+  <h1>服务与报价</h1>
+
+  <p class="lede">
+    一个人，加一套自己搭的 AI 工具链，交付能上线、能回归、能被复算的 LLM 系统。<br>
+    不按人天耗着算，<em>按范围和验收结果报价</em>；边界写在前面，免得后面互相为难。
+  </p>
+
+  <!-- 01 -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">01</span><h2>我接什么</h2><span class="note">四类，其余可以直接问</span></div>
+
+    <div class="svc">
+      <div class="svc-head"><h3>LLM 应用交付（RAG / Agent / MCP）</h3><span class="price">¥30,000–80,000 / 项目</span></div>
+      <p>把模型接进你的业务，而不是接一个聊天框。文档入库与切分、引用溯源、拒答阈值、工具编排、上下文预算，这些决定它能不能真用。</p>
+      <div class="row"><b>交付</b>：可运行代码 + 部署说明 + 验收用例 + 评测报告（Recall@K / MRR / P95 延迟）</div>
+      <div class="row"><b>周期</b>：3–6 周　　<b>前提</b>：你能提供真实文档与 10 条以上真实问题</div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-head"><h3>评测体系与红队</h3><span class="price">¥20,000–50,000 / 项目</span></div>
+      <p>最擅长的一类。出题、写参考答案、定评分维度、造对抗变体，正负对照一起交。只报一个"通过率 92%"的报告没有意义——我要给的是分项结论，包括对我自己不利的那些。</p>
+      <div class="row"><b>交付</b>：题集（含良性 / 对抗分组）+ 评测脚本 + 对比报告 + 复跑命令</div>
+      <div class="row"><b>周期</b>：2–4 周　　<b>规模参考</b>：95 条评测集 + 232 项回归这一档</div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-head"><h3>内容安全 / 合规判定引擎</h3><span class="price">¥50,000–120,000 / 项目</span></div>
+      <p>广告法红线、虚假宣传、诱导性话术的实时判定。规则层零依赖，LLM 层可整体关闭——模型挂了服务不能挂，6 类降级路径各有对应测试。</p>
+      <div class="row"><b>交付</b>：引擎 + 可插拔词表/规则 + 回归用例 + 性能报告（P95 / 吞吐 / 误报率）</div>
+      <div class="row"><b>周期</b>：4–8 周</div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-head"><h3>技术审计 / 第二意见</h3><span class="price">¥6,000–12,000 / 次</span></div>
+      <p>给已有的 AI 系统做一次体检：指标是不是可信、评测有没有区分度、降级路径是不是真能用、成本结构是不是合理。适合已经上线但心里没底、或者要给别人看的团队。</p>
+      <div class="row"><b>交付</b>：8–15 页报告 + 60 分钟讲解　　<b>周期</b>：5–7 个工作日</div>
+      <div class="row"><b>说明</b>：这类最便宜，也最适合先试一次合作</div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">02</span><h2>怎么算完成</h2><span class="note">验收标准写在合同里，不靠口头</span></div>
+    <ul class="plain">
+      <li><b>交付物清单逐项对照</b>，缺一项不算完成。清单在开工前定，中途加需求另算。</li>
+      <li><b>指标能在你的机器上复跑</b>：给数据、给脚本、给命令，跑不出来就是我没做完。</li>
+      <li><b>验收用例</b>：约定 N 条，通过率写进合同；不达标我改到达标，不加钱。</li>
+      <li><b>交付后 14 天</b>内缺陷修复免费，超出算新需求。</li>
+      <li><b>不承诺</b>「准确率 100%」「一定过审」这类话；能承诺的是口径可复现、结论分项、坏结果照报。</li>
+    </ul>
+    <div class="note-box">
+      一句话：你能拿着我交的东西，去跟你的老板、客户或审计解释清楚每一个数字是怎么来的。这是交付的下限。
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">03</span><h2>不接什么</h2><span class="note">先说清楚，省彼此时间</span></div>
+    <ul class="plain no">
+      <li>需要驻场、打卡、进内部周会汇报的</li>
+      <li>只要求「能跑就行」、不接受验收用例的</li>
+      <li>预算 5,000 以下的零碎改动——可以直接问，但我多半会建议你找更便宜的人</li>
+      <li>模型训练与算法研究（微调可做，训练不做）</li>
+    </ul>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">04</span><h2>怎么开始</h2><span class="note">48 小时内回一封</span></div>
+    <p class="start">
+      写三句话发我：<b>要解决什么问题</b>、<b>现在卡在哪</b>、<b>什么时候要</b>。<br>
+      我回一封，说明能不能做、多少钱、多久。做不了我会直接说，并尽量指一个人给你。<br>
+      需要的话先做一次 ¥6,000 的审计，把范围和风险摊开，再决定要不要往下走。
+    </p>
+    <p class="start" style="margin-top:18px">
+      邮件 1401360873@qq.com　·　微信 ouxijunshen　·　<a href="https://github.com/1ouxilisi">GitHub Issues</a>
+    </p>
+  </section>
+
+  <a class="back" href="./">← 回到作品集</a>
+
+  <footer>
+    <div class="f-l">张鸿鑫 · AI 应用工程师 · 只接全远程</div>
+    <div class="f-r">2026.12 · 报价基准</div>
+  </footer>
+
+</div>
+</body>
+</html>
