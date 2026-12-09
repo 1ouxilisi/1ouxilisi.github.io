@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services & Rates · Hongxin Zhang</title>
+<style>
+  :root{
+    --ink:#17140f; --muted:#6f675b; --faint:#9a9184; --line:#e4dfd4; --bg:#fcfbf8;
+    --accent:#a63d1f;
+    --serif:"Noto Serif CJK SC","Songti SC",Georgia,serif;
+    --sans:"Noto Sans CJK SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#efece5}
+  body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .page{width:900px;margin:32px auto;background:var(--bg);padding:60px 72px 52px;
+        box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 48px rgba(40,32,20,.10)}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(166,61,31,.35)}
+  h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:.01em}
+
+  .hero-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .name{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.06em}
+  .name .alias{color:var(--faint);font-weight:400;font-size:15px;letter-spacing:.02em}
+  .contact{font-size:11.5px;color:var(--muted);letter-spacing:.02em;text-align:right;line-height:1.9}
+  .contact b{font-weight:500;color:var(--ink)}
+
+  h1{font-size:44px;line-height:1.2;margin:28px 0 0}
+  .lede{margin:18px 0 0;font-size:15px;line-height:2.0;color:#3d372e;max-width:700px}
+  .lede em{font-style:normal;color:var(--accent)}
+
+  .sec{margin-top:44px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+  .sec-head .num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.12em}
+  .sec-head h2{font-size:22px}
+  .sec-head .note{margin-left:auto;font-size:11px;color:var(--faint)}
+
+  .svc{padding:24px 0 22px;border-bottom:1px solid var(--line)}
+  .svc:last-child{border-bottom:none;padding-bottom:2px}
+  .svc-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .svc-head h3{font-size:20px;line-height:1.35}
+  .price{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--accent);white-space:nowrap}
+  .svc p{margin:9px 0 0;font-size:13px;line-height:1.9;color:#413a31}
+  .svc .row{margin:8px 0 0;font-size:12.5px;line-height:1.85;color:#4a4338}
+  .svc .row b{font-weight:600;color:var(--ink)}
+
+  ul.plain{margin:16px 0 0;padding:0;list-style:none}
+  ul.plain li{position:relative;padding-left:16px;margin:9px 0;font-size:13px;line-height:1.9;color:#413a31}
+  ul.plain li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--accent)}
+  ul.no li:before{background:#b9b1a2}
+
+  .note-box{margin:20px 0 0;padding:14px 18px;background:#f5f2ea;border-left:2.5px solid var(--accent);font-size:12.5px;line-height:1.9;color:#4a4338}
+
+  .start{margin:22px 0 0;font-size:13px;line-height:2.05;color:#413a31}
+  .start b{font-weight:600}
+
+  footer{margin-top:44px;border-top:1.5px solid var(--ink);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline}
+  footer .f-l{font-family:var(--serif);font-size:14px;letter-spacing:.04em}
+  footer .f-r{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.06em}
+
+  .back{display:inline-block;margin-top:26px;font-family:var(--mono);font-size:11.5px;color:var(--muted);border-bottom:none}
+  .back:hover{color:var(--accent)}
+  .printonly{display:none}
+  .noprint{}
+
+  @media screen and (max-width:760px){
+    html,body{background:var(--bg)}
+    .page{width:auto;margin:0;padding:28px 22px 34px;box-shadow:none}
+    .hero-top{flex-direction:column;gap:10px}
+    .contact{text-align:left}
+    h1{font-size:33px}
+    .lede{font-size:14px;line-height:1.9}
+    .sec{margin-top:34px}
+    .sec-head{flex-wrap:wrap;gap:8px}
+    .sec-head .note{display:none}
+    .svc-head h3{font-size:18px}
+    .price{margin-left:0}
+    footer{flex-direction:column;gap:6px;align-items:flex-start}
+  }
+  @media print{
+    html,body{background:#fff}
+    .page{width:auto;margin:0;padding:0;box-shadow:none}
+    @page{size:A4;margin:8mm 12mm}
+    .back{display:none}
+    .noprint{display:none}
+    .printonly{display:inline;font-family:var(--mono);font-size:8px;color:#6f675b;margin:5px 0 0!important}
+    .hero-top{padding-bottom:8px}
+    .contact{font-size:9px;line-height:1.6}
+    .name{font-size:15px}.name .alias{font-size:12px}
+    h1{font-size:25px;margin-top:9px}
+    .lede{font-size:10px;line-height:1.62;margin-top:6px;max-width:none}
+    .sec{margin-top:8px}
+    .sec-head{padding-bottom:5px}
+    .sec-head .num{font-size:8.5px}
+    .sec-head h2{font-size:15px}
+    .sec-head .note{font-size:8.5px}
+    .svc{padding:5px 0 4px}
+    .svc-head h3{font-size:13.5px}
+    .price{font-size:9.4px}
+    .svc p{font-size:9.3px;line-height:1.55;margin-top:3px}
+    .svc .row{font-size:9.2px;line-height:1.58;margin-top:3px}
+    ul.plain{margin-top:8px}
+    ul.plain li{font-size:9.4px;line-height:1.55;margin:3px 0;padding-left:12px}
+    ul.plain li:before{top:7px;width:4px;height:4px}
+    .note-box{margin-top:10px;padding:8px 12px;font-size:9.5px;line-height:1.6}
+    .start{margin-top:10px;font-size:9.7px;line-height:1.7}
+    footer{margin-top:6px;padding-top:5px}
+    footer .f-l{font-size:10.5px}
+    footer .f-r{font-size:8px}
+    p{margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero-top">
+    <div class="name">Hongxin Zhang <span class="alias">/ Ouxi</span></div>
+    <div class="contact">
+      <b>github.com/1ouxilisi</b>　·　Yunnan, China (UTC+8)　·　remote only<br>
+      1401360873@qq.com　·　WeChat ouxijunshen
+    </div>
+  </div>
+
+  <h1>Services &amp; Rates</h1>
+
+  <p class="lede">
+    One engineer plus a toolchain I built myself, shipping LLM systems that run, regress, and can be re-verified.<br>
+    I quote on <em>scope and acceptance</em>, not on hours; boundaries are stated up front so neither side gets surprised.
+  </p>
+
+  <!-- 01 -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">01</span><h2>What I take on</h2><span class="note">four categories; ask about anything else</span></div>
+
+    <div class="svc">
+      <div class="svc-head"><h3>LLM application delivery (RAG / agents / MCP)</h3><span class="price">USD 4k–11k / project</span></div>
+      <p>Putting the model into the business, not into a chat box. Chunking, citation traceability, refusal thresholds, tool orchestration, context budget — the parts that decide whether it is usable.</p>
+      <div class="row"><b>Deliverables</b>: working code + deployment notes + acceptance cases + eval report (Recall@K / MRR / P95 latency)</div>
+      <div class="row"><b>Timeline</b>: 3–6 weeks　　<b>Prerequisite</b>: real documents and at least 10 real questions</div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-head"><h3>Evaluation systems &amp; red-teaming</h3><span class="price">USD 3k–7k / project</span></div>
+      <p>My strongest category. Question sets, reference answers, scoring rubrics, adversarial variants — positive and negative controls delivered together. A single "92% pass rate" tells nobody anything; I report per-category conclusions, including the ones that hurt.</p>
+      <div class="row"><b>Deliverables</b>: question set (benign / adversarial split) + harness + comparison report + reproduction commands</div>
+      <div class="row"><b>Timeline</b>: 2–4 weeks　　<b>Reference scale</b>: 95-case eval + 232 regression tests</div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-head"><h3>Content-safety / compliance engine</h3><span class="price">USD 7k–17k / project</span></div>
+      <p>Real-time judgement on advertising law, false claims and inducement wording. The rule layer has zero dependencies; the LLM layer can be switched off entirely — if the model dies the service does not. Six degradation paths, each with its own tests.</p>
+      <div class="row"><b>Deliverables</b>: engine + pluggable lexicon/rules + regression suite + performance report (P95 / throughput / false-positive rate)</div>
+      <div class="row"><b>Timeline</b>: 4–8 weeks</div>
+    </div>
+
+    <div class="svc">
+      <div class="svc-head"><h3>Technical audit / second opinion</h3><span class="price">USD 900–1,700 / engagement</span></div>
+      <p>A check-up for an LLM system already in production: are the numbers trustworthy, does the eval discriminate, do the fallbacks actually work, is the cost structure sane. For teams that shipped and are not sure, or that need to show someone else.</p>
+      <div class="row"><b>Deliverables</b>: 8–15 page report + 60-minute walkthrough　　<b>Timeline</b>: 5–7 working days</div>
+      <div class="row"><b>Note</b>: cheapest entry point, and the easiest way to try working together once</div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">02</span><h2>How "done" is defined</h2><span class="note">in the contract, not in conversation</span></div>
+    <ul class="plain">
+      <li><b>Deliverables checked line by line</b> against the list agreed before kickoff. New scope along the way is quoted separately.</li>
+      <li><b>Every metric re-runs on your machine</b>: data, scripts and commands included. If you cannot reproduce it, I have not finished.</li>
+      <li><b>Acceptance cases</b>: N cases agreed up front, pass rate written into the contract; if it fails I fix it, at no extra cost.</li>
+      <li><b>14 days of free defect fixing</b> after delivery; beyond that it is new scope.</li>
+      <li><b>No promises</b> of "100% accuracy" or "guaranteed to pass review". What I do promise: reproducible methodology, per-category conclusions, bad results reported as they are.</li>
+    </ul>
+    <div class="note-box">
+      The floor of any delivery: you can take what I hand over and explain, to your boss, your client or an auditor, exactly where every number came from.
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">03</span><h2>What I decline</h2><span class="note">stated early to save both sides time</span></div>
+    <ul class="plain no">
+      <li>On-site work, clock-in, or reporting inside your weekly internal meetings</li>
+      <li>"Just make it run", with no acceptance cases</li>
+      <li>Piecework under USD 800 — you may ask, but I will probably point you to someone cheaper</li>
+      <li>Model training and algorithm research (fine-tuning yes, training no)</li>
+    </ul>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec">
+    <div class="sec-head"><span class="num">04</span><h2>How to start</h2><span class="note">a reply within 48 hours</span></div>
+    <p class="start">
+      Send three sentences: <b>what needs solving</b>, <b>where it is stuck</b>, <b>when you need it</b>.<br>
+      I reply with whether I can do it, the price, and the timeline. If I cannot, I say so directly and point you to someone who can.<br>
+      If you prefer to de-risk first, start with a USD 900 audit; we lay out scope and risk before anything bigger.
+    </p>
+    <p class="start" style="margin-top:18px">
+      Email 1401360873@qq.com　·　WeChat ouxijunshen　·　<a href="https://github.com/1ouxilisi">GitHub Issues</a>
+    </p>
+  </section>
+
+  <p style="margin:18px 0 0"><a class="back" style="margin-top:0" href="./services-en.pdf">Download A4 one-pager (PDF)</a><span class="noprint" style="color:#cfc7b8;margin:0 10px">|</span><a class="back" style="margin-top:0" href="./services.html">中文版</a><span class="noprint" style="color:#cfc7b8;margin:0 10px">|</span><a class="back" style="margin-top:0" href="./">← Portfolio</a></p>
+  <p class="printonly" style="margin:10px 0 0">github.com/1ouxilisi　·　1ouxilisi.github.io/services-en.html</p>
+
+  <footer>
+    <div class="f-l">Hongxin Zhang · AI Application Engineer · remote only</div>
+    <div class="f-r">2026.12 · rate basis</div>
+  </footer>
+
+</div>
+</body>
+</html>

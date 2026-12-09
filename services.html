@@ -62,6 +62,8 @@
 
   .back{display:inline-block;margin-top:26px;font-family:var(--mono);font-size:11.5px;color:var(--muted);border-bottom:none}
   .back:hover{color:var(--accent)}
+  .printonly{display:none}
+  .noprint{}
 
   @media screen and (max-width:760px){
     html,body{background:var(--bg)}
@@ -82,17 +84,19 @@
     .page{width:auto;margin:0;padding:0;box-shadow:none}
     @page{size:A4;margin:8mm 12mm}
     .back{display:none}
+    .noprint{display:none}
+    .printonly{display:inline;font-family:var(--mono);font-size:8px;color:#6f675b;margin:5px 0 0!important}
     .hero-top{padding-bottom:8px}
     .contact{font-size:9px;line-height:1.6}
     .name{font-size:15px}.name .alias{font-size:12px}
     h1{font-size:27px;margin-top:11px}
     .lede{font-size:10.6px;line-height:1.72;margin-top:8px;max-width:none}
-    .sec{margin-top:11px}
+    .sec{margin-top:8px}
     .sec-head{padding-bottom:5px}
     .sec-head .num{font-size:8.5px}
     .sec-head h2{font-size:15px}
     .sec-head .note{font-size:8.5px}
-    .svc{padding:7px 0 6px}
+    .svc{padding:5px 0 4px}
     .svc-head h3{font-size:14px}
     .price{font-size:9.6px}
     .svc p{font-size:9.7px;line-height:1.6;margin-top:4px}
@@ -103,7 +107,7 @@
     ul.plain li:before{top:7px;width:4px;height:4px}
     .note-box{margin-top:10px;padding:8px 12px;font-size:9.6px;line-height:1.62}
     .start{margin-top:10px;font-size:9.8px;line-height:1.72}
-    footer{margin-top:9px;padding-top:7px}
+    footer{margin-top:6px;padding-top:5px}
     footer .f-l{font-size:10.5px}
     footer .f-r{font-size:8px}
     p{margin:0}
@@ -200,7 +204,8 @@
     </p>
   </section>
 
-  <p style="margin:18px 0 0"><a class="back" style="margin-top:0" href="./services.pdf">下载 A4 单页（PDF，可直接转发）</a><span style="color:#cfc7b8;margin:0 10px">|</span><a class="back" style="margin-top:0" href="./">← 回到作品集</a></p>
+  <p style="margin:18px 0 0"><a class="back" style="margin-top:0" href="./services.pdf">下载 A4 单页（PDF，可直接转发）</a><span class="noprint" style="color:#cfc7b8;margin:0 10px">|</span><a class="back" style="margin-top:0" href="./services-en.html">English</a><span class="noprint" style="color:#cfc7b8;margin:0 10px">|</span><a class="back" style="margin-top:0" href="./">← 回到作品集</a></p>
+  <p class="printonly" style="margin:10px 0 0">github.com/1ouxilisi　·　1ouxilisi.github.io/services.html</p>
 
   <footer>
     <div class="f-l">张鸿鑫 · AI 应用工程师 · 只接全远程</div>
