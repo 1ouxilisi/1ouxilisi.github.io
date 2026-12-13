@@ -238,6 +238,17 @@
   .also-item h4 { font-size: 14px; }
   .also-item p { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
+  /* ---------- evidence strip ---------- */
+  .evidence-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    margin-top: 26px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
+  }
+  .evidence-item { padding: 16px 18px 16px 0; }
+  .evidence-item + .evidence-item { border-left: 1px solid var(--line); padding-left: 18px; }
+  .evidence-kicker { font-family: var(--mono); font-size: 9px; color: var(--rust); letter-spacing: .12em; }
+  .evidence-item h4 { font-size: 14px; margin-top: 6px; }
+  .evidence-item p { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.65; }
+
   /* ---------- principles ---------- */
   .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .principle { border-top: 2px solid var(--ink); padding-top: 14px; }
@@ -281,6 +292,9 @@
     .section-head p { text-align: left; }
     .also-card { grid-template-columns: 1fr; }
     .also-card img { aspect-ratio: 1.7 / 1; }
+    .evidence-strip { grid-template-columns: 1fr; }
+    .evidence-item { padding-right: 0; }
+    .evidence-item + .evidence-item { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
     .closing { flex-direction: column; align-items: flex-start; padding: 24px; }
     .closing-links { text-align: left; white-space: normal; }
   }
@@ -383,7 +397,7 @@
     <p class="lede">把工程规则、模型能力和业务流程，做成能运行、能验收、能卖的东西。</p>
     <div class="hero-bottom">
       <div class="stats">
-        <div class="stat"><b>7</b><span>可核验项目</span></div>
+        <div class="stat"><b>8</b><span>可核验项目</span></div>
         <div class="stat"><b>333</b><span>citygrid 自动化测试</span></div>
         <div class="stat"><b>200</b><span>并发抢购实测</span></div>
         <div class="stat"><b>49.5×</b><span>GPU 加速比</span></div>
@@ -425,6 +439,8 @@
       <div class="toc-item"><b>04</b><span>storyboard-toolkit</span><em>AI 创作工具</em></div>
       <div class="toc-item"><b>05</b><span>翡翠 AI 话术工作台</span><em>产品化交付</em></div>
       <div class="toc-item"><b>06</b><span>修机宝</span><em>桌面端 SaaS</em></div>
+      <div class="toc-item"><b>07</b><span>terminal-bench-tinyinfer</span><em>Terminal 评测</em></div>
+      <div class="toc-item"><b>08</b><span>terminal-bench-torch</span><em>CPU-only PyTorch</em></div>
     </div>
   </section>
 
@@ -434,7 +450,7 @@
         <div class="section-label">02 / Selected Work</div>
         <h2>可核验的项目</h2>
       </div>
-      <p>从 333 项测试的电网规划工具，到 200 并发不超卖的秒杀系统，再到能直接卖给商家的桌面软件。</p>
+      <p>从 333 项测试的电网规划工具，到 200 并发不超卖的秒杀系统，再到能直接卖给商家的桌面软件；另有两道给终端 Coding Agent 出的可自动判分评测题。</p>
     </div>
 
     <article class="project">
@@ -567,6 +583,83 @@
         <div class="links"><span class="muted-link">可提供安装包与功能演示</span></div>
       </div>
     </article>
+
+    <article class="project">
+      <div class="project-media">
+        <span class="media-tag">TERMINAL BENCH · 5 BUGS</span>
+        <div class="diagram">
+          <div class="diagram-core"><b>Terminal Coding Agent</b>可复现评测题</div>
+          <div class="diagram-line"></div>
+          <div class="diagram-tools">
+            <span>Tokenizer</span><span>坏行清洗</span><span>Partial batch</span><span>Accuracy 分母</span><span>吞吐口径</span>
+          </div>
+          <div class="diagram-caption">10 可见 / 9 隐藏 · baseline 8 失败 · golden 1.0</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-kicker"><b>07</b> 评测工程 / Terminal Bench</div>
+        <h3>terminal-bench-tinyinfer</h3>
+        <p class="project-sub">CPU-only 推理管线评测任务包 · Python + Docker</p>
+        <p class="project-desc">给终端 Coding Agent 设计的一道可复现评测题：带 5 类语义 bug 的 CPU-only 推理管线、Docker 环境、黄金解法、10 条可见测试、9 条隐藏测试和防作弊判卷器。判卷器会校验可见测试哈希，改测试直接 0 分；隐藏测试用不同数据覆盖空输入、全坏输入、无标签和 batch 不变性；baseline 8 条失败，golden 1.0。</p>
+        <div class="metrics">
+          <div class="metric"><b>5</b><span>类语义 bug</span></div>
+          <div class="metric"><b>10 / 9</b><span>可见 / 隐藏测试</span></div>
+          <div class="metric"><b>1.0</b><span>golden 分数</span></div>
+        </div>
+        <div class="tags"><span>Python</span><span>Docker</span><span>unittest</span><span>CLI</span><span>benchmark</span><span>grader</span><span>anti-cheat</span><span>CPU-only</span></div>
+        <div class="links">
+          <a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          <a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer/blob/main/README.md" target="_blank" rel="noopener">设计与指标 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-media">
+        <span class="media-tag">TERMINAL BENCH · PYTORCH</span>
+        <div class="diagram">
+          <div class="diagram-core"><b>CPU-only PyTorch</b>推理评测题</div>
+          <div class="diagram-line"></div>
+          <div class="diagram-tools">
+            <span>checkpoint 加载</span><span>masked pooling</span><span>eval / no_grad</span><span>partial batch</span><span>token 统计</span>
+          </div>
+          <div class="diagram-caption">13 可见 / 10 隐藏 · baseline 10 失败 · 7.9 KB checkpoint</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-kicker"><b>08</b> 推理工程 / PyTorch</div>
+        <h3>terminal-bench-torch</h3>
+        <p class="project-sub">CPU-only PyTorch 推理评测任务包 · PyTorch + Docker</p>
+        <p class="project-desc">给终端 AI Agent 设计的一道 CPU-only PyTorch 推理题：加载 7.9 KB checkpoint、masked mean pooling、确定性推理、partial batch、accuracy/token 统计；13 条可见测试、10 条隐藏测试和防作弊判卷器。baseline 10 条失败/报错，golden 1.0；2 CPU / 2 GB / 无 GPU / 无网络。</p>
+        <div class="metrics">
+          <div class="metric"><b>13 / 10</b><span>可见 / 隐藏测试</span></div>
+          <div class="metric"><b>7.9 KB</b><span>checkpoint</span></div>
+          <div class="metric"><b>10 → 0</b><span>baseline 失败</span></div>
+        </div>
+        <div class="tags"><span>PyTorch</span><span>CPU-only</span><span>Inference</span><span>Checkpoint</span><span>Masked Pooling</span><span>Determinism</span><span>Grader</span></div>
+        <div class="links">
+          <a href="https://github.com/1ouxilisi/terminal-bench-torch" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          <a href="https://github.com/1ouxilisi/terminal-bench-torch/blob/main/README.md" target="_blank" rel="noopener">设计与指标 ↗</a>
+        </div>
+      </div>
+    </article>
+    <div class="evidence-strip">
+      <div class="evidence-item">
+        <div class="evidence-kicker">LIVE COMPLIANCE</div>
+        <h4><a href="https://github.com/1ouxilisi/livestream-compliance-guard" target="_blank" rel="noopener">livestream-compliance-guard ↗</a></h4>
+        <p>242 项 pytest、95 条规则层评测、561/561 门禁变形；规则硬底线 + LLM 语义层，附真实语料基线。</p>
+      </div>
+      <div class="evidence-item">
+        <div class="evidence-kicker">RETRIEVAL EVAL</div>
+        <h4><a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo" target="_blank" rel="noopener">rag-retrieval-benchmark-demo ↗</a></h4>
+        <p>30 题分题型检索评测：vector MRR 0.950，hybrid 把 BM25 的 3 次漏检全部救回，召回 90% → 100%。</p>
+      </div>
+      <div class="evidence-item">
+        <div class="evidence-kicker">LLM SECURITY AUDIT</div>
+        <h4><a href="https://github.com/1ouxilisi/ai-security-agent-platform" target="_blank" rel="noopener">ai-security-agent-platform ↗</a></h4>
+        <p>OWASP LLM Top 10 扫描器的人工审计：25 条测试、13 条告警、3 条部分命中、10 条误报，critical 0。</p>
+      </div>
+    </div>
   </section>
 
   <section class="section also">
