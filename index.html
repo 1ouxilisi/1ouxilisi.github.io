@@ -486,7 +486,7 @@
         <div class="project-kicker"><b>02</b> 静态分析 / 合规工具</div>
         <h3>app-privacy-checker</h3>
         <p class="project-sub">App 隐私合规静态自查 · Python</p>
-        <p class="project-desc">给一个 APK 或 IPA，输出一份每条结论都能定位到证据的报告：119 条规则、7 种格式（Markdown / HTML / PDF / SARIF / CSV / JSON / JUnit XML）、973 项测试。最核心的处理是把“读不到”和“不存在”分开——App Store 分发的 IPA 带 FairPlay 加密（Mach-O 头 <code>LC_ENCRYPTION_INFO</code> 的 <code>cryptid = 1</code>，<code>__TEXT</code> 段是密文），直接 strings / grep 出来全是随机字节，所以字符串类规则一律标“需解密包”并降级结论，不报“缺失”。迭代 32 个版本，另含权限声明与运行时申请的权限级对齐、SDK 清单识别、重打包检测。</p>
+        <p class="project-desc">给一个 APK 或 IPA，输出一份每条结论都能定位到证据的报告：119 条规则、7 种格式（Word / PDF / HTML / Markdown / JSON / CSV / Excel）、973 项测试。最核心的处理是把“读不到”和“不存在”分开——App Store 分发的 IPA 带 FairPlay 加密（Mach-O 头 <code>LC_ENCRYPTION_INFO</code> 的 <code>cryptid = 1</code>，<code>__TEXT</code> 段是密文），直接 strings / grep 出来全是随机字节，所以字符串类规则一律标“需解密包”并降级结论，不报“缺失”。迭代 32 个版本，另含权限声明与运行时申请的权限级对齐、SDK 清单识别、重打包检测。</p>
         <div class="metrics">
           <div class="metric"><b>973</b><span>项测试</span></div>
           <div class="metric"><b>119</b><span>条检测规则</span></div>
