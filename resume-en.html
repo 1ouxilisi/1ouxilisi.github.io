@@ -52,7 +52,7 @@
   <ul>
     <li>A rule engine that decides whether a live-commerce script is legal <em>before</em> it is spoken, exposed as an MCP tool any agent can call: <b>18 core rules, each mapped to its statute article</b> (24 active with the food / cosmetics plugins), 73 rewrite substitutions, and two normalisation layers that catch padding and emoji bypasses such as “最 好” or “NO·1”.</li>
     <li><b>307 pytest green</b>; 95 rule-layer eval cases (40 benign / 55 adversarial) with <b>100%</b> high-risk detection and <b>0</b> false positives on clean copy; on 100 public jade-livestream utterances, 22/22 high-risk recall and 0/18 false positives; <b>561/561</b> on the mutation gate (6 normalisation classes + 5 stacking classes).</li>
-    <li>Rule layer runs at <b>P50 1.1 ms</b> per sentence on one laptop, core has zero third-party dependencies; the same engine backs the HTTP API, the printable audit report and an in-browser sandbox.</li>
+    <li>Rule layer runs in the low milliseconds per sentence (<b>P50 1–3 ms</b> on one laptop, load-dependent), core has zero third-party dependencies; the same engine backs the HTTP API, the printable audit report and an in-browser sandbox.</li>
   </ul>
 </div>
 
