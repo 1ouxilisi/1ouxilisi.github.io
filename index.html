@@ -404,7 +404,7 @@
     <p class="lede">把工程规则、模型能力和业务流程，做成能运行、能验收、能卖的东西。</p>
     <div class="hero-bottom">
       <div class="stats">
-<div class="stat"><b>10</b><span>可核验项目</span></div>
+<div class="stat"><b>11</b><span>可核验项目</span></div>
         <div class="stat"><b>335</b><span>citygrid 自动化测试</span></div>
         <div class="stat"><b>200</b><span>并发抢购实测</span></div>
         <div class="stat"><b>49.5×</b><span>GPU 加速比</span></div>
@@ -441,16 +441,17 @@
       </aside>
     </div>
     <div class="toc">
-      <div class="toc-item"><b>01</b><span>citygrid</span><em>城市电网规划</em></div>
-      <div class="toc-item"><b>02</b><span>app-privacy-checker</span><em>隐私合规自查</em></div>
-      <div class="toc-item"><b>03</b><span>闪电秒杀</span><em>全栈高并发</em></div>
-      <div class="toc-item"><b>04</b><span>nev-fault-diagnosis</span><em>AI Agent / MCP</em></div>
-      <div class="toc-item"><b>05</b><span>storyboard-toolkit</span><em>AI 创作工具</em></div>
-      <div class="toc-item"><b>06</b><span>翡翠 AI 话术工作台</span><em>产品化交付</em></div>
-      <div class="toc-item"><b>07</b><span>修机宝</span><em>桌面端 SaaS</em></div>
-      <div class="toc-item"><b>08</b><span>terminal-bench-tinyinfer</span><em>Terminal 评测</em></div>
-      <div class="toc-item"><b>09</b><span>terminal-bench-torch</span><em>CPU-only PyTorch</em></div>
-      <div class="toc-item"><b>10</b><span>agent-contract-fix</span><em>Agent 接口契约</em></div>
+      <div class="toc-item"><b>01</b><span>rag-demo-api</span><em>知识库问答 API</em></div>
+    <div class="toc-item"><b>02</b><span>citygrid</span><em>城市电网规划</em></div>
+      <div class="toc-item"><b>03</b><span>app-privacy-checker</span><em>隐私合规自查</em></div>
+      <div class="toc-item"><b>04</b><span>闪电秒杀</span><em>全栈高并发</em></div>
+      <div class="toc-item"><b>05</b><span>nev-fault-diagnosis</span><em>AI Agent / MCP</em></div>
+      <div class="toc-item"><b>06</b><span>storyboard-toolkit</span><em>AI 创作工具</em></div>
+      <div class="toc-item"><b>07</b><span>翡翠 AI 话术工作台</span><em>产品化交付</em></div>
+      <div class="toc-item"><b>08</b><span>修机宝</span><em>桌面端 SaaS</em></div>
+      <div class="toc-item"><b>09</b><span>terminal-bench-tinyinfer</span><em>Terminal 评测</em></div>
+      <div class="toc-item"><b>10</b><span>terminal-bench-torch</span><em>CPU-only PyTorch</em></div>
+      <div class="toc-item"><b>11</b><span>agent-contract-fix</span><em>Agent 接口契约</em></div>
     </div>
   </section>
 
@@ -460,8 +461,28 @@
         <div class="section-label">02 / Selected Work</div>
         <h2>可核验的项目</h2>
       </div>
-      <p>从 335 项测试的电网规划工具，到 200 并发不超卖的秒杀系统，到 973 项测试的 App 隐私合规扫描，再到能直接卖给商家的桌面软件；另有两道给终端 Coding Agent 出的可自动判分评测题。</p>
+      <p>从 335 项测试的电网规划工具，到 200 并发不超卖的秒杀系统，到 973 项测试的 App 隐私合规扫描，再到能直接卖给商家的桌面软件；另有两道给终端 Coding Agent 出的可自动判分评测题。第一条是能直接点开提问的在线 demo，带引用，也敢说不知道。</p>
     </div>
+
+    <article class="project">
+      <div class="project-media contain" style="background:#0f1115">
+        <span class="media-tag">LIVE · 8000 PASSAGES</span>
+        <img src="assets/rag-demo.webp" alt="rag-demo-api 问答页面：爬行垫问题已作答，带 [1] 引用与 1.07s 耗时" />
+      </div>
+      <div class="project-body">
+        <div class="project-kicker"><b>01</b> 检索增强 / 产品化</div>
+        <h3>rag-demo-api</h3>
+        <p class="project-sub">知识库问答内核 · 检索 + 出处 + 敢说不知道 · Python</p>
+        <p class="project-desc">把「检索—作答—拒答」做成一套能换领域的内核：8000 段语料上 BM25 与 bge-m3（1024 维）双路召回融合，top-5 有 90% 落在金标段落；每条回答带 <code>[n]</code> 引用，能点回原文段落。超纲问题先用 BM25 / 向量初筛，再用 IDF 字面覆盖率补刀——向量相似度单独当门控几乎拦不住跨领域提问，实测 40 道最多拦 1 道，所以必须两道。生成走 OpenAI 兼容接口（本机 Qwen3-8B），全程无云 Key；换一份 <code>corpus.jsonl</code> 就是另一个领域，鉴权、限流、抽取式兜底已现成。</p>
+        <div class="metrics">
+          <div class="metric"><b>8000</b><span>段语料</span></div>
+          <div class="metric"><b>82.5%</b><span>超纲拒答</span></div>
+          <div class="metric"><b>1.1 s</b><span>单问延迟</span></div>
+        </div>
+        <div class="tags"><span>FastAPI</span><span>BM25</span><span>bge-m3</span><span>Qwen3-8B</span><span>Ollama</span><span>引用溯源</span></div>
+        <div class="links"><a href="https://colored-contributing-unsubscribe-explains.trycloudflare.com" target="_blank" rel="noopener">在线试用 ↗</a> <a href="https://github.com/1ouxilisi/rag-demo-api" target="_blank" rel="noopener">GitHub 仓库 ↗</a> <span class="muted-link">演示跑在本机，可能离线</span></div>
+      </div>
+    </article>
 
     <article class="project">
       <div class="project-media contain">
@@ -469,7 +490,7 @@
         <img src="assets/citygrid-drawing.webp" alt="citygrid 生成的 220kV/110kV 电网地理接线图" />
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>01</b> 电气工程 / 软件工程</div>
+        <div class="project-kicker"><b>02</b> 电气工程 / 软件工程</div>
         <h3>citygrid</h3>
         <p class="project-sub">城市电网规划工具 · Python</p>
         <p class="project-desc">把城网规划规范写成可执行软件：20 条规则各带条文号（单算例适用 19 条），7 项交叉校核（容载比 / 短路 / N-1 / 通道 / 电压 / 无功 / 保护），4 个真实区域跑通。输入用地面积、负荷密度和主变配置，输出站数容量、10kV 回数、合规表、投资估算、A2 图纸与四份可签字交付物（体检报告 / 阈值确认单 / 校核说明 / 未达标说明）。IEC 60909 短路模块含变压器阻抗校正 K_T：Ik″=38.08kA、ip=73.0kA。另附 20 城公开数据合规基线与规则变更检测。</p>
@@ -489,7 +510,7 @@
         <img src="assets/privacy-checker.webp" alt="App 隐私合规检测工具的扫描入口页面" />
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>02</b> 静态分析 / 合规工具</div>
+        <div class="project-kicker"><b>03</b> 静态分析 / 合规工具</div>
         <h3>app-privacy-checker</h3>
         <p class="project-sub">App 隐私合规静态自查 · Python</p>
         <p class="project-desc">给一个 APK 或 IPA，输出一份每条结论都能定位到证据的报告：119 条规则、7 种格式（Word / PDF / HTML / Markdown / JSON / CSV / Excel）、973 项测试。最核心的处理是把“读不到”和“不存在”分开——App Store 分发的 IPA 带 FairPlay 加密（Mach-O 头 <code>LC_ENCRYPTION_INFO</code> 的 <code>cryptid = 1</code>，<code>__TEXT</code> 段是密文），直接 strings / grep 出来全是随机字节，所以字符串类规则一律标“需解密包”并降级结论，不报“缺失”。迭代 32 个版本，另含权限声明与运行时申请的权限级对齐、SDK 清单识别、重打包检测。</p>
@@ -509,7 +530,7 @@
         <img src="assets/seckill.webp" alt="闪电秒杀前端商品列表页面" />
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>03</b> 全栈 / 高并发</div>
+        <div class="project-kicker"><b>04</b> 全栈 / 高并发</div>
         <h3>闪电秒杀</h3>
         <p class="project-sub">电商限时秒杀系统 · Vue3 + Node.js</p>
         <p class="project-desc">前后端分离的秒杀闭环：商品列表、详情、倒计时、下单、结果页和后台管理。库存扣减用原子条件更新，防重复下单用唯一索引加事务；200 个不同用户抢 10 件库存，成功 10、剩余 0、无超卖；50 个同一用户并发，成功 1、重复 49、剩余 49。MySQL 为主路径，SQLite 兜底，Redis 可选。</p>
@@ -537,7 +558,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>04</b> AI Agent / 知识工程</div>
+        <div class="project-kicker"><b>05</b> AI Agent / 知识工程</div>
         <h3>nev-fault-diagnosis</h3>
         <p class="project-sub">新能源车故障诊断 MCP · 技能包</p>
         <p class="project-desc">把“症状 → 故障原因 → 维修建议”做成可挂载的智能体技能：7 个工具覆盖故障码、症状问诊、电池、电机、充电系统、历史案例和报告生成；1300+ 条诊断数据，37 条断言保证工具输出可校验。适合接入支持 MCP 的 Agent 平台，按次或按项目使用。</p>
@@ -557,7 +578,7 @@
         <img src="assets/storyboard.webp" alt="分镜工作台生成的 12 个镜头分镜表" />
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>05</b> AI 创作 / 工具产品</div>
+        <div class="project-kicker"><b>06</b> AI 创作 / 工具产品</div>
         <h3>storyboard-toolkit + comfyui-storyboard</h3>
         <p class="project-sub">小说 / 剧本一键转分镜 · 单文件 HTML + ComfyUI 节点</p>
         <p class="project-desc">把小说或剧本拆成可拍的镜头表：场次、景别、运镜、时长、画面描述、中文提示词和台词。单文件 HTML 离线运行，localStorage 存草稿，导出 CSV；另有 ComfyUI 自定义节点 StoryboardSplitter / StoryboardToCSV，纯 Python 标准库、无 torch 依赖，可在 ComfyUI Manager 搜到。Lite 免费、完整版 ¥29 买断。</p>
@@ -580,7 +601,7 @@
         <img src="assets/jade.webp" alt="翡翠 AI 话术工作台生成结果与合规自检" />
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>06</b> 产品化 / AI 工作流</div>
+        <div class="project-kicker"><b>07</b> 产品化 / AI 工作流</div>
         <h3>翡翠 AI 话术工作台</h3>
         <p class="project-sub">直播话术生成 + 合规审查 · 单文件 Web 应用</p>
         <p class="project-desc">面向翡翠直播商家的 AI 话术工具：按品类、种水、底色、工艺、瑕疵、售价生成整场话术，同时做 8 类合规审查（绝对化用语、虚假宣传、价格对比、虚假稀缺、逼单、场外引导、虚构人设、迷信功效），红黄标提示。接魔搭 Qwen3，没配 Key 也能用本地模板；带商家管理、数字证书、供应链看板、激活码与设备绑定、备份导出。配套销售页、报价单、30 条话术手册、部署教程和客户交付包。</p>
@@ -600,7 +621,7 @@
         <img src="assets/xiujibao.webp" alt="修机宝手机维修店管理系统产品官网" />
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>07</b> 桌面端 / 行业 SaaS</div>
+        <div class="project-kicker"><b>08</b> 桌面端 / 行业 SaaS</div>
         <h3>修机宝</h3>
         <p class="project-sub">手机维修店一站式管理系统 · Electron</p>
         <p class="project-desc">把维修店的一天搬进软件：工作台、工单管理（核心）、预约、客户、会员充值积分、库存。工单支持快速开单、技师分配、状态流转、取机验证和自动保修；桌面端带激活码授权，配套产品官网、v1.5 使用说明书、激活码生成器和桌面版安装包。从 v1.1 迭代到 v1.5，功能与文案都按门店实际流程改过。</p>
@@ -627,7 +648,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>08</b> 评测工程 / Terminal Bench</div>
+        <div class="project-kicker"><b>09</b> 评测工程 / Terminal Bench</div>
         <h3>terminal-bench-tinyinfer</h3>
         <p class="project-sub">CPU-only 推理管线评测任务包 · Python + Docker</p>
         <p class="project-desc">给终端 Coding Agent 设计的一道可复现评测题：带 5 类语义 bug 的 CPU-only 推理管线、Docker 环境、黄金解法、10 条可见测试、9 条隐藏测试和防作弊判卷器。判卷器会校验可见测试哈希，改测试直接 0 分；隐藏测试用不同数据覆盖空输入、全坏输入、无标签和 batch 不变性；baseline 8 条失败，golden 1.0。</p>
@@ -657,7 +678,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>09</b> 推理工程 / PyTorch</div>
+        <div class="project-kicker"><b>10</b> 推理工程 / PyTorch</div>
         <h3>terminal-bench-torch</h3>
         <p class="project-sub">CPU-only PyTorch 推理评测任务包 · PyTorch + Docker</p>
         <p class="project-desc">给终端 AI Agent 设计的一道 CPU-only PyTorch 推理题：加载 7.9 KB checkpoint、masked mean pooling、确定性推理、partial batch、accuracy/token 统计；13 条可见测试、10 条隐藏测试和防作弊判卷器。baseline 10 条失败/报错，golden 1.0；2 CPU / 2 GB / 无 GPU / 无网络。</p>
@@ -686,7 +707,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>10</b> Agent 调试 / 接口契约</div>
+        <div class="project-kicker"><b>11</b> Agent 调试 / 接口契约</div>
         <h3>agent-contract-fix</h3>
         <p class="project-sub">“模型反复调同一个工具”的根因定位 · 纯标准库</p>
         <p class="project-desc">客服 Agent 卡在同一个订单上：同样的参数查了 8 次然后超时，用户只看到转圈。表面像提示词问题，实际是 query_order 的返回体里没有任何字段能说明“这单已经办完了”，循环没有可判断的谓词，模型唯一能做的就是再调一次——所以“不要重复调用”这类提示补不进去。改的不是提示词，是契约：返回体加 status 与 terminal 两个必填字段，缺字段直接以 contract_violation 结束而不是重试，工具超时单独计数并各自设重试上限。8 个用例、4 个场景，每个场景同时跑坏版本与修好版本，坏版本的失败本身就是证据。</p>

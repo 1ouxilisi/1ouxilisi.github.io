@@ -196,11 +196,23 @@
   <article class="case">
     <div class="case-head">
       <h3>The same pipeline, running</h3>
-      <span class="tag">FastAPI · 0.5B</span>
+      <span class="tag">FastAPI · live</span>
     </div>
-    <p>A deployable version of the QA service: document ingest, hybrid retrieval, refusal gate, answers
-    with citations, and a health endpoint. Runs on CPU, so a pilot costs nothing to stand up.</p>
-    <figure><img src="assets/en-case5-qa.webp" alt="Question answering interface showing an answer with a highlighted citation"><figcaption>Answer with the supporting clause highlighted. The screenshot reads 941 ms for this one query; over the 200-question set the average is 0.39 s, retrieval included.</figcaption></figure>
+    <p>The deployable build of that service: document ingest, hybrid retrieval, a refusal gate, answers with
+    citations, and a health endpoint. The current version indexes 8,000 passages and fuses BM25 with bge-m3
+    (1,024-d) — top-5 lands on the gold passage 90% of the time, against 77.5% for BM25 alone. Generation
+    runs on Qwen3-8B behind a local Ollama endpoint, so there is no cloud key in the loop and no per-query
+    bill. Refusal stayed two gates for a measured reason: embedding similarity alone let 39 of 40 off-topic
+    questions through, so a weak-retrieval screen now hands off to an IDF lexical-coverage check on the top
+    hit, and the whole path is scored end to end rather than assumed.</p>
+    <div class="nums">
+      <div><b>8,000</b><span>passages indexed</span></div>
+      <div><b>82.5%</b><span>off-topic refused</span></div>
+      <div><b>87.5%</b><span>in-scope answered</span></div>
+      <div><b>1.1 s</b><span>per query, 8B local</span></div>
+    </div>
+    <figure><img src="assets/en-case5-qa.webp" alt="Question answering interface showing an answer with a highlighted citation"><figcaption>An earlier 0.5B extractive build of the same interface — 941 ms for this query, 0.39 s average over 200 questions. The current 8B build answers in about 1.1 s with the citation still attached.</figcaption></figure>
+    <p><a href="https://colored-contributing-unsubscribe-explains.trycloudflare.com" target="_blank" rel="noopener">Try it live ↗</a> · <a href="https://github.com/1ouxilisi/rag-demo-api" target="_blank" rel="noopener">Source ↗</a> <span style="color:var(--ink-3)">— the demo runs on my laptop, so it may be offline.</span></p>
   </article>
 </div></section>
 
