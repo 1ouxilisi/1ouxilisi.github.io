@@ -865,7 +865,7 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (s) {
       if (!s || !s.asks) return;
-      count.textContent = s.asks + ' 问已答';
+      count.textContent = '已答 ' + s.asks + ' 问';
       count.parentNode.title = '统计自服务本次启动，重启清零';
       var pct = Math.round((s.refusal_rate || 0) * 100);
       state.textContent = '在线 · 平均 ' + s.avg_latency_s + 's · 拒答 ' + pct + '%';
