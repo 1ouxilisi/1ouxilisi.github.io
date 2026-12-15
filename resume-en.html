@@ -46,12 +46,12 @@
 <div class="item">
   <div class="item-head">
     <div class="item-title">livestream-compliance-guard — live-commerce script compliance</div>
-    <div class="item-meta">Python · v0.19.4 · 307 tests</div>
+    <div class="item-meta">Python · v0.19.11 · 316 tests</div>
   </div>
   <div class="item-link">github.com/1ouxilisi/livestream-compliance-guard</div>
   <ul>
-    <li>A rule engine that decides whether a live-commerce script is legal <em>before</em> it is spoken, exposed as an MCP tool any agent can call: <b>18 core rules, each mapped to its statute article</b> (24 active with the food / cosmetics plugins), 73 rewrite substitutions, and two normalisation layers that catch padding and emoji bypasses such as “最 好” or “NO·1”.</li>
-    <li><b>307 pytest green</b>; 95 rule-layer eval cases (40 benign / 55 adversarial) with <b>100%</b> high-risk detection and <b>0</b> false positives on clean copy; on 100 public jade-livestream utterances, 22/22 high-risk recall and 0/18 false positives; <b>561/561</b> on the mutation gate (6 normalisation classes + 5 stacking classes).</li>
+    <li>A rule engine that decides whether a live-commerce script is legal <em>before</em> it is spoken, exposed as an MCP tool any agent can call: <b>19 core rules, each mapped to its statute article</b> (25 active with the food / cosmetics plugins), 73 rewrite substitutions, and two normalisation layers that catch padding and emoji bypasses such as “最 好” or “NO·1”.</li>
+    <li><b>316 pytest green</b>; 95 rule-layer eval cases (40 benign / 55 adversarial) with <b>100%</b> high-risk detection and <b>0</b> false positives on clean copy; on 100 public jade-livestream utterances, 22/22 high-risk recall and 0/18 false positives; <b>561/561</b> on the mutation gate (6 normalisation classes + 5 stacking classes).</li>
     <li>Rule layer runs in the low milliseconds per sentence (<b>P50 1–3 ms</b> on one laptop, load-dependent), core has zero third-party dependencies; the same engine backs the HTTP API, the printable audit report and an in-browser sandbox.</li>
   </ul>
 </div>
@@ -73,7 +73,7 @@
 <div class="row"><div class="left">Independent engineer — AI applications</div><div class="right">Jul 2020 – present · remote</div></div>
 <ul style="margin-top:1.2mm">
   <li><b>Delivery:</b> 10+ AI applications shipped, each through the same path — scope, model choice, implementation, evaluation, deployment — with Docker / Linux deployment and process docs handed over.</li>
-  <li><b>Evaluation harness:</b> every delivery ships with a rerun-able eval and regression set — 95 rule-layer cases + 307 regression tests, and Recall@3 / MRR@3 compared across vector, BM25 and hybrid RRF under one protocol.</li>
+  <li><b>Evaluation harness:</b> every delivery ships with a rerun-able eval and regression set — 95 rule-layer cases + 316 regression tests, and Recall@3 / MRR@3 compared across vector, BM25 and hybrid RRF under one protocol.</li>
   <li><b>Vertical agent:</b> domain knowledge structured into 6 MCP tools (fault-code lookup, structured diagnosis, safety rewriting, batch screening). One core serves Web / REST / MCP; deterministic tools cost no marginal tokens.</li>
   <li><b>Hardware:</b> SHA-256 accelerator from Verilog to GDSII on sky130A with OpenLane 1.1.1 — 18 ns timing closure, 218 DRC violations → 0, LVS matched across 34,289 instances / 94 ports, XOR diff 0.</li>
   <li><b>Habits:</b> Python / FastAPI / pytest / Git / Docker; interfaces and flows documented; regression cases first; every deliverable ships with a rerun-able evaluation report.</li>
