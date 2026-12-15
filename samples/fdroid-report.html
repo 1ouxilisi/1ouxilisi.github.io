@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App 隐私合规检测报告 - F-Droid</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+/* 头部 */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+}
+.header h1 { font-size: 28px; margin-bottom: 8px; }
+.header .subtitle { opacity: 0.9; font-size: 14px; }
+.header .meta { margin-top: 16px; display: flex; gap: 24px; flex-wrap: wrap; }
+.header .meta-item { font-size: 13px; opacity: 0.85; }
+.header .meta-item span { font-weight: bold; }
+
+/* 卡片 */
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.card h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #667eea;
+    display: inline-block;
+}
+
+/* 统计卡片 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.stat-card {
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+}
+.stat-card .number { font-size: 36px; font-weight: bold; }
+.stat-card .label { font-size: 13px; margin-top: 4px; opacity: 0.9; }
+.stat-high { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+.stat-medium { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+.stat-low { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+.stat-info { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+.stat-total { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+
+/* 条形图 */
+.bar-chart { margin-top: 16px; }
+.bar-row { display: flex; align-items: center; margin-bottom: 10px; }
+.bar-label { width: 80px; font-size: 13px; text-align: right; padding-right: 12px; }
+.bar-track { flex: 1; height: 24px; background: #eee; border-radius: 12px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 12px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; color: white; font-size: 12px; font-weight: bold; transition: width 0.5s; }
+.bar-high { background: #f5576c; }
+.bar-medium { background: #fa709a; }
+.bar-low { background: #4facfe; }
+.bar-info { background: #43e97b; }
+
+/* 评价 */
+.verdict {
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 16px;
+}
+.verdict-high { background: #ffebee; color: #c62828; border-left: 4px solid #f5576c; }
+.verdict-medium { background: #fff3e0; color: #e65100; border-left: 4px solid #fa709a; }
+.verdict-good { background: #e8f5e9; color: #2e7d32; border-left: 4px solid #43e97b; }
+
+/* 筛选栏 */
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.filter-btn {
+    padding: 6px 16px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+.filter-btn:hover { border-color: #667eea; }
+.filter-btn.active { background: #667eea; color: white; border-color: #667eea; }
+.search-box {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    font-size: 13px;
+    outline: none;
+}
+.search-box:focus { border-color: #667eea; }
+
+/* 问题列表 */
+.issue-item {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+.issue-item:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+.issue-header {
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.issue-badge {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: bold;
+    color: white;
+    white-space: nowrap;
+}
+.badge-high { background: #f5576c; }
+.badge-medium { background: #fa709a; }
+.badge-low { background: #4facfe; }
+.badge-info { background: #43e97b; }
+.issue-title { flex: 1; font-size: 14px; font-weight: 500; }
+.issue-id { font-size: 12px; color: #999; font-family: monospace; }
+.issue-toggle { font-size: 18px; color: #999; transition: transform 0.2s; }
+.issue-item.open .issue-toggle { transform: rotate(90deg); }
+.issue-body {
+    display: none;
+    padding: 0 18px 16px;
+    border-top: 1px solid #f0f0f0;
+    background: #fafbfc;
+}
+.issue-item.open .issue-body { display: block; }
+.issue-body p { margin: 8px 0; font-size: 13px; }
+.issue-body .label { font-weight: bold; color: #555; }
+.issue-body .legal { color: #667eea; }
+.issue-body .suggestion { color: #2e7d32; }
+.issue-body .evidence-note { color: #666; }
+.issue-body .evidence {
+    background: #f0f0f0;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+    margin: 6px 0;
+    word-break: break-all;
+}
+
+/* 信息表格 */
+.info-table { width: 100%; border-collapse: collapse; }
+.info-table td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+.info-table td:first-child { width: 140px; color: #666; font-weight: 500; }
+
+/* 权限标签 */
+.perm-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.perm-tag {
+    padding: 4px 12px;
+    background: #f0f2f5;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: monospace;
+}
+
+/* 权限申请点对照表 */
+.perm-table { width: 100%; border-collapse: collapse; }
+.perm-table th {
+    text-align: left;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+    border-bottom: 1px solid #e8e8e8;
+}
+.perm-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #f4f4f4;
+    font-size: 12.5px;
+    vertical-align: top;
+}
+.perm-table td.mono { font-family: monospace; color: #444; word-break: break-all; }
+.sec-note { font-size: 12.5px; color: #555; line-height: 1.7; margin: 6px 0; }
+.sec-note.mono { font-family: monospace; word-break: break-all; color: #444; }
+.perm-level {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 3px;
+    font-size: 11.5px;
+    background: #f0f2f5;
+    color: #555;
+    white-space: nowrap;
+}
+.perm-level.lv1 { background: #e8f5e9; color: #1b5e20; }
+.perm-level.lv2 { background: #e3f2fd; color: #0d47a1; }
+.perm-level.lv3 { background: #fff3e0; color: #8a4b00; }
+
+/* 整改优先级徽标 */
+.prio-badge {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+.prio-P0 { background: #fdecea; color: #b3261e; }
+.prio-P1 { background: #fff4e5; color: #8a5300; }
+.prio-P2 { background: #f2f2f2; color: #777; }
+
+/* 页脚 */
+.footer {    text-align: center;
+    padding: 20px;
+    color: #999;
+    font-size: 12px;
+}
+
+/* 响应式 */
+@media (max-width: 600px) {
+    .container { padding: 10px; }
+    .header { padding: 24px; }
+    .header h1 { font-size: 22px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div style="max-width:1120px;margin:16px auto 0;padding:14px 18px;border-radius:10px;background:#fff7e6;border:1px solid #ffd591;color:#874d00;font:14px/1.7 -apple-system,'Segoe UI','Microsoft YaHei',sans-serif">
+  <b>这是一份示例报告，不是对任何 App 的合规结论。</b><br>
+  扫描对象是开源项目 F-Droid 客户端（org.fdroid.fdroid 1.19.2，13 MB），选它是因为它开源、可自行下载比对，报告里的每个数字都能原样复现。工具是静态自查用的，出不了带 CMA/CNAS 章的检测报告。
+  <span style="display:block;margin-top:6px;color:#ad6800">复现：<code>git clone github.com/1ouxilisi/app-privacy-checker</code> → <code>python main.py scan --file org.fdroid.fdroid_1019052.apk --format html --no-cache</code></span>
+</div>
+
+<div class="container">
+
+<!-- 头部 -->
+<div class="header">
+    <h1>App 隐私合规检测报告</h1>
+    <div class="subtitle">Android 应用 · 静态代码分析</div>
+    <div class="meta">
+        <div class="meta-item">应用：<span>F-Droid</span></div>
+        <div class="meta-item">包名：<span>org.fdroid.fdroid</span></div>
+        <div class="meta-item">版本：<span>1.19.2</span></div>
+        <div class="meta-item">检测时间：<span>2026-12-15 13:22</span></div>
+    </div>
+</div>
+
+<!-- 加固提示 -->
+
+
+<!-- 检测范围（iOS 平台口径 / 加密包降级） -->
+
+
+<!-- 一、应用基本信息 -->
+<div class="card">
+    <h2>一、应用基本信息</h2>
+    <table class="info-table">
+        <tr><td>应用名称</td><td>F-Droid</td></tr>
+        <tr><td>包名/Bundle ID</td><td>org.fdroid.fdroid</td></tr>
+        <tr><td>版本</td><td>1.19.2 (1019052)</td></tr>
+        <tr><td>最低系统版本</td><td>23</td></tr>
+        <tr><td>声明权限数</td><td>25</td></tr>
+        <tr><td>安装包指纹</td><td style="font-family:var(--mono,monospace);font-size:12px;word-break:break-all">cb3f3ed4d18277537da1f19bfab16a59adbb734b0986bf0fb59e30df7173de3d</td></tr>
+        <tr><td>文件大小</td><td>12.3 MB</td></tr>
+        <tr><td>规则集指纹</td><td style="font-family:var(--mono,monospace);font-size:12px;word-break:break-all" title="与 tools/rule_lock.py status 打印的 combined 同口径">f680aacee5c24726d9dc3ba47edbcee9a55bbd995bed60fa5d5d56243a501e92<span style="font-family:inherit;color:#7a7a7a;margin-left:6px">（119 条规则 / 7 个规则文件）</span></td></tr>
+    </table>
+</div>
+
+<!-- 二、检测结果汇总 -->
+<div class="card">
+    <h2>二、检测结果汇总</h2>
+    <div class="stats-grid">
+        <div class="stat-card stat-high"><div class="number">0</div><div class="label">高风险</div></div>
+        <div class="stat-card stat-medium"><div class="number">11</div><div class="label">中风险</div></div>
+        <div class="stat-card stat-low"><div class="number">17</div><div class="label">低风险</div></div>
+        <div class="stat-card stat-info"><div class="number">0</div><div class="label">提示</div></div>
+        <div class="stat-card stat-total"><div class="number">28</div><div class="label">合计</div></div>
+    </div>
+    <div class="bar-chart">
+        <div class="bar-row"><div class="bar-label">高风险</div><div class="bar-track"><div class="bar-fill bar-high" style="width:0%">0</div></div></div>
+        <div class="bar-row"><div class="bar-label">中风险</div><div class="bar-track"><div class="bar-fill bar-medium" style="width:39%">11</div></div></div>
+        <div class="bar-row"><div class="bar-label">低风险</div><div class="bar-track"><div class="bar-fill bar-low" style="width:60%">17</div></div></div>
+        <div class="bar-row"><div class="bar-label">提示</div><div class="bar-track"><div class="bar-fill bar-info" style="width:0%">0</div></div></div>
+    </div>
+    <div class="verdict verdict-medium">总体评价：存在一定的隐私合规风险，建议限期整改</div>
+</div>
+
+<!-- 三、详细检测结果 -->
+<div class="card">
+    <h2>三、详细检测结果</h2>
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterIssues('all')">全部 (28)</button>
+        <button class="filter-btn" onclick="filterIssues('high')">高风险 (0)</button>
+        <button class="filter-btn" onclick="filterIssues('medium')">中风险 (11)</button>
+        <button class="filter-btn" onclick="filterIssues('low')">低风险 (17)</button>
+        <button class="filter-btn" onclick="filterIssues('info')">提示 (0)</button>
+        <input type="text" class="search-box" placeholder="搜索问题名称或编号..." oninput="searchIssues(this.value)">
+    </div>
+    <div id="issue-list"></div>
+</div>
+
+<!-- 四、声明权限清单 -->
+<div class="card">
+    <h2>四、声明权限清单（25）</h2>
+    <div class="perm-tags">
+        <span class="perm-tag">android.permission.QUERY_ALL_PACKAGES</span><span class="perm-tag">org.fdroid.fdroid.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</span><span class="perm-tag">android.permission.BLUETOOTH_ADMIN</span><span class="perm-tag">android.permission.FOREGROUND_SERVICE</span><span class="perm-tag">android.permission.READ_EXTERNAL_STORAGE</span><span class="perm-tag">android.permission.CHANGE_WIFI_STATE</span><span class="perm-tag">android.permission.USB_PERMISSION</span><span class="perm-tag">android.permission.REQUEST_INSTALL_PACKAGES</span><span class="perm-tag">android.permission.WRITE_EXTERNAL_STORAGE</span><span class="perm-tag">android.permission.BLUETOOTH_CONNECT</span><span class="perm-tag">android.permission.REQUEST_DELETE_PACKAGES</span><span class="perm-tag">android.permission.ACCESS_WIFI_STATE</span><span class="perm-tag">android.permission.WAKE_LOCK</span><span class="perm-tag">android.permission.NFC</span><span class="perm-tag">android.permission.RECEIVE_BOOT_COMPLETED</span><span class="perm-tag">android.permission.MANAGE_EXTERNAL_STORAGE</span><span class="perm-tag">android.permission.CHANGE_WIFI_MULTICAST_STATE</span><span class="perm-tag">android.permission.INTERNET</span><span class="perm-tag">android.permission.CAMERA</span><span class="perm-tag">android.permission.WRITE_SETTINGS</span><span class="perm-tag">android.permission.POST_NOTIFICATIONS</span><span class="perm-tag">android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION</span><span class="perm-tag">android.permission.CHANGE_NETWORK_STATE</span><span class="perm-tag">android.permission.BLUETOOTH</span><span class="perm-tag">android.permission.ACCESS_NETWORK_STATE</span>
+    </div>
+</div>
+
+
+<div class="card">
+    <h2>五、权限申请点对照表（4）</h2>
+    <p style="font-size:13px;color:#666;margin:-4px 0 14px">
+        混淆或 SDK 申请点 1、仅清单声明 1、未分级 2。「方法级精确」指同一个方法体里既调了 <code>requestPermissions</code>、又出现这条权限名；
+        归不到本包代码的条目看「归属」列——混淆短名仍是自家代码，第三方 SDK 则要去问厂商。
+        申请不等于采集：权限被授予后是否真的读了数据，本工具不做判断。
+    </p>
+    <table class="perm-table">
+        <thead>
+            <tr><th>权限</th><th>风险</th><th>证据级别</th><th>申请 / 引用的类</th><th>归属</th></tr>
+        </thead>
+        <tbody>
+            <tr><td class='mono'>android.permission.CAMERA</td><td>中</td><td><span class='perm-level lv3'>混淆或 SDK 申请点</span></td><td class='mono'>com.journeyapps.barcodescanner.CaptureManager</td><td>非本包命名空间</td></tr>
+            <tr><td class='mono'>android.permission.REQUEST_INSTALL_PACKAGES</td><td>中</td><td><span class='perm-level '>仅清单声明</span></td><td class='mono'>—</td><td>—</td></tr>
+            <tr><td class='mono'>android.permission.READ_EXTERNAL_STORAGE</td><td>低</td><td><span class='perm-level '>未分级</span></td><td class='mono'>—</td><td>—</td></tr>
+            <tr><td class='mono'>android.permission.WRITE_EXTERNAL_STORAGE</td><td>低</td><td><span class='perm-level '>未分级</span></td><td class='mono'>—</td><td>—</td></tr>
+        </tbody>
+    </table>
+</div>
+
+
+<div class="card"><h2>六、隐私政策文件检测</h2><p class="evidence-note">包内文件名、DEX 字符串里的链接与协议措辞都没有命中。这不等于应用没有隐私政策——很多应用是运行时从网络加载，或以 WebView 展示；建议确认应用内与官网入口是否可达、内容是否与实际收集行为一致。</p></div>
+
+<div class="card">
+    <h2>整改顺序（P0 0 / P1 6 / P2 22）</h2>
+    <p style="font-size:13px;color:#666;margin:-4px 0 14px">
+        风险等级说的是「有多严重」，这一节说的是「先动哪」。排序只用两件已经确定的事实：
+        调用点是否落在应用自有代码里、规则本身给的风险等级——不新增任何判定。
+        <b style="font-weight:500">P0</b> 是高风险且能指到具体调用，改掉就消除；
+        <b style="font-weight:500">P1</b> 要么得先确认调用方是谁，要么是中风险但有明确落点；
+        <b style="font-weight:500">P2</b> 归不到自有代码或本身是存在性判断，列入清单随版本清理。
+    </p>
+    <p style="font-size:13px;color:#444">没有 P0：高风险项为 0，或高风险项的调用方还没落到自有代码。
+    直接看下面的 P1 条目（共 6 条），它们都能指到一个具体位置。</p>
+
+    <p style="font-size:12.5px;color:#888;margin-top:10px">
+        P1 / P2 的逐条归类标在下方每条命中的徽标上，可按「全部」筛选后对照。
+        排序不改变任何风险等级，报告前几页的统计口径与这里一致。
+    </p>
+</div>
+
+
+<!-- 七、整改建议汇总 -->
+<div class="card">
+    <h2>七、整改建议汇总</h2>
+    <div id="suggestion-list"></div>
+</div>
+
+<div class="card"><h2>八、组件与硬编码密钥</h2><p class="sec-note">组件存在性依据 APK 类描述符里的包路径（边界匹配，非子串）。本地漏洞库快照：42 个组件 / 79 条 CVE（v16.0）。<b>本节结论不并入高/中/低风险统计与 P0/P1/P2 排序</b>——组件在包内是事实；CVE 判定：受影响 2 条 / 不受影响 2 条 / 需版本确认 9 条（版本只认字符串里的自述格式，取不到就写未取到，不猜）。</p><table class='perm-table'><thead><tr><th>组件</th><th>包路径</th><th>类命中</th><th>库内 CVE</th><th>版本（证据）</th></tr></thead><tbody><tr><td>Bouncy Castle</td><td><span class='mono'>org.bouncycastle</span></td><td>5031</td><td>4</td><td>1.71（证据：BouncyCastle Post-Quantum Security Provider v1.71）</td></tr><tr><td>Material Components</td><td><span class='mono'>com.google.android.material</span></td><td>584</td><td>1</td><td>未取到版本</td></tr><tr><td>AppCompat</td><td><span class='mono'>androidx.appcompat</span></td><td>419</td><td>1</td><td>未取到版本</td></tr><tr><td>RxJava</td><td><span class='mono'>io.reactivex</span></td><td>109</td><td>1</td><td>未取到版本</td></tr><tr><td>Apache Commons</td><td><span class='mono'>org.apache.commons</span></td><td>14</td><td>4</td><td>未取到版本</td></tr><tr><td>Commons IO</td><td><span class='mono'>org.apache.commons.io</span></td><td>11</td><td>2</td><td>未取到版本</td></tr></tbody></table><p class="sec-note mono">逐条证据（前 3 个组件的类描述符样本）：Bouncy Castle → Lorg/bouncycastle/LICENSE;；Material Components → Lcom/google/android/material/R$anim;；AppCompat → Landroidx/appcompat/R$attr;</p><p class='sec-note'>库内 <b>13</b> 条 CVE 与上述组件相关，判定结果：<b>受影响 2 条 / 不受影响 2 条 / 需版本确认 9 条</b>。取到版本的按影响区间逐条比对；未取到版本的仍标「需版本确认」，不硬判。受影响项按修复版本升级后需重扫复核。</p><table class='perm-table'><thead><tr><th>CVE</th><th>组件</th><th>严重度</th><th>受影响版本</th><th>修复版本</th><th>判定</th></tr></thead><tbody><tr><td class='mono'>CVE-2022-42889</td><td>Apache Commons</td><td>critical</td><td class='mono'>1.5-1.9</td><td class='mono'>1.10.0</td><td>需版本确认</td></tr><tr><td class='mono'>CVE-2024-29857</td><td>Bouncy Castle</td><td>high</td><td class='mono'>&lt;1.78</td><td class='mono'>1.78</td><td>受影响（版本 1.71）</td></tr><tr><td class='mono'>CVE-2018-1000180</td><td>Bouncy Castle</td><td>high</td><td class='mono'>&lt;1.60</td><td class='mono'>1.60</td><td>不受影响（版本 1.71）</td></tr><tr><td class='mono'>CVE-2020-28052</td><td>Bouncy Castle</td><td>high</td><td class='mono'>&lt;1.67</td><td class='mono'>1.67</td><td>不受影响（版本 1.71）</td></tr><tr><td class='mono'>CVE-2021-35515</td><td>Apache Commons</td><td>high</td><td class='mono'>&lt;1.21</td><td class='mono'>1.21</td><td>需版本确认</td></tr><tr><td class='mono'>CVE-2023-33201</td><td>Bouncy Castle</td><td>medium</td><td class='mono'>&lt;1.74</td><td class='mono'>1.74</td><td>受影响（版本 1.71）</td></tr><tr><td class='mono'>CVE-2020-11989</td><td>Apache Commons</td><td>medium</td><td class='mono'>&lt;3.10</td><td class='mono'>3.10</td><td>需版本确认</td></tr><tr><td class='mono'>CVE-2024-26308</td><td>Apache Commons</td><td>medium</td><td class='mono'>&lt;3.14.0</td><td class='mono'>3.14.0</td><td>需版本确认</td></tr><tr><td class='mono'>CVE-2021-29425</td><td>Commons IO</td><td>medium</td><td class='mono'>&lt;2.8.0</td><td class='mono'>2.8.0</td><td>需版本确认</td></tr><tr><td class='mono'>CVE-2024-47554</td><td>Commons IO</td><td>medium</td><td class='mono'>&lt;2.16.1</td><td class='mono'>2.16.1</td><td>需版本确认</td></tr></tbody></table><p class='sec-note'>硬编码密钥：扫描 140319 条 DEX 字符串，模式命中 <b>0</b> 条。命中的值已打码，不展示原始字符串；是否为真实有效凭据需人工确认，因此不计入风险统计。</p></div>
+
+<div class="card"><h2>九、OWASP Mobile Top 10 映射</h2><p class="evidence-note">映射依据：按规则 ID 的显式对照表统计命中数（scanner/report_sections.py 的 OWASP_RULE_MAP），不是逐条人工判定；状态为「本次未覆盖」的类别需动态测试或人工审计。</p><table><thead><tr><th>编号</th><th>风险名称</th><th>状态</th><th>依据</th></tr></thead><tbody><tr><td>M1</td><td>不当凭证使用</td><td>命中 1 项</td><td>DATA-005</td></tr><tr><td>M2</td><td>供应链安全不足</td><td>命中 6 个组件 / 0 个 SDK 指纹</td><td>见组件与硬编码密钥章</td></tr><tr><td>M3</td><td>不安全认证/授权</td><td>命中 4 项</td><td>PERM-007、PERM-010、PERM-011 等</td></tr><tr><td>M4</td><td>输入/输出验证不足</td><td>本次未覆盖</td><td>静态规则不判定此类问题，需动态测试或人工审计</td></tr><tr><td>M5</td><td>不安全通信</td><td>命中 2 项</td><td>NET-001、NET-003</td></tr><tr><td>M6</td><td>不安全数据存储</td><td>命中 3 项</td><td>DATA-001、DATA-002、DATA-003</td></tr><tr><td>M7</td><td>隐私控制不足</td><td>命中 6 项</td><td>PRIV-002、PRIV-005、PRIV-006 等</td></tr><tr><td>M8</td><td>安全配置错误</td><td>命中 1 项</td><td>COMP-002</td></tr><tr><td>M9</td><td>不安全加密</td><td>命中 1 项</td><td>DATA-007</td></tr><tr><td>M10</td><td>二进制保护不足</td><td>本次未覆盖</td><td>未检测到加固特征；混淆/反调试等需动态测试或人工审计</td></tr></tbody></table></div>
+
+<!-- 十、免责声明 -->
+<div class="card">
+    <h2>十、免责声明</h2>
+    <p style="font-size:12px;color:#666;">本报告由 App 隐私合规检测工具 v19.32 自动生成，仅供参考。检测结果基于静态代码分析，可能存在误报或漏报。实际合规情况请结合人工审核和动态测试综合判断。本工具仅限用于检测自己拥有或已获书面授权的 Android 应用。</p>
+</div>
+
+<div class="footer">
+    本报告由 App 隐私合规检测工具 v19.32 自动生成 · 仅供参考 · 仅限检测自己拥有或已获授权的应用
+</div>
+
+</div>
+
+<script>
+const results = [{"id": "BEH-001", "name": "检测到获取 IMEI 设备标识符", "type": "api", "risk_level": "medium", "risk_level_cn": "中风险", "description": "代码中存在获取 IMEI（设备唯一标识符）的调用。IMEI 属于可识别个人身份的设备信息，Android 10+ 已禁止第三方应用获取。", "legal_basis": "《个人信息保护法》；《App违法违规收集使用个人信息行为认定方法》- 收集设备标识符", "suggestion": "应移除 IMEI 获取代码；使用 Android ID（Settings.Secure.ANDROID_ID）或 Firebase Instance ID 等替代方案；如必须使用需在隐私政策中明确说明并取得用户同意。", "matched_items": ["Landroid/telephony/TelephonyManager;->getDeviceId"], "match_count": 1, "evidence": "partial", "evidence_note": "调用方为应用打包的第三方 SDK（org.acra.collector.DeviceIdCollector，含同厂商随包 SDK），需确认是否启用及采集范围", "evidence_source": "system", "call_sites": [], "library_call_sites": ["Lorg/acra/collector/DeviceIdCollector;"], "dropped_items": 0, "priority": "P2", "priority_reason": "中风险，但归不到自有代码（SDK 或混淆类名）", "priority_action": "列入清单，等确认归属后再定"}, {"id": "BEH-004", "name": "检测到位置信息获取", "type": "api", "risk_level": "low", "risk_level_cn": "低风险", "description": "代码中存在调用位置服务 API 获取用户地理位置的行为。", "legal_basis": "《个人信息保护法》第二十八条 - 行踪轨迹属于敏感个人信息", "suggestion": "应确认位置获取是否在用户同意后进行；提供关闭定位的选项；遵循最小必要原则，不使用时及时停止定位；避免后台持续定位。", "matched_items": ["Landroid/location/LocationManager;->getLastKnownLocation", "Landroid/location/LocationManager;->isProviderEnabled"], "match_count": 2, "evidence": "weak", "evidence_note": "未找到应用自有代码的调用点，命中仅来自依赖库：androidx/appcompat/app/TwilightManager", "evidence_source": "system", "call_sites": [], "library_call_sites": ["Landroidx/appcompat/app/TwilightManager;"], "dropped_items": 2, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "BEH-005", "name": "检测到通讯录读取", "type": "api", "risk_level": "low", "risk_level_cn": "低风险", "description": "代码中存在读取通讯录的 API 调用，可能收集用户联系人信息。", "legal_basis": "《个人信息保护法》第二十八条", "suggestion": "如非核心功能必需，应移除通讯录读取代码；如确需使用，必须在用户主动触发时请求权限，并在隐私政策中明确说明用途。", "matched_items": ["Landroid/provider/ContactsContract$Contacts;->lookupContact", "Landroid/provider/ContactsContract$Contacts;->openContactPhotoInputStream"], "match_count": 2, "evidence": "weak", "evidence_note": "未找到应用自有代码的调用点，命中仅来自依赖库：com/bumptech/glide/load/data/StreamLocalUriFetcher", "evidence_source": "system", "call_sites": [], "library_call_sites": ["Lcom/bumptech/glide/load/data/StreamLocalUriFetcher;"], "dropped_items": 0, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "BEH-008", "name": "检测到相机调用", "type": "api", "risk_level": "medium", "risk_level_cn": "中风险", "description": "代码中存在相机相关 API 调用，可能拍摄照片或视频。", "legal_basis": "《个人信息保护法》", "suggestion": "应确认相机仅在用户主动触发时调用；提供预览界面让用户知晓；不得后台静默拍摄。", "matched_items": ["Landroid/hardware/Camera;->open", "Landroid/hardware/camera2/CameraManager;->getCameraCharacteristics", "Landroid/hardware/camera2/CameraManager;->getCameraIdList", "Lcom/journeyapps/barcodescanner/camera/CameraManager$CameraPreviewCallback;-><init>", "Lcom/journeyapps/barcodescanner/camera/CameraManager$CameraPreviewCallback;->setCallback"], "match_count": 29, "evidence": "strong", "evidence_note": "", "evidence_source": "system", "call_sites": ["Lorg/fdroid/fdroid/qr/CameraCharacteristicsMinApiLevel21;"], "library_call_sites": [], "dropped_items": 0, "priority": "P1", "priority_reason": "中风险，但能指到自有代码，改起来有明确落点", "priority_action": "改 org.fdroid.fdroid.qr.CameraCharacteristicsMinApiLevel21"}, {"id": "BEH-009", "name": "检测到剪贴板读取", "type": "api", "risk_level": "low", "risk_level_cn": "低风险", "description": "代码中存在读取系统剪贴板的行为，剪贴板可能包含用户复制的敏感信息（密码、验证码等）。", "legal_basis": "《个人信息保护法》；《App违法违规收集使用个人信息行为认定方法》", "suggestion": "应避免在应用启动或后台时自动读取剪贴板；仅在用户主动粘贴时读取；Android 12+ 系统会提示剪贴板访问，应确保行为合理。", "matched_items": ["Landroid/content/ClipboardManager;->getPrimaryClip", "Landroid/content/ClipboardManager;->getPrimaryClipDescription"], "match_count": 2, "evidence": "weak", "evidence_note": "未找到应用自有代码的调用点，命中仅来自依赖库：androidx/appcompat/widget/AppCompatReceiveContentHelper, androidx/compose/ui/platform/AndroidClipboardManager", "evidence_source": "system", "call_sites": [], "library_call_sites": ["Landroidx/appcompat/widget/AppCompatReceiveContentHelper;", "Landroidx/compose/ui/platform/AndroidClipboardManager;"], "dropped_items": 0, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "BEH-010", "name": "检测到已安装应用列表读取", "type": "api", "risk_level": "medium", "risk_level_cn": "中风险", "description": "代码中存在读取设备已安装应用列表的行为，可推断用户兴趣画像。", "legal_basis": "《个人信息保护法》；《App违法违规收集使用个人信息行为认定方法》", "suggestion": "Android 11+ 已限制查询已安装应用，需在 Manifest 中声明 queries；如非必需应移除；使用时应在隐私政策中说明用途。", "matched_items": ["Landroid/content/pm/PackageManager;->getInstalledPackages", "Landroid/content/pm/PackageManager;->queryIntentActivities", "Lorg/fdroid/fdroid/privileged/IPrivilegedService;->getInstalledPackages"], "match_count": 3, "evidence": "strong", "evidence_note": "", "evidence_source": "system", "call_sites": ["Lorg/fdroid/database/AppDaoInt$DefaultImpls;", "Lorg/fdroid/database/DbUpdateChecker;", "Lorg/fdroid/fdroid/FDroidApp;", "Lorg/fdroid/fdroid/nearby/SelectAppsView;", "Lorg/fdroid/fdroid/privileged/IPrivilegedService$Stub;"], "library_call_sites": ["Landroidx/core/widget/TextViewCompat$OreoCallback;", "Lorg/acra/sender/EmailIntentSenderKt;"], "dropped_items": 0, "priority": "P1", "priority_reason": "中风险，但能指到自有代码，改起来有明确落点", "priority_action": "改 org.fdroid.database.AppDaoInt$DefaultImpls"}, {"id": "BEH-011", "name": "检测到 Wi-Fi 信息读取", "type": "api", "risk_level": "low", "risk_level_cn": "低风险", "description": "代码中存在读取 Wi-Fi 状态和信息的行为，Wi-Fi SSID/BSSID 可用于位置推断。", "legal_basis": "《个人信息保护法》", "suggestion": "如非网络状态监测等核心功能，应减少 Wi-Fi 信息读取；Android 10+ 获取 SSID 需要定位权限，应确保用户知情同意。", "matched_items": ["Landroid/net/wifi/WifiManager$MulticastLock;->acquire", "Landroid/net/wifi/WifiManager$MulticastLock;->release", "Landroid/net/wifi/WifiManager$MulticastLock;->setReferenceCounted", "Landroid/net/wifi/WifiManager;->createMulticastLock", "Landroid/net/wifi/WifiManager;->getConnectionInfo"], "match_count": 9, "evidence": "strong", "evidence_note": "", "evidence_source": "system", "call_sites": ["Lorg/fdroid/fdroid/nearby/BonjourManager$1;", "Lorg/fdroid/fdroid/nearby/BonjourManager$2;", "Lorg/fdroid/fdroid/nearby/SwapService;", "Lorg/fdroid/fdroid/nearby/SwapWorkflowActivity;", "Lorg/fdroid/fdroid/nearby/WifiStateChangeService$WifiInfoThread;"], "library_call_sites": [], "dropped_items": 0, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "BEH-012", "name": "检测到蓝牙信息读取", "type": "api", "risk_level": "low", "risk_level_cn": "低风险", "description": "代码中存在蓝牙相关 API 调用，蓝牙设备信息可用于位置追踪和设备识别。", "legal_basis": "《个人信息保护法》", "suggestion": "如非蓝牙连接等核心功能，应移除；使用时应在隐私政策中说明。", "matched_items": ["Landroid/bluetooth/BluetoothAdapter;->cancelDiscovery", "Landroid/bluetooth/BluetoothAdapter;->disable", "Landroid/bluetooth/BluetoothAdapter;->enable", "Landroid/bluetooth/BluetoothAdapter;->getBondedDevices", "Landroid/bluetooth/BluetoothAdapter;->getDefaultAdapter"], "match_count": 27, "evidence": "strong", "evidence_note": "", "evidence_source": "system", "call_sites": ["Lorg/fdroid/fdroid/nearby/BluetoothClient;", "Lorg/fdroid/fdroid/nearby/BluetoothManager$1;", "Lorg/fdroid/fdroid/nearby/BluetoothManager$2;", "Lorg/fdroid/fdroid/nearby/BluetoothManager$3;", "Lorg/fdroid/fdroid/nearby/BluetoothManager;"], "library_call_sites": [], "dropped_items": 0, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "BEH-013", "name": "检测到网络状态持续监听", "type": "api", "risk_level": "low", "risk_level_cn": "低风险", "description": "代码中存在注册网络状态变化广播接收器的行为，可能持续监控用户网络环境。", "legal_basis": "《个人信息保护法》", "suggestion": "应确认网络监听的必要性；避免不必要的持续后台监听；Android 7+ 已限制静态注册 CONNECTIVITY_ACTION 广播。", "matched_items": ["Landroid/net/ConnectivityManager$NetworkCallback;-><init>", "Landroid/net/ConnectivityManager;->getActiveNetwork", "Landroid/net/ConnectivityManager;->getActiveNetworkInfo", "Landroid/net/ConnectivityManager;->getAllNetworks", "Landroid/net/ConnectivityManager;->getNetworkCapabilities"], "match_count": 9, "evidence": "strong", "evidence_note": "", "evidence_source": "system", "call_sites": ["Lorg/fdroid/fdroid/Preferences;", "Lorg/fdroid/fdroid/nearby/BonjourManager;", "Lorg/fdroid/fdroid/net/ConnectivityMonitorService;"], "library_call_sites": ["Landroidx/core/net/ConnectivityManagerCompat$Api16Impl;", "Landroidx/core/net/ConnectivityManagerCompat;", "Landroidx/work/impl/constraints/trackers/NetworkStateTracker24$networkCallback$1;", "Landroidx/work/impl/constraints/trackers/NetworkStateTracker24;", "Landroidx/work/impl/constraints/trackers/NetworkStateTrackerKt;"], "dropped_items": 4, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "BEH-014", "name": "检测到外部存储文件遍历", "type": "api", "risk_level": "medium", "risk_level_cn": "中风险", "description": "代码中存在遍历外部存储目录的行为，可能扫描用户存储的文件列表。", "legal_basis": "《个人信息保护法》；《App违法违规收集使用个人信息行为认定方法》", "suggestion": "应使用 SAF（Storage Access Framework）让用户主动选择文件，而非遍历整个存储目录；避免收集用户文件列表信息。", "matched_items": ["Landroid/os/Environment;->getExternalStorageDirectory"], "match_count": 1, "evidence": "strong", "evidence_note": "", "evidence_source": "system", "call_sites": ["Lorg/fdroid/fdroid/data/App;"], "library_call_sites": ["Landroidx/core/content/FileProvider;", "Lorg/acra/file/Directory$EXTERNAL_STORAGE;"], "dropped_items": 0, "priority": "P1", "priority_reason": "中风险，但能指到自有代码，改起来有明确落点", "priority_action": "改 org.fdroid.fdroid.data.App"}, {"id": "COMP-002", "name": "检测到 WebView 组件", "type": "api", "risk_level": "medium", "risk_level_cn": "中风险", "description": "应用中使用了 WebView 组件，WebView 可能存在 JavaScript 注入、跨域访问等安全风险，且可能通过 WebView 加载未验证的第三方内容。", "legal_basis": "《个人信息保护法》第五十一条；《网络安全法》", "suggestion": "应禁用不必要的 JavaScript 执行（setJavaScriptEnabled(false)）；设置 WebViewClient 限制 URL 跳转；启用安全浏览模式；避免通过 WebView 传递敏感数据；使用 addJavascriptInterface 时需严格校验。", "matched_items": ["Landroid/webkit/WebView;->findAddress", "Lorg/fdroid/fdroid/data/Apk;->getDownloadUrl"], "match_count": 2, "evidence": "strong", "evidence_note": "", "evidence_source": "system", "call_sites": ["Lorg/fdroid/fdroid/net/DownloaderService;"], "library_call_sites": ["Landroidx/core/text/util/LinkifyCompat;"], "dropped_items": 0, "priority": "P2", "priority_reason": "组件/配置的存在性判断，不是一段能改的调用", "priority_action": "按需评估（常见于 WebView、导出组件这类结构性问题）"}, {"id": "NET-001", "name": "检测到 HTTP 明文 URL", "type": "string", "risk_level": "low", "risk_level_cn": "低风险", "description": "代码中硬编码了 HTTP 明文 URL，未使用 HTTPS 加密传输，用户数据可能被网络中间人窃听或篡改。", "legal_basis": "《个人信息保护法》第五十一条 - 应采取加密等安全技术措施；《网络安全法》第二十一条", "suggestion": "应将所有 HTTP 请求升级为 HTTPS；在 networkSecurityConfig 中禁用明文流量；对确实需要 HTTP 的内部服务，应明确配置并确保不传输敏感数据。", "matched_items": ["http://127.0.0.1:64335", "http://localhost", "http://wifi-not-enabled"], "match_count": 3, "evidence": "strong", "evidence_note": "关键词线索，需结合其他证据判断，不作为违规结论", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 11, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "NET-003", "name": "检测到 SSL 校验绕过", "type": "api", "risk_level": "medium", "risk_level_cn": "中风险", "description": "代码中存在自定义 TrustManager 或 HostnameVerifier，可能绕过 SSL 证书校验，导致中间人攻击风险。", "legal_basis": "《个人信息保护法》第五十一条；《网络安全法》", "suggestion": "应移除自定义的信任所有证书的 TrustManager；使用系统默认的 SSL 校验；如需要自签名证书，应将证书固定到应用中（SSL Pinning），而非信任所有证书。", "matched_items": ["Landroid/net/http/X509TrustManagerExtensions;->checkServerTrusted"], "match_count": 1, "evidence": "partial", "evidence_note": "发现空实现的证书校验（org.bouncycastle.est.jcajce.JcaJceUtils$1），但该类位于应用打包的第三方库，非应用自有代码，按待确认处理；该库随应用生效，仍建议核查", "evidence_source": "system", "call_sites": [], "library_call_sites": ["Lokhttp3/OkHttpClient$Builder;", "Lokhttp3/internal/platform/ConscryptPlatform;", "Lokhttp3/internal/platform/android/AndroidCertificateChainCleaner;", "Lorg/bouncycastle/est/jcajce/JcaJceUtils$1;"], "dropped_items": 2, "priority": "P2", "priority_reason": "中风险，但归不到自有代码（SDK 或混淆类名）", "priority_action": "列入清单，等确认归属后再定"}, {"id": "DATA-001", "name": "检测到 SharedPreferences 存储", "type": "api", "risk_level": "medium", "risk_level_cn": "中风险", "description": "应用使用 SharedPreferences 存储数据，应检查是否存储了敏感个人信息（密码、token 等）。", "legal_basis": "《个人信息保护法》第五十一条", "suggestion": "不应在 SharedPreferences 中明文存储密码、token 等敏感信息；应使用 EncryptedSharedPreferences 或 KeyStore 加密存储；检查是否使用了 MODE_WORLD_READABLE 或 MODE_WORLD_WRITEABLE（已废弃但仍可能存在）。", "matched_items": ["Landroid/content/Context;->getSharedPreferences", "Landroid/content/SharedPreferences$Editor;->apply", "Landroid/content/SharedPreferences$Editor;->clear", "Landroid/content/SharedPreferences$Editor;->commit", "Landroid/content/SharedPreferences$Editor;->putBoolean"], "match_count": 36, "evidence": "strong", "evidence_note": "", "evidence_source": "system", "call_sites": ["Lorg/fdroid/fdroid/FDroidApp;", "Lorg/fdroid/fdroid/Preferences;", "Lorg/fdroid/fdroid/nearby/SwapService;", "Lorg/fdroid/fdroid/panic/PanicPreferencesFragment;", "Lorg/fdroid/fdroid/views/PreferencesFragment;"], "library_call_sites": ["Landroidx/preference/Preference;", "Landroidx/preference/PreferenceManager;", "Landroidx/work/impl/RescheduleMigration;", "Landroidx/work/impl/utils/IdGeneratorKt;", "Landroidx/work/impl/utils/PreferenceUtils;"], "dropped_items": 7, "priority": "P1", "priority_reason": "中风险，但能指到自有代码，改起来有明确落点", "priority_action": "改 org.fdroid.fdroid.FDroidApp"}, {"id": "DATA-002", "name": "检测到 SQLite 数据库", "type": "api", "risk_level": "medium", "risk_level_cn": "中风险", "description": "应用使用 SQLite 数据库存储数据，应检查是否存储了敏感个人信息，以及数据库是否加密。", "legal_basis": "《个人信息保护法》第五十一条", "suggestion": "敏感数据应加密存储；可使用 SQLCipher 对数据库进行加密；检查数据库文件是否存储在外部存储；确保不会通过备份泄露数据库内容。", "matched_items": ["Landroid/database/sqlite/SQLiteDatabase;->beginTransaction", "Landroid/database/sqlite/SQLiteDatabase;->beginTransactionNonExclusive", "Landroid/database/sqlite/SQLiteDatabase;->compileStatement", "Landroid/database/sqlite/SQLiteDatabase;->deleteDatabase", "Landroid/database/sqlite/SQLiteDatabase;->endTransaction"], "match_count": 22, "evidence": "strong", "evidence_note": "", "evidence_source": "system", "call_sites": ["Lorg/fdroid/database/FDroidDatabaseInt_Impl$1;", "Lorg/fdroid/database/FDroidDatabaseInt_Impl;", "Lorg/fdroid/fdroid/data/ContentProviderMigrator$ContentProviderDbHelper;", "Lorg/fdroid/fdroid/data/ContentProviderMigrator;"], "library_call_sites": ["Landroidx/room/AutoCloser;", "Landroidx/room/AutoClosingRoomOpenHelper$AutoClosingSupportSQLiteDatabase$attachedDbs$1;", "Landroidx/room/AutoClosingRoomOpenHelper$AutoClosingSupportSQLiteDatabase$execSQL$1;", "Landroidx/room/AutoClosingRoomOpenHelper$AutoClosingSupportSQLiteDatabase$execSQL$2;", "Landroidx/room/AutoClosingRoomOpenHelper$AutoClosingSupportSQLiteDatabase$inTransaction$1;"], "dropped_items": 102, "priority": "P1", "priority_reason": "中风险，但能指到自有代码，改起来有明确落点", "priority_action": "改 org.fdroid.database.FDroidDatabaseInt_Impl$1"}, {"id": "DATA-003", "name": "检测到外部存储写入", "type": "api", "risk_level": "medium", "risk_level_cn": "中风险", "description": "应用向外部存储写入文件，其他应用或用户可直接访问这些文件，存在数据泄露风险。", "legal_basis": "《个人信息保护法》第五十一条；《App违法违规收集使用个人信息行为认定方法》", "suggestion": "敏感数据应存储在应用私有目录（getFilesDir()/getCacheDir()）；如必须存储到外部存储，应对文件进行加密；Android 10+ 推荐使用 MediaStore API 或 SAF。", "matched_items": ["Landroid/os/Environment;->getExternalStorageDirectory", "Landroid/os/Environment;->getExternalStoragePublicDirectory"], "match_count": 2, "evidence": "strong", "evidence_note": "", "evidence_source": "system", "call_sites": ["Lorg/fdroid/fdroid/data/Apk;", "Lorg/fdroid/fdroid/data/App;", "Lorg/fdroid/fdroid/installer/ObfInstallerService;"], "library_call_sites": ["Landroidx/core/content/FileProvider;", "Lorg/acra/file/Directory$EXTERNAL_STORAGE;"], "dropped_items": 0, "priority": "P1", "priority_reason": "中风险，但能指到自有代码，改起来有明确落点", "priority_action": "改 org.fdroid.fdroid.data.Apk"}, {"id": "DATA-005", "name": "检测到硬编码的 API 密钥", "type": "string", "risk_level": "low", "risk_level_cn": "低风险", "description": "代码中可能存在硬编码的 API 密钥、密码或 token，可被反编译提取后滥用。", "legal_basis": "《个人信息保护法》第五十一条；《网络安全法》", "suggestion": "不应在代码中硬编码密钥和密码；应使用 BuildConfig 从环境变量注入，或使用 NDK 在 native 层存储，或通过服务端动态获取；定期轮换泄露的密钥。", "matched_items": ["Alg.Alias.SecretKeyFactory", "Alg.Alias.SecretKeyFactory.", "Alg.Alias.SecretKeyFactory.1.2.840.113549.1.12.1.3", "Alg.Alias.SecretKeyFactory.1.2.840.113549.1.12.1.4", "Alg.Alias.SecretKeyFactory.1.2.840.113549.1.12.1.5"], "match_count": 103, "evidence": "strong", "evidence_note": "关键词线索，需结合其他证据判断，不作为违规结论", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 32, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "DATA-007", "name": "检测到 MD5/SHA1 哈希使用", "type": "api", "risk_level": "low", "risk_level_cn": "低风险", "description": "应用使用了 MD5 或 SHA1 哈希算法，这两种算法已被证明不安全，存在碰撞攻击风险。", "legal_basis": "《个人信息保护法》第五十一条 - 应采取安全技术措施", "suggestion": "不应使用 MD5 或 SHA1 进行密码存储或数据完整性校验；密码应使用 bcrypt、scrypt 或 Argon2 等慢哈希算法；数据完整性应使用 SHA-256 或更高强度算法。", "matched_items": ["Lorg/fdroid/index/IndexUtils;->md5$index_release"], "match_count": 1, "evidence": "weak", "evidence_note": "命中来自业务/封装类同名方法，未锚定系统框架 API，需人工复核", "evidence_source": "app", "call_sites": ["Lorg/fdroid/index/IndexUtils;"], "library_call_sites": ["Lokhttp3/CertificatePinner$Companion;", "Lokhttp3/CertificatePinner;", "Lokhttp3/internal/ws/RealWebSocket;", "Lorg/bouncycastle/asn1/x509/AuthorityKeyIdentifier;", "Lorg/bouncycastle/cert/bc/BcX509ExtensionUtils$SHA1DigestCalculator;"], "dropped_items": 32, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "PERM-007", "name": "申请相机权限", "type": "permission", "risk_level": "medium", "risk_level_cn": "中风险", "description": "应用申请了相机权限，可访问摄像头拍摄照片或视频。", "legal_basis": "《个人信息保护法》第二十八条", "suggestion": "如非扫码、拍照等核心功能必需，应移除；使用时必须在用户主动触发时申请，不得预先申请。", "matched_items": ["android.permission.CAMERA"], "match_count": 1, "evidence": "partial", "evidence_note": "权限声明事实：已定位到 android.permission.CAMERA 的运行时申请点（com.journeyapps.barcodescanner.CaptureManager），但调用方为混淆类名或第三方 SDK，无法确认属于应用自有代码；按清单事实处理，需结合反混淆或运行时验证核对", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 0, "priority": "P2", "priority_reason": "中风险，但归不到自有代码（SDK 或混淆类名）", "priority_action": "列入清单，等确认归属后再定"}, {"id": "PERM-010", "name": "申请读取外部存储权限", "type": "permission", "risk_level": "low", "risk_level_cn": "低风险", "description": "应用申请了读取外部存储权限，可访问用户存储在 SD 卡上的文件。", "legal_basis": "《个人信息保护法》", "suggestion": "如非文件选择、图片浏览等功能必需，应使用 SAF（Storage Access Framework）替代；Android 13+ 应使用细分媒体权限。", "matched_items": ["android.permission.READ_EXTERNAL_STORAGE"], "match_count": 1, "evidence": "strong", "evidence_note": "", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 0, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "PERM-011", "name": "申请写入外部存储权限", "type": "permission", "risk_level": "low", "risk_level_cn": "低风险", "description": "应用申请了写入外部存储权限，可修改用户存储在 SD 卡上的文件。", "legal_basis": "《个人信息保护法》", "suggestion": "优先使用应用私有目录存储，避免申请外部存储写入权限；Android 10+ 推荐使用 MediaStore API。", "matched_items": ["android.permission.WRITE_EXTERNAL_STORAGE"], "match_count": 1, "evidence": "strong", "evidence_note": "", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 0, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "PERM-014", "name": "申请安装应用权限", "type": "permission", "risk_level": "medium", "risk_level_cn": "中风险", "description": "应用申请了安装其他应用的权限，存在静默安装恶意软件的风险。", "legal_basis": "工信部《关于开展APP侵害用户权益专项整治工作的通知》", "suggestion": "除非是应用商店类应用，否则应移除该权限；应用更新应通过官方应用商店进行。", "matched_items": ["android.permission.REQUEST_INSTALL_PACKAGES"], "match_count": 1, "evidence": "strong", "evidence_note": "权限声明事实：仅 AndroidManifest 声明该权限，未在应用自有代码中找到 requestPermissions 运行时申请调用；按清单事实处理，需核对是否实际申请、采集", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 0, "priority": "P2", "priority_reason": "只有清单声明，应用代码里没有申请调用", "priority_action": "确认清单里这条权限是否还需要（常见于 SDK 清单合并带入）"}, {"id": "PRIV-002", "name": "检测到数据出境相关代码", "type": "string", "risk_level": "low", "risk_level_cn": "低风险", "description": "检测到应用中存在数据出境相关的代码或境外服务器地址。个人信息出境需满足法定条件并完成安全评估。", "legal_basis": "《个人信息保护法》第三十八条 - 个人信息出境需通过安全评估、认证或签订标准合同", "suggestion": "如确需向境外提供个人信息，应完成个人信息出境安全评估或签订标准合同；在隐私政策中明确告知数据出境情况；考虑将数据存储在境内服务器。", "matched_items": ["amazonaws.com"], "match_count": 1, "evidence": "strong", "evidence_note": "关键词线索，需结合其他证据判断，不作为违规结论", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 0, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "PRIV-005", "name": "检测到SDK初始化在用户同意之前", "type": "string", "risk_level": "low", "risk_level_cn": "低风险", "description": "检测到第三方SDK可能在用户同意隐私政策之前就被初始化，属于\"未同意先收集\"的违规行为。", "legal_basis": "《个人信息保护法》第十三条 - 处理个人信息应取得个人同意；《App违法违规收集使用个人信息行为认定方法》- 未经同意收集个人信息", "suggestion": "所有收集个人信息的SDK应在用户同意隐私政策之后再初始化；在用户同意前不应调用任何收集个人信息的API；可先初始化不收集信息的基础功能模块。", "matched_items": ["Cannot reschedule jobs. WorkManager needs to be initialized via a ContentProvider#onCreate() or an Application#onCreate().", "WorkManager needs to be initialized via a ContentProvider#onCreate() or an Application#onCreate()."], "match_count": 2, "evidence": "weak", "evidence_note": "命中为通用单词/日志文案，缺乏调用上下文，证据不足", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 0, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "PRIV-006", "name": "检测到敏感个人信息处理", "type": "string", "risk_level": "low", "risk_level_cn": "低风险", "description": "检测到应用中存在处理敏感个人信息的相关代码。敏感个人信息处理需取得用户单独同意，并具有特定目的和充分必要性。", "legal_basis": "《个人信息保护法》第二十八条 - 敏感个人信息包括生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹等", "suggestion": "处理敏感个人信息应取得用户单独同意；在隐私政策中单独说明处理目的、方式和必要性；仅在具有特定目的和充分必要性时处理敏感个人信息。", "matched_items": ["BiometricInfo", "CreditCardExpirationDate", "CreditCardExpirationDay", "CreditCardExpirationMonth", "CreditCardExpirationYear"], "match_count": 20, "evidence": "strong", "evidence_note": "关键词线索，需结合其他证据判断，不作为违规结论", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 8, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "PRIV-008", "name": "检测到个人信息删除权相关代码", "type": "string", "risk_level": "low", "risk_level_cn": "低风险", "description": "检测到应用中是否存在个人信息删除相关功能。应用应提供个人信息删除渠道。", "legal_basis": "《个人信息保护法》第四十七条 - 个人有权请求删除个人信息", "suggestion": "应提供便捷的个人信息删除渠道；在符合法定情形时应主动删除个人信息；删除请求应在合理期限内响应。", "matched_items": ["the system failed to delete the package since the user is restricted."], "match_count": 1, "evidence": "weak", "evidence_note": "命中为通用单词/日志文案，缺乏调用上下文，证据不足", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 1, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "PRIV-010", "name": "检测到Cookie/同类技术使用", "type": "string", "risk_level": "low", "risk_level_cn": "低风险", "description": "检测到应用中存在Cookie或同类技术使用。使用Cookie等跟踪技术应告知用户并取得同意。", "legal_basis": "《个人信息保护法》；《App违法违规收集使用个人信息行为认定方法》", "suggestion": "应在隐私政策中说明Cookie等技术的使用目的；提供关闭Cookie的选项；不得使用Cookie收集与功能无关的个人信息。", "matched_items": ["()Lokhttp3/CookieJar;", "(Lokhttp3/CookieJar;)V", "CookieHandler", "CookieJar.kt", "Set-Cookie"], "match_count": 12, "evidence": "strong", "evidence_note": "关键词线索，需结合其他证据判断，不作为违规结论", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 4, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}, {"id": "PRIV-012", "name": "检测到第三方数据共享相关代码", "type": "string", "risk_level": "low", "risk_level_cn": "低风险", "description": "检测到应用中存在向第三方共享、转让个人信息的相关代码。向第三方提供个人信息应告知并取得单独同意。", "legal_basis": "《个人信息保护法》第二十三条 - 向第三方提供个人信息应告知接收方信息并取得单独同意", "suggestion": "向第三方提供个人信息应告知接收方名称、联系方式、处理目的、处理方式和个人信息种类；取得用户单独同意；与接收方约定处理目的、期限、方式和安全措施；对接收方处理活动进行监督。", "matched_items": ["CDHwithSHA1KDFAndSharedInfo", "CDHwithSHA224KDFAndSharedInfo", "CDHwithSHA256KDFAndSharedInfo", "CDHwithSHA384KDFAndSharedInfo", "CDHwithSHA512KDFAndSharedInfo"], "match_count": 32, "evidence": "strong", "evidence_note": "关键词线索，需结合其他证据判断，不作为违规结论", "evidence_source": null, "call_sites": [], "library_call_sites": [], "dropped_items": 19, "priority": "P2", "priority_reason": "低风险或提示项", "priority_action": "随版本清理"}];
+let currentFilter = 'all';
+let currentSearch = '';
+
+function renderIssues() {
+    const list = document.getElementById('issue-list');
+    let filtered = results.filter(r => {
+        if (currentFilter !== 'all' && r.risk_level !== currentFilter) return false;
+        if (currentSearch) {
+            const s = currentSearch.toLowerCase();
+            return r.name.toLowerCase().includes(s) || r.id.toLowerCase().includes(s) || r.description.toLowerCase().includes(s);
+        }
+        return true;
+    });
+
+    if (filtered.length === 0) {
+        list.innerHTML = '<p style="text-align:center;color:#999;padding:20px;">没有匹配的问题</p>';
+        return;
+    }
+
+    const order = {high:0, medium:1, low:2, info:3};
+    const prank = {P0:0, P1:1, P2:2};
+    filtered.sort((a,b) => ((prank[a.priority]||9) - (prank[b.priority]||9)) || ((order[a.risk_level]||9) - (order[b.risk_level]||9)));
+
+    list.innerHTML = filtered.map((r, i) => `
+        <div class="issue-item" data-risk="${r.risk_level}">
+            <div class="issue-header" onclick="this.parentElement.classList.toggle('open')">
+                <span class="issue-badge badge-${r.risk_level}">${r.risk_level_cn}</span>
+                ${r.priority ? `<span class="prio-badge prio-${r.priority}">${r.priority}</span>` : ''}
+                <span class="issue-title">${r.name}</span>
+                <span class="issue-id">${r.id}</span>
+                <span class="issue-toggle">▶</span>
+            </div>
+            <div class="issue-body">
+                <p><span class="label">问题描述：</span>${r.description}</p>
+                ${r.priority_reason ? `<p><span class="label">整改顺序：</span>${r.priority_reason}${r.priority_action ? '，' + r.priority_action : ''}</p>` : ''}
+                ${r.legal_basis ? `<p class="legal"><span class="label">法规依据：</span>${r.legal_basis}</p>` : ''}
+                ${r.matched_items && r.matched_items.length ? `<p><span class="label">检测证据：</span></p>${r.matched_items.slice(0,8).map(e => `<div class="evidence">${e}</div>`).join('')}` : ''}
+                ${r.evidence_note ? `<p class="evidence-note"><span class="label">证据说明：</span>${r.evidence_note}</p>` : ''}
+                ${r.suggestion ? `<p class="suggestion"><span class="label">整改建议：</span>${r.suggestion}</p>` : ''}
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderSuggestions() {
+    const list = document.getElementById('suggestion-list');
+    const withSuggestion = results.filter(r => r.suggestion);
+    const order = {high:0, medium:1, low:2, info:3};
+    withSuggestion.sort((a,b) => (order[a.risk_level]||9) - (order[b.risk_level]||9));
+    list.innerHTML = withSuggestion.map((r, i) => `
+        <p style="margin:8px 0;font-size:13px;">
+            <span class="issue-badge badge-${r.risk_level}" style="margin-right:8px;">${r.risk_level_cn}</span>
+            <strong>${r.name}：</strong>${r.suggestion}
+        </p>
+    `).join('');
+}
+
+function filterIssues(level) {
+    currentFilter = level;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    renderIssues();
+}
+
+function searchIssues(val) {
+    currentSearch = val;
+    renderIssues();
+}
+
+// 初始化
+renderIssues();
+renderSuggestions();
+</script>
+</body>
+</html>
