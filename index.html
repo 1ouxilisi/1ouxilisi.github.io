@@ -466,7 +466,7 @@
 
     <article class="project">
       <div class="project-media contain" style="background:#0f1115">
-        <span class="media-tag">LIVE · 8000 PASSAGES</span>
+        <span class="media-tag">LIVE · <span id="rag-count">8000 PASSAGES</span></span>
         <img src="assets/rag-demo.webp" alt="rag-demo-api 问答页面：爬行垫问题已作答，带 [1] 引用与 1.07s 耗时" />
       </div>
       <div class="project-body">
@@ -480,7 +480,7 @@
           <div class="metric"><b>1.1 s</b><span>单问延迟</span></div>
         </div>
         <div class="tags"><span>FastAPI</span><span>BM25</span><span>bge-m3</span><span>Qwen3-8B</span><span>Ollama</span><span>引用溯源</span></div>
-        <div class="links"><a href="https://colored-contributing-unsubscribe-explains.trycloudflare.com" target="_blank" rel="noopener">在线试用 ↗</a> <a href="https://github.com/1ouxilisi/rag-demo-api" target="_blank" rel="noopener">GitHub 仓库 ↗</a> <span class="muted-link">演示跑在本机，可能离线</span></div>
+        <div class="links"><a href="https://colored-contributing-unsubscribe-explains.trycloudflare.com" target="_blank" rel="noopener">在线试用 ↗</a> <a href="https://github.com/1ouxilisi/rag-demo-api" target="_blank" rel="noopener">GitHub 仓库 ↗</a> <span class="muted-link" id="rag-state">演示跑在本机，可能离线</span></div>
       </div>
     </article>
 
@@ -852,5 +852,26 @@
   </footer>
 
 </div>
+
+<script>
+// 用 demo 自己的 /stats 证明它是活的：地址变了 publish-url 会改 href，这里只读 href，不写死。
+(function () {
+  var link = document.querySelector('a[href*="trycloudflare.com"]');
+  var count = document.getElementById('rag-count');
+  var state = document.getElementById('rag-state');
+  if (!link || !count || !state) return;
+  var base = link.href.replace(/\/$/, '');
+  fetch(base + '/stats', { signal: AbortSignal.timeout(4000) })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) {
+      if (!s || !s.asks) return;
+      count.textContent = s.asks + ' 问已答';
+      count.parentNode.title = '统计自服务本次启动，重启清零';
+      var pct = Math.round((s.refusal_rate || 0) * 100);
+      state.textContent = '在线 · 平均 ' + s.avg_latency_s + 's · 拒答 ' + pct + '%';
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
