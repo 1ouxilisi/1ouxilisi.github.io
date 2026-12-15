@@ -82,32 +82,32 @@
   @media print{
     html,body{background:#fff}
     .page{width:auto;margin:0;padding:0;box-shadow:none}
-    @page{size:A4;margin:8mm 12mm}
+    @page{size:A4;margin:7mm 11mm}
     .back{display:none}
     .noprint{display:none}
     .printonly{display:inline;font-family:var(--mono);font-size:8px;color:#6f675b;margin:5px 0 0!important}
     .hero-top{padding-bottom:8px}
     .contact{font-size:9px;line-height:1.6}
     .name{font-size:15px}.name .alias{font-size:12px}
-    h1{font-size:27px;margin-top:11px}
-    .lede{font-size:10.6px;line-height:1.72;margin-top:8px;max-width:none}
+    h1{font-size:25px;margin-top:9px}
+    .lede{font-size:10.2px;line-height:1.66;margin-top:6px;max-width:none}
     .sec{margin-top:8px}
     .sec-head{padding-bottom:5px}
     .sec-head .num{font-size:8.5px}
     .sec-head h2{font-size:15px}
     .sec-head .note{font-size:8.5px}
-    .svc{padding:5px 0 4px}
+    .svc{padding:4px 0 3px}
     .svc-head h3{font-size:14px}
     .price{font-size:9.6px}
-    .svc p{font-size:9.7px;line-height:1.6;margin-top:4px}
-    .svc .row{font-size:9.3px;line-height:1.6;margin-top:3px}
+    .svc p{font-size:9.4px;line-height:1.54;margin-top:3px}
+    .svc .row{font-size:9px;line-height:1.54;margin-top:2px}
     .tagline{display:none}
     ul.plain{margin-top:8px}
-    ul.plain li{font-size:9.7px;line-height:1.62;margin:4px 0;padding-left:12px}
+    ul.plain li{font-size:9.4px;line-height:1.56;margin:3px 0;padding-left:12px}
     ul.plain li:before{top:7px;width:4px;height:4px}
-    .note-box{margin-top:10px;padding:8px 12px;font-size:9.6px;line-height:1.62}
-    .start{margin-top:10px;font-size:9.8px;line-height:1.72}
-    footer{margin-top:6px;padding-top:5px}
+    .note-box{margin-top:8px;padding:7px 10px;font-size:9.3px;line-height:1.56}
+    .start{margin-top:8px;font-size:9.4px;line-height:1.64}
+    footer{margin-top:4px;padding-top:4px}
     footer .f-l{font-size:10.5px}
     footer .f-r{font-size:8px}
     p{margin:0}
@@ -134,7 +134,7 @@
 
   <!-- 01 -->
   <section class="sec">
-    <div class="sec-head"><span class="num">01</span><h2>我接什么</h2><span class="note">四类，其余可以直接问</span></div>
+    <div class="sec-head"><span class="num">01</span><h2>我接什么</h2><span class="note">五类，其余可以直接问</span></div>
 
     <div class="svc">
       <div class="svc-head"><h3>LLM 应用交付（RAG / Agent / MCP）</h3><span class="price">¥30,000–80,000 / 项目</span></div>
@@ -147,7 +147,7 @@
       <div class="svc-head"><h3>评测体系与红队</h3><span class="price">¥20,000–50,000 / 项目</span></div>
       <p>最擅长的一类。出题、写参考答案、定评分维度、造对抗变体，正负对照一起交。只报一个"通过率 92%"的报告没有意义——我要给的是分项结论，包括对我自己不利的那些。</p>
       <div class="row"><b>交付</b>：题集（含良性 / 对抗分组）+ 评测脚本 + 对比报告 + 复跑命令</div>
-      <div class="row"><b>周期</b>：2–4 周　　<b>规模参考</b>：95 条评测集 + 274 项回归这一档</div>
+      <div class="row"><b>周期</b>：2–4 周　　<b>规模参考</b>：95 条评测集 + 307 项回归这一档</div>
     </div>
 
     <div class="svc">
@@ -162,7 +162,9 @@
       <p>给已有的 AI 系统做一次体检：指标是不是可信、评测有没有区分度、降级路径是不是真能用、成本结构是不是合理。适合已经上线但心里没底、或者要给别人看的团队。</p>
       <div class="row"><b>交付</b>：8–15 页报告 + 60 分钟讲解　　<b>周期</b>：5–7 个工作日</div>
       <div class="row"><b>说明</b>：这类最便宜，也最适合先试一次合作</div>
+      <div class="row"><b>另有产品化的一项</b>：单个算例的城网校核——20 条规则（单算例适用 19 条）、七项交叉校核、含 K_T 的 IEC 60909、六张 A2 图纸 + DXF、335 项测试。范围固定、3 天交付，价格低于第 03 节的下限，是唯一的例外</div>
     </div>
+
   </section>
 
   <!-- 02 -->
@@ -186,7 +188,7 @@
     <ul class="plain no">
       <li>需要驻场、打卡、进内部周会汇报的</li>
       <li>只要求「能跑就行」、不接受验收用例的</li>
-      <li>预算 5,000 以下的零碎改动——可以直接问，但我多半会建议你找更便宜的人</li>
+      <li>预算 5,000 以下的零碎改动——可以直接问，但我多半会建议你找更便宜的人。唯一例外是产品化的城网校核：范围固定、交付固定、不来回沟通，1.5 小时的工时开工前就已知</li>
       <li>模型训练与算法研究（微调可做，训练不做）</li>
     </ul>
   </section>
