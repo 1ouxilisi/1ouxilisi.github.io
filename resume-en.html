@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hongxin Zhang · Resume</title>
+<style>
+  @page { size: A4; margin: 12mm 15mm 11mm 15mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Noto Serif CJK SC", Georgia, "Times New Roman", serif;
+         font-size: 9.05pt; line-height: 1.37; color: #1a1a1a; }
+  h1 { font-size: 18pt; margin: 0 0 1.4mm; font-weight: 700; letter-spacing: -.005em; }
+  h1 small { font-size: 9.2pt; font-weight: 400; color: #444; margin-left: 3mm; font-family: sans-serif; }
+  .target { font-family: sans-serif; font-size: 9.4pt; margin-bottom: 1.2mm; }
+  .contact { font-family: sans-serif; font-size: 8.4pt; color: #444;
+             border-bottom: .5pt solid #222; padding-bottom: 2mm; margin-bottom: 3mm; }
+  .contact span { margin-right: 4.5mm; }
+  h2 { font-family: sans-serif; font-size: 7.6pt; letter-spacing: .16em; color: #8a3a12; font-weight: 700;
+       margin: 2.6mm 0 1.3mm; padding-top: 1.1mm; border-top: .5pt solid #bbb; }
+  p { margin: 0 0 1.2mm; }
+  ul { margin: 0; padding-left: 4.4mm; }
+  li { margin: 0 0 .85mm; }
+  .item { margin-bottom: 2.2mm; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .item-title { font-weight: 700; font-size: 9.9pt; font-family: sans-serif; }
+  .item-meta { font-family: sans-serif; font-size: 8.2pt; color: #555; white-space: nowrap; }
+  .item-link { font-family: sans-serif; font-size: 8.2pt; color: #555; margin-bottom: .9mm; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .row .left { font-weight: 700; font-family: sans-serif; }
+  .row .right { font-family: sans-serif; font-size: 8.4pt; color: #555; white-space: nowrap; }
+  .kv { display: grid; grid-template-columns: 24mm 1fr; gap: .6mm 2mm; font-size: 8.9pt; }
+  .kv dt { font-family: sans-serif; color: #555; }
+  .kv dd { margin: 0; }
+  b { font-weight: 650; }
+  .note { font-family: sans-serif; font-size: 8pt; color: #666; }
+</style></head><body>
+
+<h1>Hongxin Zhang <small>Ouxi</small></h1>
+<div class="target">AI Application Engineer · Power Systems Software — remote, full-time</div>
+<div class="contact">
+  <span>1401360873@qq.com</span><span>WeChat: ouxijunshen</span><span>github.com/1ouxilisi</span><span>1ouxilisi.github.io</span><span>Ruili, Yunnan, China · UTC+8</span>
+</div>
+
+<h2>PROFILE</h2>
+<p>Six years building model-backed systems end to end — requirements, architecture, implementation, evaluation, deployment. Domains: live-commerce compliance, automotive aftermarket, jade retail, industrial documents. I report recall, false-positive rate and P50 latency rather than feature lists. Two non-AI tracks: an SHA-256 accelerator taken from RTL to GDSII on sky130A, and citygrid, an urban grid planner that turns Chinese grid codes into executable checks. Remote only, 35 h/week.</p>
+
+<h2>SELECTED WORK</h2>
+
+<div class="item">
+  <div class="item-head">
+    <div class="item-title">livestream-compliance-guard — live-commerce script compliance</div>
+    <div class="item-meta">Python · v0.19.3 · 306 tests</div>
+  </div>
+  <div class="item-link">github.com/1ouxilisi/livestream-compliance-guard</div>
+  <ul>
+    <li>A rule engine that decides whether a live-commerce script is legal <em>before</em> it is spoken, exposed as an MCP tool any agent can call: <b>18 core rules, each mapped to its statute article</b> (24 active with the food / cosmetics plugins), 73 rewrite substitutions, and two normalisation layers that catch padding and emoji bypasses such as “最 好” or “NO·1”.</li>
+    <li><b>306 pytest green</b>; 95 rule-layer eval cases (40 benign / 55 adversarial) with <b>100%</b> high-risk detection and <b>0</b> false positives on clean copy; on 100 public jade-livestream utterances, 22/22 high-risk recall and 0/18 false positives; <b>561/561</b> on the mutation gate (6 normalisation classes + 5 stacking classes).</li>
+    <li>Rule layer runs at <b>P50 1.1 ms</b> per sentence on one laptop, core has zero third-party dependencies; the same engine backs the HTTP API, the printable audit report and an in-browser sandbox.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="item-head">
+    <div class="item-title">citygrid — urban distribution grid planning, as software</div>
+    <div class="item-meta">Python · v2.53.0 · 333 tests</div>
+  </div>
+  <div class="item-link">github.com/1ouxilisi/citygrid</div>
+  <ul>
+    <li>Codes as software: <b>20 clauses, each carrying its source article</b> (19 apply to any given case), 7 cross-checks. Input is land area, load density and transformer types; output is substation count and capacity, 10 kV feeder count, a compliance table, a cost estimate and six A2 drawings.</li>
+    <li>IEC 60909 with transformer impedance correction K<sub>T</sub>: the worked example computes <b>37.70 kA without the correction and 38.08 kA with it</b>. Plotted against grid strength the two curves cross the 40 kA switchgear rating about 0.4 kA apart — the price gap between a 40 kA and a 50 kA board.</li>
+    <li>Shanghai Shibei, 390.81 km² / 5,719 MW: 19 clauses apply — 11 pass, 8 fail, four severe. One command emits four signable deliverables; every number re-derives from one JSON.</li>
+  </ul>
+</div>
+
+<h2>EXPERIENCE</h2>
+<div class="row"><div class="left">Independent engineer — AI applications</div><div class="right">Jul 2020 – present · remote</div></div>
+<ul style="margin-top:1.2mm">
+  <li><b>Delivery:</b> 10+ AI applications shipped, each through the same path — scope, model choice, implementation, evaluation, deployment — with Docker / Linux deployment and process docs handed over.</li>
+  <li><b>Evaluation harness:</b> every delivery ships with a rerun-able eval and regression set — 95 rule-layer cases + 306 regression tests, and Recall@3 / MRR@3 compared across vector, BM25 and hybrid RRF under one protocol.</li>
+  <li><b>Vertical agent:</b> domain knowledge structured into 6 MCP tools (fault-code lookup, structured diagnosis, safety rewriting, batch screening). One core serves Web / REST / MCP; deterministic tools cost no marginal tokens.</li>
+  <li><b>Hardware:</b> SHA-256 accelerator from Verilog to GDSII on sky130A with OpenLane 1.1.1 — 18 ns timing closure, 218 DRC violations → 0, LVS matched across 34,289 instances / 94 ports, XOR diff 0.</li>
+  <li><b>Habits:</b> Python / FastAPI / pytest / Git / Docker; interfaces and flows documented; regression cases first; every deliverable ships with a rerun-able evaluation report.</li>
+</ul>
+
+<h2>EDUCATION</h2>
+<div class="row"><div class="left">Kunming Univ. of Science &amp; Technology, Jinqiao College</div><div class="right">BEng, Electrical Engineering &amp; Automation · 2016.09 – 2020.06</div></div>
+
+<h2>SKILLS</h2>
+<dl class="kv">
+  <dt>Stack</dt><dd>Python, SQL, Bash; JavaScript enough to ship a front end; FastAPI, Docker, Linux, pytest, Git</dd>
+  <dt>Focus</dt><dd>LLM applications, retrieval (RAG), agent / MCP tool orchestration, eval-set and rubric design, content-safety review; power-system planning and IEC 60909 short-circuit calculation</dd>
+</dl>
+<p class="note">Latency figures are in-process measurements on one laptop, for comparison only — not a production SLA.</p>
+
+</body></html>

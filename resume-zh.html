@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>张鸿鑫 · 简历</title>
+<style>
+  @page { size: A4; margin: 13mm 15mm 12mm 15mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+         font-size: 9.4pt; line-height: 1.45; color: #1a1a1a; }
+  h1 { font-size: 18.5pt; margin: 0 0 1.5mm; letter-spacing: .02em; font-weight: 700; }
+  h1 small { font-size: 9.4pt; font-weight: 400; color: #444; margin-left: 3mm; letter-spacing: 0; }
+  .target { font-size: 9.6pt; color: #111; margin-bottom: 1.2mm; }
+  .contact { font-size: 8.6pt; color: #444; border-bottom: .5pt solid #222; padding-bottom: 2mm; margin-bottom: 3mm; }
+  .contact span { margin-right: 4mm; }
+  h2 { font-size: 7.8pt; letter-spacing: .16em; color: #8a3a12; font-weight: 700;
+       margin: 3.2mm 0 1.6mm; padding-top: 1.4mm; border-top: .5pt solid #bbb; }
+  p { margin: 0 0 1.2mm; }
+  ul { margin: 0; padding-left: 4.2mm; }
+  li { margin: 0 0 1.1mm; }
+  .item { margin-bottom: 2.4mm; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .item-title { font-weight: 700; font-size: 10pt; }
+  .item-meta { font-size: 8.2pt; color: #555; white-space: nowrap; }
+  .item-link { font-size: 8.2pt; color: #555; margin-bottom: 1mm; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .row .left { font-weight: 700; }
+  .row .right { font-size: 8.4pt; color: #555; white-space: nowrap; }
+  .kv { display: grid; grid-template-columns: 22mm 1fr; gap: .6mm 2mm; font-size: 8.9pt; }
+  .kv dt { color: #555; }
+  .kv dd { margin: 0; }
+  b { font-weight: 650; }
+  .note { font-size: 8.2pt; color: #666; }
+</style></head><body>
+
+<h1>张鸿鑫 <small>欧西</small></h1>
+<div class="target">意向岗位：AI 应用工程师 / 电力系统软件（远程全职）</div>
+<div class="contact">
+  <span>1401360873@qq.com</span><span>微信 ouxijunshen</span><span>github.com/1ouxilisi</span><span>1ouxilisi.github.io</span><span>云南 · 德宏</span>
+</div>
+
+<h2>职业概述 PROFILE</h2>
+<p>6 年 AI 应用工程经验，电气工程本科出身。独立承接从需求拆解、技术选型到评测上线的完整交付，覆盖直播电商合规、新能源汽修后市场、翡翠零售、工业文档四类行业。习惯用可复跑指标（召回率、误报率、P50 延迟、DRC/LVS）而不是功能清单说明结果。另有 SHA-256 加速器 RTL→GDSII 流片、MuJoCo 具身仿真、城市配电网规划软件三块差异化经历。只接远程，每周可投入 35 小时。</p>
+
+<h2>代表项目 SELECTED WORK</h2>
+
+<div class="item">
+  <div class="item-head">
+    <div class="item-title">livestream-compliance-guard · 直播电商合规守卫</div>
+    <div class="item-meta">Python · v0.19.3 · 306 项测试</div>
+  </div>
+  <div class="item-link">github.com/1ouxilisi/livestream-compliance-guard</div>
+  <ul>
+    <li>广告法极限词与平台规则的实时判定引擎，可作为 MCP 工具被任意 Agent 调用：<b>18 条核心规则逐条映射法条</b>（叠加食品 / 化妆品插件共 24 条生效）、73 组改写替换；两层归一化拦「最 好」「NO·1」「微❤」这类插字与 emoji 绕过。</li>
+    <li><b>306 项 pytest 全绿</b>；95 条规则层评测（良性 40 / 对抗 55）高危检出 <b>100%</b>、干净话术误报 <b>0</b>；100 条公开抖音翡翠话术真实语料 22/22 高危召回、0/18 误报；变形门禁 <b>561/561</b>（6 类归一化 + 5 类叠加）。</li>
+    <li>规则层单机 <b>P50 1.1 ms</b>，核心零第三方依赖；在线 API、整场体检报告、浏览器端同引擎沙盘三处同源。</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="item-head">
+    <div class="item-title">citygrid · 城市配电网规划参数化生成器</div>
+    <div class="item-meta">Python · v2.53.0 · 333 项测试</div>
+  </div>
+  <div class="item-link">github.com/1ouxilisi/citygrid</div>
+  <ul>
+    <li>把城网规划规范写成可执行软件：<b>20 条规则各带条文出处</b>（单个算例适用 19 条）、7 项交叉校核；输入用地面积、负荷密度与主变配置，输出站数容量、10kV 回数、合规表、投资估算与 6 张 A2 图纸。</li>
+    <li>IEC 60909 短路模块含变压器阻抗校正系数 K<sub>T</sub>：主算例 <b>37.70 → 38.08 kA</b>（差 1.06%）；把 Ik″ 画成电网强度的函数，去 / 加校正两条曲线跨 40 kA 开关柜额定线只差约 0.4 kA —— 这 0.4 kA 就是 40 kA 与 50 kA 柜的差价。</li>
+    <li>上海算例 390.81 km² / 5719 MW 输出 19 项适用条款：通过 11、不通过 8（4 项严重）。一条命令产出四份可签字交付物，每个数字可复跑。</li>
+  </ul>
+</div>
+
+<h2>工作经历 WORK EXPERIENCE</h2>
+<div class="row"><div class="left">独立开发 · AI 应用工程</div><div class="right">2020.07 — 至今 · 远程</div></div>
+<ul style="margin-top:1.2mm">
+  <li><b>交付形态：</b>累计交付 10 余个 AI 应用项目，每个按「需求拆解—技术选型—实现—评测—部署」完整走完，交付物含 Docker / Linux 部署与流程文档。</li>
+  <li><b>评测体系：</b>每个交付自带可复跑评测与回归用例——规则层 95 条评测集 + 306 项回归、检索侧 Recall@3 / MRR@3 同口径对比（vector / BM25 / 混合 RRF），指标进报告而不是功能清单。</li>
+  <li><b>垂直 Agent：</b>把行业知识结构化为 6 个 MCP 工具（故障码查询、结构化诊断、安全改写、整场批量检测等），一套核心同时支撑 Web / REST / MCP 三端，确定性工具零边际 token 成本。</li>
+  <li><b>硬件侧：</b>基于 sky130A PDK 与 OpenLane 1.1.1 独立完成 SHA-256 加速器 RTL→GDSII 全流程，18 ns 时序收敛，218 项 DRC 全 0，LVS 34,289 实例 / 94 端口一致，XOR DIFF=0。</li>
+  <li><b>工程习惯：</b>Python / FastAPI / pytest / Git / Docker，接口与流程文档化，回归用例先行，交付物附可复跑的评测报告。</li>
+</ul>
+
+<h2>教育背景 EDUCATION</h2>
+<div class="row"><div class="left">昆明理工大学津桥学院 · 电气工程及其自动化</div><div class="right">本科 · 2016.09 — 2020.06</div></div>
+
+<h2>技能与资质 SKILLS</h2>
+<dl class="kv">
+  <dt>工具技能</dt><dd>Python / FastAPI / Docker / Linux / pytest / Git / matplotlib / openpyxl</dd>
+  <dt>专业方向</dt><dd>LLM 应用开发、RAG 检索增强、Agent / MCP 工具编排、评测集与 Rubric 设计、内容安全审核；电力系统规划与 IEC 60909 短路计算</dd>
+  <dt>工程习惯</dt><dd>接口与流程文档化、回归用例先行、指标可复现（召回率 / 误报率 / P50 延迟）</dd>
+  <dt>资质主页</dt><dd>学信网在线验证报告已通过平台初步审核（2026.12）· github.com/1ouxilisi</dd>
+</dl>
+<p class="note">延迟与吞吐均为本机进程内测量，用于横向比较，不代表生产 SLA。</p>
+
+</body></html>
