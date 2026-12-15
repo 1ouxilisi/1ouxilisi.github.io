@@ -398,7 +398,7 @@
     <p class="lede">把工程规则、模型能力和业务流程，做成能运行、能验收、能卖的东西。</p>
     <div class="hero-bottom">
       <div class="stats">
-        <div class="stat"><b>8</b><span>可核验项目</span></div>
+        <div class="stat"><b>9</b><span>可核验项目</span></div>
         <div class="stat"><b>333</b><span>citygrid 自动化测试</span></div>
         <div class="stat"><b>200</b><span>并发抢购实测</span></div>
         <div class="stat"><b>49.5×</b><span>GPU 加速比</span></div>
@@ -443,6 +443,7 @@
       <div class="toc-item"><b>06</b><span>修机宝</span><em>桌面端 SaaS</em></div>
       <div class="toc-item"><b>07</b><span>terminal-bench-tinyinfer</span><em>Terminal 评测</em></div>
       <div class="toc-item"><b>08</b><span>terminal-bench-torch</span><em>CPU-only PyTorch</em></div>
+      <div class="toc-item"><b>09</b><span>agent-contract-fix</span><em>Agent 接口契约</em></div>
     </div>
   </section>
 
@@ -645,16 +646,44 @@
         </div>
       </div>
     </article>
+    <article class="project">
+      <div class="project-media">
+        <span class="media-tag">AGENT LOOP · 8 CASES</span>
+        <div class="diagram">
+          <div class="diagram-core"><b>query_order</b>返回体里没有“结束”这个字段</div>
+          <div class="diagram-line"></div>
+          <div class="diagram-tools">
+            <span>status</span><span>terminal</span><span>contract_violation</span><span>tool_timeout</span>
+          </div>
+          <div class="diagram-caption">4 场景 × 2 个版本 · 坏版本烧完 8 轮 · 修好 2 轮结束</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-kicker"><b>09</b> Agent 调试 / 接口契约</div>
+        <h3>agent-contract-fix</h3>
+        <p class="project-sub">“模型反复调同一个工具”的根因定位 · 纯标准库</p>
+        <p class="project-desc">客服 Agent 卡在同一个订单上：同样的参数查了 8 次然后超时，用户只看到转圈。表面像提示词问题，实际是 query_order 的返回体里没有任何字段能说明“这单已经办完了”，循环没有可判断的谓词，模型唯一能做的就是再调一次——所以“不要重复调用”这类提示补不进去。改的不是提示词，是契约：返回体加 status 与 terminal 两个必填字段，缺字段直接以 contract_violation 结束而不是重试，工具超时单独计数并各自设重试上限。8 个用例、4 个场景，每个场景同时跑坏版本与修好版本，坏版本的失败本身就是证据。</p>
+        <div class="metrics">
+          <div class="metric"><b>8</b><span>个用例</span></div>
+          <div class="metric"><b>2</b><span>个版本对照</span></div>
+          <div class="metric"><b>8 → 2</b><span>轮数收敛</span></div>
+        </div>
+        <div class="tags"><span>Python</span><span>Agent Loop</span><span>Tool Schema</span><span>回归测试</span><span>零依赖</span></div>
+        <div class="links">
+          <a href="https://github.com/1ouxilisi/agent-contract-fix" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        </div>
+      </div>
+    </article>
     <div class="evidence-strip">
       <div class="evidence-item">
         <div class="evidence-kicker">LIVE COMPLIANCE</div>
         <h4><a href="https://github.com/1ouxilisi/livestream-compliance-guard" target="_blank" rel="noopener">livestream-compliance-guard ↗</a></h4>
-        <p>274 项 pytest、95 条规则层评测、561/561 门禁变形；规则硬底线 + LLM 语义层，附真实语料基线。<a href="https://github.com/1ouxilisi/livestream-compliance-guard/blob/main/reports/MUTATION_BENCHMARK.md" target="_blank" rel="noopener">变形报告 ↗</a></p>
+        <p>306 项 pytest、95 条规则层评测、561/561 门禁变形；规则硬底线 + LLM 语义层，附真实语料基线。<a href="https://github.com/1ouxilisi/livestream-compliance-guard/blob/main/reports/MUTATION_BENCHMARK.md" target="_blank" rel="noopener">变形报告 ↗</a></p>
       </div>
       <div class="evidence-item">
         <div class="evidence-kicker">RETRIEVAL EVAL</div>
         <h4><a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo" target="_blank" rel="noopener">rag-retrieval-benchmark-demo ↗</a></h4>
-        <p>30 题分题型检索评测：vector MRR 0.950，hybrid 把 BM25 的 3 次漏检全部救回，召回 90% → 100%。<a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo/blob/main/results/STATISTICAL_CI.md" target="_blank" rel="noopener">Bootstrap CI ↗</a></p>
+        <p>30 题分题型检索评测：vector 单路 Recall@3 100%、MRR 0.950；BM25 掉到 90%；hybrid 把 3 次漏检救回 100%，但 MRR 0.928，配对 bootstrap 与 vector 无显著差异（p=0.68）。这批题上向量已够用，hybrid 不是必然更好。<a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo/blob/main/results/STATISTICAL_CI.md" target="_blank" rel="noopener">Bootstrap CI ↗</a></p>
       </div>
       <div class="evidence-item">
         <div class="evidence-kicker">LLM SECURITY AUDIT</div>
