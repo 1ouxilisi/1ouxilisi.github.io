@@ -404,7 +404,7 @@
     <p class="lede">把工程规则、模型能力和业务流程，做成能运行、能验收、能卖的东西。</p>
     <div class="hero-bottom">
       <div class="stats">
-<div class="stat"><b>14</b><span>可核验项目</span></div>
+<div class="stat"><b>15</b><span>可核验项目</span></div>
         <div class="stat"><b>335</b><span>citygrid 自动化测试</span></div>
         <div class="stat"><b>200</b><span>并发抢购实测</span></div>
         <div class="stat"><b>49.5×</b><span>GPU 加速比</span></div>
@@ -455,6 +455,7 @@
       <div class="toc-item"><b>12</b><span>spruce-rag-qa</span><em>RAG 问答与拒答</em></div>
       <div class="toc-item"><b>13</b><span>taskpilot-langgraph-agent</span><em>LangGraph 审批 Agent</em></div>
       <div class="toc-item"><b>14</b><span>leadflow-ai-automation</span><em>线索抽取流水线</em></div>
+    <div class="toc-item"><b>15</b><span>framepilot-vision-agent</span><em>图文对话 / 帧流</em></div>
     </div>
   </section>
 
@@ -811,6 +812,36 @@
         <div class="links">
           <a href="https://github.com/1ouxilisi/leadflow-ai-automation" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
           <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-media">
+        <span class="media-tag">VISION · 5/5 + 4/4</span>
+        <div class="diagram">
+          <div class="diagram-core"><b>FramePilot</b>图片 / 帧流 → 视觉观察 → 带引用回答</div>
+          <div class="diagram-line"></div>
+          <div class="diagram-tools">
+            <span>Qwen3-VL</span><span>帧时间线</span><span>grounded</span><span>Dify DSL</span><span>扣子流程</span>
+          </div>
+          <div class="diagram-caption">图文问答 5/5 · 帧流抽取 3 帧 · 帧流问答 4/4 · 8 项 pytest</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-kicker"><b>15</b> 多模态 / 帧流</div>
+        <h3>framepilot-vision-agent</h3>
+        <p class="project-sub">图文对话 + 视频帧流智能体 · Qwen3-VL + FastAPI + Streamlit</p>
+        <p class="project-desc">把图片问答与视频帧流放进同一个可复跑的小系统：每帧先由 Qwen3-VL 抽成结构化观察（可见文字 / 商品 / 价格 / 优惠 / 风险），写入 SQLite 时间线；问答只能引用这些记录，并返回时间戳依据，记录里没有就明确说「未提及」。真实视觉模型评测 5 道图文 5/5、3 帧 + 4 道帧流问题 4/4，8 项 pytest；仓库里另附一份 Dify DSL 与扣子工作流搭建清单。</p>
+        <div class="metrics">
+          <div class="metric"><b>5/5</b><span>图文问答</span></div>
+          <div class="metric"><b>4/4</b><span>帧流问答</span></div>
+          <div class="metric"><b>8</b><span>项测试</span></div>
+        </div>
+        <div class="tags"><span>Qwen3-VL</span><span>FastAPI</span><span>Streamlit</span><span>SQLite</span><span>Dify DSL</span><span>扣子工作流</span></div>
+        <div class="links">
+          <a href="https://github.com/1ouxilisi/framepilot-vision-agent" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a>
         </div>
       </div>
     </article>
