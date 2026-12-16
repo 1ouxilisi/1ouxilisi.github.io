@@ -315,7 +315,7 @@
     .page { max-width: none; padding: 0; }
     .hero {
       background: #fff !important; color: #111; border-radius: 0;
-      padding: 0 0 8mm; margin-bottom: 7mm; border-bottom: 2px solid #111;
+      padding: 0 0 6mm; margin-bottom: 5mm; border-bottom: 2px solid #111;
     }
     .hero::before, .hero::after { display: none; }
     .hero-top { color: #555; }
@@ -323,18 +323,18 @@
     .hero h1 em { color: #333; font-size: 10pt; }
     .role { color: #222; font-size: 10pt; }
     .lede { color: #333; font-size: 10.5pt; margin-top: 3mm; }
-    .hero-bottom { margin-top: 6mm; padding-top: 4mm; border-color: #999; }
+    .hero-bottom { margin-top: 4mm; padding-top: 3mm; border-color: #999; }
     .stat b { color: #111; font-size: 18pt; }
     .stat span { color: #555; }
     .contact { color: #333; }
     .contact a { border-color: #999; }
-    .section { margin-top: 7mm; }
+    .section { margin-top: 5mm; }
     .section-head { margin-bottom: 3mm; break-after: avoid; page-break-after: avoid; }
     .section-head h2 { font-size: 19pt; }
     .section-head p { color: #444; font-size: 9pt; }
     .section-label { color: #8a3f22; }
-    .toc { grid-template-columns: 1fr 1fr; gap: .55mm 8mm; margin-top: 2.4mm; padding-top: 2.2mm; }
-    .toc-item { font-size: 8.2pt; padding-bottom: .4mm; }
+    .toc { grid-template-columns: 1fr 1fr; gap: .35mm 8mm; margin-top: 2mm; padding-top: 1.8mm; }
+    .toc-item { font-size: 8pt; padding-bottom: .2mm; }
     .toc-item b { font-size: 7pt; }
     .toc-item em { font-size: 7.5pt; }
     .work, .also, .how { break-before: page; page-break-before: always; }
@@ -404,7 +404,7 @@
     <p class="lede">把工程规则、模型能力和业务流程，做成能运行、能验收、能卖的东西。</p>
     <div class="hero-bottom">
       <div class="stats">
-<div class="stat"><b>11</b><span>可核验项目</span></div>
+<div class="stat"><b>14</b><span>可核验项目</span></div>
         <div class="stat"><b>335</b><span>citygrid 自动化测试</span></div>
         <div class="stat"><b>200</b><span>并发抢购实测</span></div>
         <div class="stat"><b>49.5×</b><span>GPU 加速比</span></div>
@@ -452,6 +452,9 @@
       <div class="toc-item"><b>09</b><span>terminal-bench-tinyinfer</span><em>Terminal 评测</em></div>
       <div class="toc-item"><b>10</b><span>terminal-bench-torch</span><em>CPU-only PyTorch</em></div>
       <div class="toc-item"><b>11</b><span>agent-contract-fix</span><em>Agent 接口契约</em></div>
+      <div class="toc-item"><b>12</b><span>spruce-rag-qa</span><em>RAG 问答与拒答</em></div>
+      <div class="toc-item"><b>13</b><span>taskpilot-langgraph-agent</span><em>LangGraph 审批 Agent</em></div>
+      <div class="toc-item"><b>14</b><span>leadflow-ai-automation</span><em>线索抽取流水线</em></div>
     </div>
   </section>
 
@@ -719,6 +722,95 @@
         <div class="tags"><span>Python</span><span>Agent Loop</span><span>Tool Schema</span><span>回归测试</span><span>零依赖</span></div>
         <div class="links">
           <a href="https://github.com/1ouxilisi/agent-contract-fix" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="project">
+      <div class="project-media">
+        <span class="media-tag">RAG · 30 QUESTIONS</span>
+        <div class="diagram">
+          <div class="diagram-core"><b>HybridRetriever</b>BM25 + bge-small-zh → 回答带引用 / 敢拒答</div>
+          <div class="diagram-line"></div>
+          <div class="diagram-tools">
+            <span>混合检索</span><span>相似度门槛</span><span>引用 [n]</span><span>LLM 裁判评测</span>
+          </div>
+          <div class="diagram-caption">Recall@5 25/25 · MRR 0.980 · Answer 25/25 · Refusal 5/5</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-kicker"><b>12</b> RAG / 评测</div>
+        <h3>spruce-rag-qa</h3>
+        <p class="project-sub">带引用与拒答的知识库问答 · Python + FastAPI</p>
+        <p class="project-desc">把「检索—作答—拒答」做成可评测的 RAG 管线：BM25 与 bge-small-zh 向量双路召回，距离门槛先拦截离题问题，回答必须带 <code>[n]</code> 引用；30 道题（25 可答 + 5 不可答）同时测 Recall、MRR、Answer 与 Refusal。真实 LLM 连跑两轮 25/25 回答正确、5/5 拒答；附 Streamlit 页面与 5 项 pytest。</p>
+        <div class="metrics">
+          <div class="metric"><b>25/25</b><span>Recall@5</span></div>
+          <div class="metric"><b>0.980</b><span>MRR@5</span></div>
+          <div class="metric"><b>5/5</b><span>拒答准确</span></div>
+        </div>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>BM25</span><span>bge-small-zh</span><span>引用溯源</span><span>拒答门</span></div>
+        <div class="links">
+          <a href="https://github.com/1ouxilisi/spruce-rag-qa" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-media">
+        <span class="media-tag">LANGGRAPH · APPROVAL GATE</span>
+        <div class="diagram">
+          <div class="diagram-core"><b>LangGraph Agent</b>工具调用 → 写操作 interrupt 人工审批</div>
+          <div class="diagram-line"></div>
+          <div class="diagram-tools">
+            <span>search_docs</span><span>sql_query</span><span>send_email</span><span>审批中断/恢复</span>
+          </div>
+          <div class="diagram-caption">10 任务评测 · 10/10 成功 · 10/10 审批门正确</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-kicker"><b>13</b> Agent / 人机审批</div>
+        <h3>taskpilot-langgraph-agent</h3>
+        <p class="project-sub">多工具任务 Agent + 人工审批门 · LangGraph + SQLite</p>
+        <p class="project-desc">一个把「查文档、查数据库、发邮件」串起来的任务 Agent：读操作用 <code>search_docs</code> / <code>sql_query</code>，写操作 <code>send_email</code> 先触发 <code>interrupt</code> 等人工批准；拒绝时把 rejected 结果写回消息并结束。状态可持久化，含 10 条任务的工具轨迹 / 审批门 / 答案评测；真实 LLM 两轮 10/10，离线脚本 planner 可复跑。</p>
+        <div class="metrics">
+          <div class="metric"><b>10/10</b><span>任务成功</span></div>
+          <div class="metric"><b>10/10</b><span>审批门正确</span></div>
+          <div class="metric"><b>3</b><span>个工具</span></div>
+        </div>
+        <div class="tags"><span>LangGraph</span><span>Tool Calling</span><span>Human-in-the-loop</span><span>SQLite</span><span>FastAPI</span></div>
+        <div class="links">
+          <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-media">
+        <span class="media-tag">LEAD PIPELINE · IDEMPOTENT</span>
+        <div class="diagram">
+          <div class="diagram-core"><b>LeadFlow</b>邮件 → 线索 → 路由</div>
+          <div class="diagram-line"></div>
+          <div class="diagram-tools">
+            <span>抽取</span><span>auto</span><span>复核</span><span>重放</span>
+          </div>
+          <div class="diagram-caption">10 封邮件 · Routing 10/10 · 幂等 PASS · 重放 PASS</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-kicker"><b>14</b> 自动化 / 线索流水线</div>
+        <h3>leadflow-ai-automation</h3>
+        <p class="project-sub">销售线索抽取与复核流水线 · Python + FastAPI + SQLite</p>
+        <p class="project-desc">把收到的邮件变成结构化线索：抽取公司、联系人、预算、需求与 confidence，达到阈值自动进 CRM 并通知；低置信度转人工复核；空邮件或抽取失败落死信，可重复重放。按 message_id 幂等，重复邮件不会重复建线索。10 封样例邮件路由 10/10，幂等与死信重放均 PASS，10 项 pytest。</p>
+        <div class="metrics">
+          <div class="metric"><b>10/10</b><span>路由准确</span></div>
+          <div class="metric"><b>PASS</b><span>幂等 / 重放</span></div>
+          <div class="metric"><b>10</b><span>项测试</span></div>
+        </div>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>幂等</span><span>Dead-letter</span><span>人工复核</span></div>
+        <div class="links">
+          <a href="https://github.com/1ouxilisi/leadflow-ai-automation" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a>
         </div>
       </div>
     </article>
