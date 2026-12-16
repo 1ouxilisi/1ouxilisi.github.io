@@ -739,7 +739,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>12</b> RAG / 评测</div>
+        <div class="project-kicker"><b>12</b> RAG / 评测 · CI 通过</div>
         <h3>spruce-rag-qa</h3>
         <p class="project-sub">带引用与拒答的知识库问答 · Python + FastAPI</p>
         <p class="project-desc">把「检索—作答—拒答」做成可评测的 RAG 管线：BM25 与 bge-small-zh 向量双路召回，距离门槛先拦截离题问题，回答必须带 <code>[n]</code> 引用；30 道题（25 可答 + 5 不可答）同时测 Recall、MRR、Answer 与 Refusal。真实 LLM 连跑两轮 25/25 回答正确、5/5 拒答；附 Streamlit 页面与 5 项 pytest。</p>
@@ -769,7 +769,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>13</b> Agent / 人机审批</div>
+        <div class="project-kicker"><b>13</b> Agent / 人机审批 · CI 通过</div>
         <h3>taskpilot-langgraph-agent</h3>
         <p class="project-sub">多工具任务 Agent + 人工审批门 · LangGraph + SQLite</p>
         <p class="project-desc">一个把「查文档、查数据库、发邮件」串起来的任务 Agent：读操作用 <code>search_docs</code> / <code>sql_query</code>，写操作 <code>send_email</code> 先触发 <code>interrupt</code> 等人工批准；拒绝时把 rejected 结果写回消息并结束。状态可持久化，含 10 条任务的工具轨迹 / 审批门 / 答案评测；真实 LLM 两轮 10/10，离线脚本 planner 可复跑。</p>
@@ -799,7 +799,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>14</b> 自动化 / 线索流水线</div>
+        <div class="project-kicker"><b>14</b> 自动化 / 线索流水线 · CI 通过</div>
         <h3>leadflow-ai-automation</h3>
         <p class="project-sub">销售线索抽取与复核流水线 · Python + FastAPI + SQLite</p>
         <p class="project-desc">把收到的邮件变成结构化线索：抽取公司、联系人、预算、需求与 confidence，达到阈值自动进 CRM 并通知；低置信度转人工复核；空邮件或抽取失败落死信，可重复重放。按 message_id 幂等，重复邮件不会重复建线索。10 封样例邮件路由 10/10，幂等与死信重放均 PASS，10 项 pytest。</p>
@@ -829,7 +829,7 @@
         </div>
       </div>
       <div class="project-body">
-        <div class="project-kicker"><b>15</b> 多模态 / 帧流</div>
+        <div class="project-kicker"><b>15</b> 多模态 / 帧流 · CI 通过</div>
         <h3>framepilot-vision-agent</h3>
         <p class="project-sub">图文对话 + 视频帧流智能体 · Qwen3-VL + FastAPI + Streamlit</p>
         <p class="project-desc">把 MP4 真实解码抽帧与图片问答放进同一个可复跑的小系统：按 10s 间隔抽帧后，每帧由 Qwen3-VL 抽成结构化观察（可见文字 / 商品 / 价格 / 优惠 / 风险），写入 SQLite 时间线；问答只能引用这些记录，并返回时间戳依据，记录里没有就明确说「未提及」。真实视觉模型评测 5 道图文 5/5、MP4 抽 3 帧 + 4 道帧流问题 4/4，12 项 pytest；仓库里另附一份通过结构校验的 Dify DSL 与扣子工作流搭建清单。</p>
