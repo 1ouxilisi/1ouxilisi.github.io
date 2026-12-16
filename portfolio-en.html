@@ -109,6 +109,7 @@
   <span class="brand">Hongxin Zhang</span>
   <span class="links">
     <a href="#work">Work</a>
+    <a href="#llm">LLM builds</a>
     <a href="#eval">Tasks</a>
     <a href="#code">Code</a>
     <a href="#packages">Packages</a>
@@ -213,6 +214,56 @@
     </div>
     <figure><img src="assets/en-case5-qa.webp" alt="Question answering interface showing an answer with a highlighted citation"><figcaption>An earlier 0.5B extractive build of the same interface — 941 ms for this query, 0.39 s average over 200 questions. The current 8B build answers in about 1.1 s with the citation still attached.</figcaption></figure>
     <p><a href="https://featuring-net-presentations-ensemble.trycloudflare.com" target="_blank" rel="noopener">Try it live ↗</a> · <a href="https://github.com/1ouxilisi/rag-demo-api" target="_blank" rel="noopener">Source ↗</a> <span style="color:var(--ink-3)">— the demo runs on my laptop, so it may be offline.</span></p>
+  </article>
+</div></section>
+
+<section id="llm"><div class="wrap">
+  <h2>Three runnable LLM application builds</h2>
+  <p class="sub">New in Dec 2026: small end-to-end applications, each with real-LLM evaluation, pytest, a Streamlit UI and the failure modes left in the README.</p>
+
+  <article class="case">
+    <div class="case-head">
+      <h3>spruce-rag-qa — document answers with citations and refusal</h3>
+      <span class="tag">RAG · Python · FastAPI</span>
+    </div>
+    <p>Ask questions over a folder of documents and get answers with numbered source citations — or a refusal when the corpus does not contain the answer. Hybrid retrieval fuses BM25 and bge-small-zh vectors; a similarity threshold screens off-topic questions before the LLM is called.</p>
+    <div class="nums">
+      <div><b>25/25</b><span>Recall@5</span></div>
+      <div><b>0.980</b><span>MRR@5</span></div>
+      <div><b>25/25</b><span>answer accuracy</span></div>
+      <div><b>5/5</b><span>refusals correct</span></div>
+    </div>
+    <p class="small">30-question eval (25 answerable / 5 unanswerable); two consecutive real-LLM runs scored 25/25 answers and 5/5 refusals; 5 pytest. Repository: <a href="https://github.com/1ouxilisi/spruce-rag-qa">github.com/1ouxilisi/spruce-rag-qa</a> · <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/eval_results.md">eval results</a></p>
+  </article>
+
+  <article class="case">
+    <div class="case-head">
+      <h3>taskpilot-langgraph-agent — LangGraph agent with a human approval gate</h3>
+      <span class="tag">LangGraph · SQLite · FastAPI</span>
+    </div>
+    <p>A one-line task agent that combines document search, read-only SQL and email. Read tools run directly; the write tool (<code>send_email</code>) pauses the graph with <code>interrupt()</code> until a human approves, and a rejection is written back as a tool result. SQLite checkpoints keep a pending approval alive across process restarts.</p>
+    <div class="nums">
+      <div><b>10/10</b><span>tasks passed</span></div>
+      <div><b>10/10</b><span>approval gate</span></div>
+      <div><b>3</b><span>tools</span></div>
+      <div><b>11</b><span>pytest</span></div>
+    </div>
+    <p class="small">Real-LLM eval: 10/10 tasks and 10/10 approval-gate decisions. Repository: <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent">github.com/1ouxilisi/taskpilot-langgraph-agent</a> · <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/eval_results.md">eval results</a></p>
+  </article>
+
+  <article class="case">
+    <div class="case-head">
+      <h3>leadflow-ai-automation — inbound email → validated lead → CRM</h3>
+      <span class="tag">Python · FastAPI · SQLite</span>
+    </div>
+    <p>Inbound lead emails are extracted into validated JSON (company, contact, budget, need, confidence). High-confidence leads sync automatically, low-confidence ones go to a human review queue, and empty or failed extractions land in a dead-letter queue with replay. Processing is idempotent by <code>message_id</code>, so duplicates never create a second lead.</p>
+    <div class="nums">
+      <div><b>10/10</b><span>routing accuracy</span></div>
+      <div><b>PASS</b><span>idempotency</span></div>
+      <div><b>PASS</b><span>dead-letter replay</span></div>
+      <div><b>10</b><span>pytest</span></div>
+    </div>
+    <p class="small">Real-LLM eval on 10 sample emails. Repository: <a href="https://github.com/1ouxilisi/leadflow-ai-automation">github.com/1ouxilisi/leadflow-ai-automation</a> · <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/eval_results.md">eval results</a></p>
   </article>
 </div></section>
 
