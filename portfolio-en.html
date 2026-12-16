@@ -269,16 +269,16 @@
   <article class="case">
     <div class="case-head">
       <h3>framepilot-vision-agent — grounded image chat and video frame-stream agent</h3>
-      <span class="tag">Qwen3-VL · FastAPI · Streamlit</span>
+      <span class="tag">Qwen3-VL · OpenCV · FastAPI · Streamlit</span>
     </div>
-    <p>Images or stream frames are turned into structured observations (visible text, products, price, promotions, risks), stored in a SQLite timeline, and answered with timestamp citations. If the record does not contain the answer, it refuses instead of guessing. The repo also ships a Dify DSL workflow and a Coze (扣子) node-by-node blueprint for the image-chat use case.</p>
+    <p>An uploaded MP4 is decoded by OpenCV and sampled at a fixed interval; each frame is turned into structured observations (visible text, products, price, promotions, risks), stored in a SQLite timeline, and answered with timestamp citations. If the record does not contain the answer, it refuses instead of guessing. The repo also ships a Dify DSL workflow and a Coze (扣子) node-by-node blueprint for the image-chat use case.</p>
     <div class="nums">
       <div><b>5/5</b><span>image QA</span></div>
       <div><b>4/4</b><span>stream QA</span></div>
-      <div><b>3</b><span>frames ingested</span></div>
-      <div><b>8</b><span>pytest</span></div>
+      <div><b>3</b><span>MP4 frames</span></div>
+      <div><b>11</b><span>pytest</span></div>
     </div>
-    <p class="small">Real VLM eval: Qwen3-VL-8B on 5 synthetic product/receipt cards and a 3-frame stream; DeepSeek-V4.1-Flash answers over the timeline. Repository: <a href="https://github.com/1ouxilisi/framepilot-vision-agent">github.com/1ouxilisi/framepilot-vision-agent</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/eval_results.md">eval results</a></p>
+    <p class="small">Real VLM eval: Qwen3-VL-8B on 5 synthetic product/receipt cards and 3 frames decoded from a 25s MP4; DeepSeek-V4.1-Flash answers over the timeline. Repository: <a href="https://github.com/1ouxilisi/framepilot-vision-agent">github.com/1ouxilisi/framepilot-vision-agent</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/eval_results.md">eval results</a></p>
   </article>
 </div></section>
 
