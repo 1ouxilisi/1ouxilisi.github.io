@@ -989,7 +989,7 @@
     .then(function (s) {
       if (!s || !s.asks) return;
       count.textContent = '已答 ' + s.asks + ' 问';
-      count.parentNode.title = '统计自服务本次启动，重启清零';
+      count.parentNode.title = '累计统计，跨重启保留' + (s.since ? ' · 自 ' + String(s.since).slice(0, 10) : '');
       var pct = Math.round((s.refusal_rate || 0) * 100);
       state.textContent = '在线 · 平均 ' + s.avg_latency_s + 's · 拒答 ' + pct + '%';
     })
