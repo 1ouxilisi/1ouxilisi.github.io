@@ -987,7 +987,8 @@
   fetch(base + '/stats', { signal: AbortSignal.timeout(4000) })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (s) {
-      if (!s || !s.asks) return;
+      if (!s) return;
+      if (!s.asks) { state.textContent = '在线 · 等待第一问'; return; }
       count.textContent = '已答 ' + s.asks + ' 问';
       count.parentNode.title = '累计统计，跨重启保留' + (s.since ? ' · 自 ' + String(s.since).slice(0, 10) : '');
       var pct = Math.round((s.refusal_rate || 0) * 100);
