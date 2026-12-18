@@ -484,7 +484,7 @@
           <div class="metric"><b>1.1 s</b><span>单问延迟</span></div>
         </div>
         <div class="tags"><span>FastAPI</span><span>BM25</span><span>bge-m3</span><span>Qwen3-8B</span><span>Ollama</span><span>引用溯源</span></div>
-        <div class="links"><a href="https://hosts-parker-responses-optimize.trycloudflare.com" target="_blank" rel="noopener">在线试用 ↗</a> <a href="https://github.com/1ouxilisi/rag-demo-api" target="_blank" rel="noopener">GitHub 仓库 ↗</a> <span class="muted-link" id="rag-state">演示跑在本机，可能离线</span></div>
+        <div class="links"><a id="rag-live" data-api="https://hosts-parker-responses-optimize.trycloudflare.com" href="https://1ouxilisi.github.io/rag-demo/" target="_blank" rel="noopener">在线试用 ↗</a> <a href="https://github.com/1ouxilisi/rag-demo-api" target="_blank" rel="noopener">GitHub 仓库 ↗</a> <span class="muted-link" id="rag-state">演示跑在本机，可能离线</span></div>
       </div>
     </article>
 
@@ -977,13 +977,15 @@
 </div>
 
 <script>
-// 用 demo 自己的 /stats 证明它是活的：地址变了 publish-url 会改 href，这里只读 href，不写死。
+// 用 demo 自己的 /stats 证明它是活的：地址变了 publish-url 会改 data-api，这里只读它，不写死。
+// 「在线试用」的 href 指向固定跳转页 /rag-demo/（PDF 里印的也是它），隧道换地址不会失效。
 (function () {
-  var link = document.querySelector('a[href*="trycloudflare.com"]');
+  var link = document.getElementById('rag-live');
   var count = document.getElementById('rag-count');
   var state = document.getElementById('rag-state');
   if (!link || !count || !state) return;
-  var base = link.href.replace(/\/$/, '');
+  var base = (link.getAttribute('data-api') || '').replace(/\/$/, '');
+  if (!base) return;
   fetch(base + '/stats', { signal: AbortSignal.timeout(4000) })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (s) {

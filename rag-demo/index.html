@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rag-demo-api · 在线演示</title>
+<meta http-equiv="refresh" content="0; url=https://hosts-parker-responses-optimize.trycloudflare.com/">
+<link rel="canonical" href="https://1ouxilisi.github.io/rag-demo/">
+<style>
+:root{--ink:#17140f;--muted:#6f675b;--line:#d9d2c5;--accent:#a63d1f;--bg:#fcfbf8;
+--serif:"Noto Serif CJK SC","Songti SC",Georgia,serif;
+--sans:"Noto Sans CJK SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+--mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#efece5}
+body{font-family:var(--sans);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:min(560px,100%);background:var(--bg);border:1px solid var(--line);padding:34px 32px 30px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);margin:0 0 14px}
+h1{font-family:var(--serif);font-weight:600;font-size:26px;margin:0 0 12px;line-height:1.25}
+.sub{font-size:14px;line-height:1.7;color:#3d372e;margin:0 0 22px}
+.go{display:inline-block;font-size:15px;color:var(--bg);background:var(--ink);padding:10px 18px;text-decoration:none;border-radius:2px}
+.go:hover{background:var(--accent)}
+.hint{font-family:var(--mono);font-size:11px;color:var(--muted);margin:18px 0 0;word-break:break-all}
+</style>
+</head>
+<body>
+<main class="card">
+<p class="kicker">RAG-DEMO-API · LIVE DEMO</p>
+<h1>正在打开在线演示…</h1>
+<p class="sub">这是一个固定入口：演示跑在作者的笔记本上，走 Cloudflare 临时隧道，隧道重启换地址时这里会自动跟着更新。几秒后没跳转，就点下面这个链接。</p>
+<a class="go" id="go" href="https://hosts-parker-responses-optimize.trycloudflare.com/">进入在线演示 ↗</a>
+<p class="hint" id="target"></p>
+</main>
+<script>
+(function () {
+  var go = document.getElementById('go');
+  if (!go) return;
+  var url = go.href;
+  var t = document.getElementById('target');
+  if (t) t.textContent = url;
+  setTimeout(function () { location.replace(url); }, 200);
+})();
+</script>
+</body>
+</html>
