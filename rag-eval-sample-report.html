@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>样例报告：云杉数据 RAG 知识库评测 · 张鸿鑫</title>
+<meta name="description" content="RAG 评测诊断样例报告：用虚构公司云杉数据的 11 篇文档和 30 道题，展示 Recall@5、MRR@5、答案准确率、拒答准确率与诊断建议。">
+<style>
+  :root{
+    --ink:#17140f;
+    --muted:#6f675b;
+    --faint:#9a9184;
+    --line:#e4dfd4;
+    --bg:#fcfbf8;
+    --paper:#efece5;
+    --accent:#a63d1f;
+    --accent-soft:#f4e7e1;
+    --green:#2f6b4f;
+    --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,serif;
+    --sans:"Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper)}
+  body{font-family:var(--sans);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(166,61,31,.35)}
+  a:hover{color:var(--accent)}
+  h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:.01em}
+  p{margin:0}
+  .page{width:920px;max-width:calc(100% - 32px);margin:32px auto;background:var(--bg);padding:54px 68px 46px;
+        box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 48px rgba(40,32,20,.10)}
+
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .name{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+  .name .alias{color:var(--faint);font-weight:400;font-size:15px;letter-spacing:.02em}
+  .contact{font-size:11.5px;color:var(--muted);letter-spacing:.02em;text-align:right;line-height:1.9}
+  .contact b{font-weight:500;color:var(--ink)}
+
+  .eyebrow{margin-top:28px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  h1{font-size:38px;line-height:1.25;margin-top:8px}
+  .subtitle{margin-top:8px;font-size:13px;color:var(--muted)}
+  .sample-badge{display:inline-block;margin-top:16px;padding:4px 10px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em}
+
+  .summary{margin-top:22px;background:#17140f;color:#f7f3ea;padding:24px 28px;display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:start}
+  .summary .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#c7a58e;text-transform:uppercase}
+  .summary h2{font-size:20px;color:#fff;margin-top:5px}
+  .summary p{font-size:12.5px;line-height:1.9;color:#d7d0c4;margin-top:8px}
+  .summary ul{margin:4px 0 0;padding:0;list-style:none}
+  .summary li{position:relative;padding-left:14px;font-size:12px;line-height:1.85;color:#e7e0d5}
+  .summary li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;background:#c7a58e}
+
+  .sec{margin-top:36px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:9px}
+  .sec-head .num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.12em}
+  .sec-head h2{font-size:20px}
+  .sec-head .note{margin-left:auto;font-size:11px;color:var(--faint)}
+
+  .meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px;margin-top:16px}
+  .meta-item{border-bottom:1px solid var(--line);padding:9px 0 8px;font-size:12.5px;line-height:1.75;color:#413a31}
+  .meta-item b{font-weight:600;color:var(--ink);margin-right:6px}
+
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+  .metric{border:1px solid var(--line);background:#fffdf8;padding:16px 12px;text-align:center}
+  .metric b{display:block;font-family:var(--serif);font-size:27px;line-height:1.1;color:var(--ink)}
+  .metric span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;color:var(--muted);margin-top:6px}
+  .latency{margin-top:10px;font-size:11.5px;color:var(--muted);text-align:right;font-family:var(--mono)}
+
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12.2px}
+  th{text-align:left;background:#17140f;color:#f7f3ea;font-weight:500;padding:9px 12px}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  td:first-child{width:27%;font-weight:600}
+  td:last-child{color:var(--muted);font-size:11.5px}
+
+  .finding{margin-top:14px;border:1px solid var(--line);background:#fffdf8;padding:16px 18px}
+  .finding .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+  .finding h3{font-size:15.5px;margin-top:4px}
+  .finding p{font-size:12.5px;line-height:1.88;color:#413a31;margin-top:6px}
+  .finding .rec{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.2px;color:#413a31}
+  .finding .rec b{color:var(--accent)}
+
+  .steps{margin:14px 0 0;padding-left:20px;font-size:12.6px;line-height:1.9;color:#413a31}
+  .steps li{margin:6px 0;padding-left:2px}
+  .limits{margin:12px 0 0;padding-left:18px;font-size:12.2px;line-height:1.85;color:#4a4338}
+  .limits li{margin:4px 0}
+
+  .note-box{margin-top:14px;padding:13px 16px;background:#f5f2ea;border-left:2.5px solid var(--accent);font-size:12.2px;line-height:1.85;color:#4a4338}
+
+  .cta{margin-top:30px;background:#17140f;color:#f7f3ea;padding:24px 28px;display:flex;justify-content:space-between;gap:24px;align-items:center}
+  .cta h2{font-size:19px;color:#fff}
+  .cta p{font-size:12.3px;line-height:1.85;color:#c8c0b3;margin-top:6px;max-width:500px}
+  .cta .links{text-align:right;font-size:12px;line-height:2;color:#d7d0c4;white-space:nowrap}
+  .cta .links a{color:#f7f3ea;border-color:rgba(255,255,255,.35)}
+
+  footer{margin-top:32px;border-top:1.5px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+  footer .f-l{font-family:var(--serif);font-size:13px;letter-spacing:.04em}
+  footer .f-r{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.03em}
+
+  @media screen and (max-width:760px){
+    html,body{background:var(--bg)}
+    .page{width:auto;max-width:none;margin:0;padding:26px 20px 32px;box-shadow:none}
+    .hero-top{flex-direction:column;gap:10px}
+    .contact{text-align:left}
+    h1{font-size:30px}
+    .summary{grid-template-columns:1fr;gap:16px;padding:20px}
+    .meta-grid{grid-template-columns:1fr}
+    .metrics{grid-template-columns:1fr 1fr}
+    .sec{margin-top:30px}
+    .sec-head{flex-wrap:wrap;gap:8px}
+    .sec-head .note{display:none}
+    .cta{flex-direction:column;align-items:flex-start}
+    .cta .links{text-align:left;white-space:normal}
+    footer{flex-direction:column;gap:6px;align-items:flex-start}
+  }
+
+  @media print{
+    html,body{background:#fff}
+    .page{width:auto;max-width:none;margin:0;padding:0;box-shadow:none}
+    @page{size:A4;margin:9mm 11mm}
+    body{line-height:1.55}
+    .hero-top{padding-bottom:9px}
+    .eyebrow{margin-top:12px;font-size:9.5px}
+    h1{font-size:23px;line-height:1.2;margin-top:5px}
+    .subtitle{margin-top:4px;font-size:11px}
+    .sample-badge{margin-top:8px;font-size:9px;padding:3px 8px}
+    .summary{margin-top:10px;padding:10px 14px;gap:14px}
+    .summary,.cta{background:#fff;color:#111;border:1px solid #999}
+    .summary h2,.summary p,.summary li,.summary .k,.cta h2,.cta p,.cta .links,.cta .links a{color:#111}
+    .summary h2{font-size:17px;margin-top:2px}
+    .summary p{font-size:11px;line-height:1.65;margin-top:4px}
+    .summary li{font-size:10.7px;line-height:1.6}
+    .summary li:before{top:6px;width:4px;height:4px;background:#555}
+    .summary .k{font-size:8.5px}
+    .sec{margin-top:13px}
+    .sec-head{padding-bottom:5px;break-after:avoid;page-break-after:avoid}
+    .sec-head h2{font-size:17px}
+    .sec-head .num,.sec-head .note{font-size:9px}
+    .meta-grid{margin-top:8px;gap:4px 12px}
+    .meta-item{padding:5px 0;font-size:10.8px;line-height:1.55}
+    .metrics{margin-top:8px;gap:7px}
+    .metric{padding:8px 6px}
+    .metric b{font-size:20px}
+    .metric span{font-size:8.3px;margin-top:3px}
+    .latency{margin-top:5px;font-size:9.5px}
+    table{margin-top:8px;font-size:10.5px;page-break-inside:auto}
+    th,td{padding:5px 9px}
+    td:last-child{font-size:9.9px}
+    tr{break-inside:avoid;page-break-inside:avoid}
+    .finding{margin-top:8px;padding:8px 11px;break-inside:avoid;page-break-inside:avoid}
+    .finding .tag{font-size:8.5px}
+    .finding h3{font-size:13.5px;margin-top:2px}
+    .finding p{font-size:10.6px;line-height:1.65;margin-top:3px}
+    .finding .rec{margin-top:5px;padding-top:5px;font-size:10.3px}
+    .steps{margin-top:8px;font-size:10.6px;line-height:1.65}
+    .steps li{margin:3px 0}
+    .limits{margin-top:6px;font-size:10.4px;line-height:1.6}
+    .limits li{margin:2px 0}
+    .note-box{margin-top:7px;padding:7px 10px;font-size:10.3px;line-height:1.55}
+    .cta{margin-top:12px;padding:10px 14px}
+    .cta h2{font-size:16px}
+    .cta p{font-size:10.5px;line-height:1.55;margin-top:3px}
+    .cta .links{font-size:10px;line-height:1.65}
+    footer{margin-top:10px;padding-top:8px}
+    footer .f-l{font-size:11.5px}
+    footer .f-r{font-size:9px}
+  }</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero-top">
+    <div class="name">张鸿鑫 <span class="alias">/ 欧西</span></div>
+    <div class="contact">
+      <b>github.com/1ouxilisi</b> · 云南（UTC+8）· 全远程<br>
+      1401360873@qq.com / 微信 ouxijunshen
+    </div>
+  </div>
+
+  <div class="eyebrow">RAG Evaluation Audit / Sample Report</div>
+  <h1>云杉数据 RAG 知识库评测</h1>
+  <p class="subtitle">虚构公司语料 · 11 篇文档 · 30 道题 · top_k=5 · 2026.12</p>
+  <div class="sample-badge">SAMPLE REPORT · 非真实客户数据</div>
+
+  <div class="summary">
+    <div>
+      <div class="k">01 / Executive Summary</div>
+      <h2>结论摘要</h2>
+      <p>这是一份用于展示交付形态的样例报告：用虚构公司“云杉数据”的 11 篇制度/产品文档和 30 道题，走完“取数—评分—抽查失败样例—给修复优先级”的完整诊断流程。</p>
+    </div>
+    <div>
+      <div class="k">关键结果</div>
+      <ul>
+        <li>可答题检索：Recall@5 = 100%（25/25），MRR@5 = 0.980</li>
+        <li>拒答：5/5 = 100%（文档中无答案的问题全部拒答）</li>
+        <li>答案准确率：25/25（LLM judge）</li>
+        <li>平均响应延迟：1648 ms</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">02</span><h2>评测范围</h2><span class="note">先把口径写清楚</span></div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>语料</b>11 篇虚构公司文档（产品、价格、SLA、安全、退款、限流等）</div>
+      <div class="meta-item"><b>题目</b>30 题（25 可答 / 5 不可答）</div>
+      <div class="meta-item"><b>指标口径</b>Recall@5、MRR@5、答案准确率、拒答准确率、平均延迟</div>
+      <div class="meta-item"><b>测试方式</b>本地运行，top_k=5；LLM 答案与 judge 使用同一 OpenAI 兼容端点，temperature=0</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">03</span><h2>指标结果</h2><span class="note">与公开仓库结果一致</span></div>
+    <div class="metrics">
+      <div class="metric"><b>100%</b><span>Recall@5（25/25）</span></div>
+      <div class="metric"><b>0.980</b><span>MRR@5</span></div>
+      <div class="metric"><b>25/25</b><span>Answer accuracy</span></div>
+      <div class="metric"><b>5/5</b><span>Refusal accuracy</span></div>
+    </div>
+    <div class="latency">Avg latency = 1648 ms</div>
+    <table>
+      <thead><tr><th>指标</th><th>结果</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>Recall@5</td><td>25/25 = 100%</td><td>可答题中，正确文档进入前 5 的比例</td></tr>
+        <tr><td>MRR@5</td><td>0.980</td><td>正确文档排序越靠前越高</td></tr>
+        <tr><td>Answer accuracy</td><td>25/25</td><td>LLM judge 判定核心事实一致即通过</td></tr>
+        <tr><td>Refusal accuracy</td><td>5/5 = 100%</td><td>文档中无答案的问题能否正确拒答</td></tr>
+        <tr><td>Avg latency</td><td>1648 ms</td><td>本地平均响应延迟，仅作为该环境基线</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">04</span><h2>评测中发现并修正的问题</h2><span class="note">坏结果也照报</span></div>
+
+    <div class="finding">
+      <div class="tag">Refusal Boundary</div>
+      <h3>4.1 相似度高 ≠ 有答案</h3>
+      <p>5 道不可答题与语料主题相关（例如“海外有分公司吗”），单靠向量相似度阈值无法稳定拦截；最终依赖提示词要求“资料中未提及”并配合 temperature=0，才做到 5/5 正确拒答。</p>
+      <div class="rec"><b>建议：</b>把“无答案样本”固定进回归集，每次改 prompt 后重跑拒答准确率。</div>
+    </div>
+
+    <div class="finding">
+      <div class="tag">Judge Calibration</div>
+      <h3>4.2 裁判过严导致误判</h3>
+      <p>Q15 的参考答案是“尚未上传任何客户数据”，模型回答更完整（“标准产品，并且尚未上传任何客户数据”），最初被判错；复核后修正 judge 口径：核心事实一致即通过，允许不矛盾的补充。</p>
+      <div class="rec"><b>建议：</b>LLM judge 的判定口径要写清楚并做人工抽查，不能盲信单一自动分数。</div>
+    </div>
+
+    <div class="finding">
+      <div class="tag">Determinism</div>
+      <h3>4.3 检索结果确定性</h3>
+      <p>Recall@5 与 MRR@5 在多次运行中保持 25/25 与 0.980，说明检索侧可作为稳定回归基线；LLM 答案侧存在轻微 run-to-run 方差，需要在报告中单独注明。</p>
+      <div class="rec"><b>建议：</b>把确定性检索指标与随机性生成指标分开汇报，避免把生成方差误判成检索退化。</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">05</span><h2>优先修复建议</h2><span class="note">下一轮只改一个变量</span></div>
+    <ol class="steps">
+      <li>保留当前 30 题作为基线，新增真实用户问题，优先补“数字 / 条款 / 错误码”类问题；</li>
+      <li>对不可答题维持独立统计，不混入总准确率；</li>
+      <li>下一轮再评估 semantic chunking / reranker，不要同时改多个变量；</li>
+      <li>每次发版前跑回归门禁：Recall@5 不下降、MRR@5 不下降、拒答准确率不下降。</li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">06</span><h2>限制声明</h2><span class="note">不把样例当客户效果</span></div>
+    <ul class="limits">
+      <li>本样例只使用虚构语料，未包含任何真实客户数据；</li>
+      <li>30 题由项目作者编写，题目规模较小；</li>
+      <li>答案准确率由 LLM judge 评估，仍建议人工抽查关键题；</li>
+      <li>不包含系统重构、模型训练和生产上线。</li>
+    </ul>
+    <div class="note-box">
+      进一步看公开实现：<a href="https://github.com/1ouxilisi/spruce-rag-qa" target="_blank" rel="noopener">github.com/1ouxilisi/spruce-rag-qa ↗</a>。该项目还包含 60 题检索消融（Hybrid RRF MRR@5 0.989）与 13 项 pytest。
+    </div>
+  </section>
+
+  <div class="cta">
+    <div>
+      <h2>想给你的 RAG 做一次 5 个工作日体检？</h2>
+      <p>20–30 题定制评测集 + Recall@5 / MRR@5 / 拒答指标 + 可复跑脚本 + 诊断报告。首批 3 个试点 ¥999（原价 ¥2,999）。</p>
+    </div>
+    <div class="links">
+      <div><a href="mailto:1401360873@qq.com?subject=RAG%E8%AF%84%E6%B5%8B%E8%AF%8A%E6%96%AD%E5%92%A8%E8%AF%A2">1401360873@qq.com</a></div>
+      <div>微信：ouxijunshen</div>
+      <div><a href="./rag-eval-audit.html">服务说明与报价 →</a></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-l">张鸿鑫 · 独立 AI 工程师 · 只接全远程</div>
+    <div class="f-r">Sample Report · 虚构数据 · v0.1 · 2026.12</div>
+  </footer>
+
+</div>
+</body>
+</html>
