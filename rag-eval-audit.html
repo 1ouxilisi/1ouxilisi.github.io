@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAG 评测诊断 · 张鸿鑫</title>
-<meta name="description" content="用 5 个工作日，为你的 RAG / 知识库问答系统做一次可量化体检：Recall@5、MRR@5、拒答准确率、失败样例与回归脚本。首批 3 个试点 ¥999。">
+<title>RAG 交付验收与回归评测 · 张鸿鑫</title>
+<meta name="description" content="用 5–7 个工作日，为 RAG / 企业知识库做一次可量化的第三方质量体检：Recall@5、MRR@5、拒答准确率、失败样例、验收摘要与回归脚本。首批 3 个试点 ¥999。">
 <style>
   :root{
     --ink:#17140f;
@@ -89,6 +89,18 @@
   .report-links a{display:inline-block;padding:8px 14px;border:1px solid var(--accent);font-size:12.2px;line-height:1.5;color:var(--accent);background:#fffdf8}
   .report-links a.primary{background:var(--accent);color:#fff}
   .report-links a:hover{opacity:.86}
+  .pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;align-items:stretch}
+  .plan{border:1px solid var(--line);background:#fffdf8;padding:20px 18px;display:flex;flex-direction:column}
+  .plan.featured{border:1.5px solid var(--accent);background:#fdf8f4}
+  .plan .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+  .plan h3{font-size:17px;margin-top:5px}
+  .plan .p{font-family:var(--serif);font-size:27px;line-height:1.2;margin-top:10px}
+  .plan .p small{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--muted);margin-left:4px}
+  .plan .desc{font-size:12px;line-height:1.75;color:#4a4338;margin-top:7px}
+  .plan ul{margin:10px 0 0;padding:0;list-style:none}
+  .plan li{font-size:12px;line-height:1.7;color:#413a31;padding-left:13px;position:relative;margin:5px 0}
+  .plan li:before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--accent)}
+  .partner-note{margin-top:12px;padding:11px 16px;border:1px dashed var(--line);font-size:12px;line-height:1.8;color:var(--muted);background:#fffdf8}
   .checklist{margin:14px 0 0;padding:0;list-style:none}
   .checklist li{position:relative;padding-left:17px;margin:8px 0;font-size:13px;line-height:1.9;color:#413a31}
   .checklist li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--accent)}
@@ -112,7 +124,7 @@
     h1{font-size:33px}
     .lede{font-size:14px;line-height:1.9}
     .offer{grid-template-columns:1fr}
-    .grid-2,.steps{grid-template-columns:1fr}
+    .grid-2,.steps,.pricing{grid-template-columns:1fr}
     .metrics{grid-template-columns:1fr 1fr}
     .sec{margin-top:34px}
     .sec-head{flex-wrap:wrap;gap:8px}
@@ -146,25 +158,25 @@
     </div>
   </div>
 
-  <div class="eyebrow">RAG Evaluation Audit / 2026.12</div>
-  <h1>用 5 个工作日，<br>把 RAG 的效果说清楚。</h1>
+  <div class="eyebrow">RAG Evaluation Audit / v0.2 · 2026.12</div>
+  <h1>让 RAG 不仅答得上，<br>还能被验收。</h1>
   <p class="lede">
-    不做大而全的系统改造。只做一次可复跑的体检：找出检索漏召回、资料没有答案却乱答、引用来路对不上，以及改 prompt 之后悄悄变差的地方。交付<em>评测集、评分脚本、诊断报告和修复优先级</em>。
+    面向正在交付企业知识库、客服 FAQ、产品文档问答的团队。用一次<em>可复跑的第三方质量体检</em>，找出检索漏召回、资料没有答案却乱答、引用来路对不上，以及改 prompt 之后悄悄变差的地方。交付评测集、评分脚本、诊断报告和验收摘要。
   </p>
 
   <div class="offer">
     <div class="offer-main">
       <div class="k">Founding pilot · 首批 3 个名额</div>
       <div class="price">¥999 <small>/ 单，原价 ¥2,999</small></div>
-      <p>20–30 题定制评测，5 个工作日交付；含 1 次 30 分钟复盘。适合正在做企业知识库、客服 FAQ、产品文档问答或内部制度检索的团队。</p>
+      <p>20–30 题定制评测，5 个工作日交付；含 1 次 30 分钟复盘。适合先用最低成本验证一次，再决定是否做标准验收或季度回归。</p>
     </div>
     <div class="offer-side">
-      <div class="k">交付节奏</div>
+      <div class="k">v0.2 可选的三种合作方式</div>
       <ul>
-        <li>资料齐备后 5 个工作日</li>
-        <li>不碰生产密钥与无关数据</li>
-        <li>指标口径可复跑、可解释</li>
-        <li>先小额试点，再决定是否继续</li>
+        <li>试点诊断：单次验证，¥999 起</li>
+        <li>标准验收：可交付客户的报告，¥2,999</li>
+        <li>季度回归：持续迭代的质量门禁，¥4,999/季</li>
+        <li>渠道/白标合作：3 单起单独谈</li>
       </ul>
     </div>
   </div>
@@ -198,15 +210,63 @@
   <section class="sec">
     <div class="sec-head"><span class="num">02</span><h2>你会拿到什么</h2><span class="note">每一项都能落地复跑</span></div>
     <ol class="deliverables">
-      <li><b>定制评测集（JSONL）</b><p>20–30 题，包含可答题与“资料中没有答案”的不可答题；可基于你的脱敏文档和真实问题整理，也可由我起草后一起确认。</p></li>
+      <li><b>定制评测集（JSONL）</b><p>试点版 20–30 题，标准版 40–50 题，均包含可答题与“资料中没有答案”的不可答题；基于脱敏文档和真实问题整理。</p></li>
       <li><b>纯 Python 评分脚本</b><p>计算 Recall@K、MRR@K、拒答准确率，逐题输出命中/失败明细；不需要额外服务，拿到命令就能复跑。</p></li>
-      <li><b>诊断报告</b><p>指标汇总、Top 失败样例、根因分类（召回缺失 / 排序靠后 / 拒答失效 / 引用问题）和优先级建议。</p></li>
+      <li><b>诊断报告与验收摘要</b><p>指标汇总、Top 失败样例、根因分类（召回缺失 / 排序靠后 / 拒答失效 / 引用问题）和修复优先级；标准版另附 2 页客户验收摘要。</p></li>
       <li><b>30 分钟复盘</b><p>一起看结果，确认下一轮只改一个变量：chunk、embedding、hybrid、rerank 或 prompt，避免同时改一堆东西。</p></li>
     </ol>
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">03</span><h2>样例结果</h2><span class="note">虚构公司语料 · 30 题</span></div>
+    <div class="sec-head"><span class="num">03</span><h2>三种合作方式</h2><span class="note">从单次试点到持续回归</span></div>
+    <div class="pricing">
+      <div class="plan featured">
+        <div class="k">Pilot · 首选</div>
+        <h3>试点诊断</h3>
+        <div class="p">¥999 <small>首批 3 家 / 原价 ¥2,999</small></div>
+        <p class="desc">适合先用最低成本判断：这套评测能不能看出问题、值不值得继续。</p>
+        <ul>
+          <li>20–30 题定制评测</li>
+          <li>资料齐备后 5 个工作日</li>
+          <li>Recall@5 / MRR@5 / 拒答准确率</li>
+          <li>失败样例、修复优先级、评分脚本</li>
+          <li>1 次 30 分钟复盘</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="k">Standard · 客户验收</div>
+        <h3>标准验收</h3>
+        <div class="p">¥2,999 <small>/ 单</small></div>
+        <p class="desc">适合要交给客户、老板或项目验收方看的正式报告。</p>
+        <ul>
+          <li>40–50 题，可分场景分层</li>
+          <li>资料齐备后 7 个工作日</li>
+          <li>增加答案正确性 / 引用抽查</li>
+          <li>2 页客户验收摘要（可脱敏对外）</li>
+          <li>失败样例、修复优先级与复跑脚本</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="k">Retainer · 持续迭代</div>
+        <h3>季度回归</h3>
+        <div class="p">¥4,999 <small>/ 季</small></div>
+        <p class="desc">适合每周都在改 chunk、rerank、prompt 的产品或交付团队。</p>
+        <ul>
+          <li>固定 30 题回归集</li>
+          <li>季度内 3 次复跑</li>
+          <li>每次输出指标变化与退化警报</li>
+          <li>失败样例更新与修复建议</li>
+          <li>每季度 1 次复盘</li>
+        </ul>
+      </div>
+    </div>
+    <div class="partner-note">
+      如果是 RAG 交付服务商，需要把评测作为项目验收附件或白标进自己的交付文档：<strong>3 单起可谈渠道合作</strong>。先发一个正在交付的项目场景即可，不要求先采购。
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">04</span><h2>样例结果</h2><span class="note">虚构公司语料 · 30 题</span></div>
     <div class="metrics">
       <div class="metric"><b>100%</b><span>Recall@5（25/25）</span></div>
       <div class="metric"><b>0.980</b><span>MRR@5</span></div>
@@ -223,17 +283,17 @@
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">04</span><h2>怎么开始</h2><span class="note">不需要先给生产权限</span></div>
+    <div class="sec-head"><span class="num">05</span><h2>怎么开始</h2><span class="note">不需要先给生产权限</span></div>
     <div class="steps">
       <div class="step"><div class="n">01 / SEND</div><h3>发三句话</h3><p>你的场景、现有 RAG 大致怎么搭、最担心漏召回 / 乱答 / 回归中的哪一个。</p></div>
-      <div class="step"><div class="n">02 / SCOPE</div><h3>确认范围</h3><p>确认文档数量、题目来源、能提供的检索/回答输出，以及脱敏方式。</p></div>
-      <div class="step"><div class="n">03 / AUDIT</div><h3>5 个工作日</h3><p>整理评测集、跑评分脚本、抽查失败样例，形成报告。</p></div>
+      <div class="step"><div class="n">02 / SCOPE</div><h3>确认范围</h3><p>确认版本（试点 / 标准 / 季度）、文档数量、题目来源、能提供的检索/回答输出，以及脱敏方式。</p></div>
+      <div class="step"><div class="n">03 / AUDIT</div><h3>5–7 个工作日</h3><p>整理评测集、跑评分脚本、抽查失败样例，形成报告与验收摘要。</p></div>
       <div class="step"><div class="n">04 / REVIEW</div><h3>30 分钟复盘</h3><p>过一遍指标和修复优先级，确认下一轮回归门禁。</p></div>
     </div>
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">05</span><h2>需要你提供</h2><span class="note">可以先脱敏，再给我</span></div>
+    <div class="sec-head"><span class="num">06</span><h2>需要你提供</h2><span class="note">可以先脱敏，再给我</span></div>
     <ul class="checklist">
       <li>10–20 份可脱敏的产品 / 制度 / FAQ 文档，或典型知识库导出；</li>
       <li>15–25 条真实用户问题（没有也可以一起拟）；</li>
@@ -243,12 +303,12 @@
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">06</span><h2>边界先说清楚</h2><span class="note">避免后面互相为难</span></div>
+    <div class="sec-head"><span class="num">07</span><h2>边界先说清楚</h2><span class="note">避免后面互相为难</span></div>
     <div class="grid-2">
       <div class="card">
         <div class="tag">包含</div>
         <h3>评测诊断</h3>
-        <p>评测集、评分脚本、指标报告、失败样例、修复优先级、1 次复盘和 7 天内 1 轮口径修正。</p>
+        <p>评测集、评分脚本、指标报告、失败样例、修复优先级、复盘和 7 天内 1 轮口径修正；标准版含 2 页验收摘要，季度回归含 3 次复跑。</p>
       </div>
       <div class="card">
         <div class="tag">不包含</div>
@@ -257,7 +317,7 @@
       </div>
     </div>
     <div class="note-box">
-      如果你需要的是从 0 搭一套 RAG/Agent，或者更大的评测体系与红队项目，可以看 <a href="./services.html">完整服务与报价</a>。这个 ¥999 包只适合作为一次低风险试点。
+      如果只是想做一次低风险尝试，建议从 ¥999 试点开始；如果已经有客户验收节点，直接看标准版；需要长期回归再谈季度包。更大的评测体系与红队项目见 <a href="./services.html">完整服务与报价</a>。
     </div>
   </section>
 
@@ -275,7 +335,7 @@
 
   <footer>
     <div class="f-l">张鸿鑫 · 独立 AI 工程师 · 只接全远程</div>
-    <div class="f-r">RAG Evaluation Audit · v0.1 · 2026.12</div>
+    <div class="f-r">RAG Evaluation Audit · v0.2 · 2026.12</div>
   </footer>
 
 </div>
