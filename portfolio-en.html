@@ -228,12 +228,12 @@
     </div>
     <p>Ask questions over a folder of documents and get answers with numbered source citations — or a refusal when the corpus does not contain the answer. Hybrid retrieval fuses BM25 and bge-small-zh vectors; a similarity threshold screens off-topic questions before the LLM is called.</p>
     <div class="nums">
-      <div><b>25/25</b><span>Recall@5</span></div>
-      <div><b>0.980</b><span>MRR@5</span></div>
+      <div><b>46/46</b><span>Recall@5 (60q)</span></div>
+      <div><b>0.989</b><span>MRR@5 (hybrid RRF)</span></div>
       <div><b>25/25</b><span>answer accuracy</span></div>
       <div><b>5/5</b><span>refusals correct</span></div>
     </div>
-    <p class="small">30-question eval (25 answerable / 5 unanswerable); two consecutive real-LLM runs scored 25/25 answers and 5/5 refusals; 5 pytest. Repository: <a href="https://github.com/1ouxilisi/spruce-rag-qa">github.com/1ouxilisi/spruce-rag-qa</a> · <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/eval_results.md">eval results</a></p>
+    <p class="small">Eval set expanded to 60 questions (46 answerable / 14 unanswerable): hybrid RRF Recall@5 46/46, MRR@5 0.989; retrieval ablation BM25-only 0.973, dense-only 0.964 (MRR@5). Recorded real-LLM run on the 30-question set: 25/25 answers and 5/5 refusals; 13 pytest. Repository: <a href="https://github.com/1ouxilisi/spruce-rag-qa">github.com/1ouxilisi/spruce-rag-qa</a> · <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/CASE_STUDY.md">case study</a></p>
   </article>
 
   <article class="case">
@@ -243,12 +243,12 @@
     </div>
     <p>A one-line task agent that combines document search, read-only SQL and email. Read tools run directly; the write tool (<code>send_email</code>) pauses the graph with <code>interrupt()</code> until a human approves, and a rejection is written back as a tool result. SQLite checkpoints keep a pending approval alive across process restarts.</p>
     <div class="nums">
-      <div><b>10/10</b><span>tasks passed</span></div>
-      <div><b>10/10</b><span>approval gate</span></div>
-      <div><b>3</b><span>tools</span></div>
-      <div><b>11</b><span>pytest</span></div>
+      <div><b>30/30</b><span>tasks passed</span></div>
+      <div><b>30/30</b><span>approval gate</span></div>
+      <div><b>6/6</b><span>unapproved writes without gate</span></div>
+      <div><b>20</b><span>pytest</span></div>
     </div>
-    <p class="small">Real-LLM eval: 10/10 tasks and 10/10 approval-gate decisions. Repository: <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent">github.com/1ouxilisi/taskpilot-langgraph-agent</a> · <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/eval_results.md">eval results</a></p>
+    <p class="small">Eval set expanded to 30 tasks (24 read-only / 6 approval): offline 30/30. Safety-gate ablation — no gate executes 6/6 writes unapproved; gate + reject executes 0/6 writes; gate + approve 30/30. Recorded real-LLM run: 10/10 tasks on the original 10. Repository: <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent">github.com/1ouxilisi/taskpilot-langgraph-agent</a> · <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/CASE_STUDY.md">case study</a></p>
   </article>
 
   <article class="case">
@@ -258,12 +258,12 @@
     </div>
     <p>Inbound lead emails are extracted into validated JSON (company, contact, budget, need, confidence). High-confidence leads sync automatically, low-confidence ones go to a human review queue, and empty or failed extractions land in a dead-letter queue with replay. Processing is idempotent by <code>message_id</code>, so duplicates never create a second lead.</p>
     <div class="nums">
-      <div><b>10/10</b><span>routing accuracy</span></div>
-      <div><b>PASS</b><span>idempotency</span></div>
-      <div><b>PASS</b><span>dead-letter replay</span></div>
-      <div><b>10</b><span>pytest</span></div>
+      <div><b>30/30</b><span>routing accuracy</span></div>
+      <div><b>100%</b><span>auto precision</span></div>
+      <div><b>PASS</b><span>idempotency / replay</span></div>
+      <div><b>22</b><span>pytest</span></div>
     </div>
-    <p class="small">Real-LLM eval on 10 sample emails. Repository: <a href="https://github.com/1ouxilisi/leadflow-ai-automation">github.com/1ouxilisi/leadflow-ai-automation</a> · <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/eval_results.md">eval results</a></p>
+    <p class="small">Eval set expanded to 30 emails (15 auto / 10 review / 5 dead-letter): offline 30/30. Router ablation — keyword baseline 83% (78% auto precision), always-auto 67%, shipped 100%; threshold sweep 0.50 → 87%, 0.70 → 100%, 0.85 → 83%. Recorded real-LLM run: 10/10 on the original 10 emails; 22 pytest. Repository: <a href="https://github.com/1ouxilisi/leadflow-ai-automation">github.com/1ouxilisi/leadflow-ai-automation</a> · <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/CASE_STUDY.md">case study</a></p>
   </article>
 
   <article class="case">
@@ -275,10 +275,10 @@
     <div class="nums">
       <div><b>5/5</b><span>image QA</span></div>
       <div><b>4/4</b><span>stream QA</span></div>
-      <div><b>3</b><span>MP4 frames</span></div>
+      <div><b>8/10</b><span>OCR baseline</span></div>
       <div><b>12</b><span>pytest</span></div>
     </div>
-    <p class="small">Real VLM eval: Qwen3-VL-8B on 5 synthetic product/receipt cards and 3 frames decoded from a 25s MP4; DeepSeek-V4.1-Flash answers over the timeline. Repository: <a href="https://github.com/1ouxilisi/framepilot-vision-agent">github.com/1ouxilisi/framepilot-vision-agent</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/eval_results.md">eval results</a></p>
+    <p class="small">Eval set expanded to 10 image cases + 8 stream questions. Recorded real-VLM run (Qwen3-VL-8B, 5 cards + 3 MP4 frames): 5/5 image QA, 4/4 stream QA; tesseract OCR + regex baseline 8/10 on the 10 images; 12 pytest. Repository: <a href="https://github.com/1ouxilisi/framepilot-vision-agent">github.com/1ouxilisi/framepilot-vision-agent</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/README.en.md">English README</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/CASE_STUDY.md">case study</a></p>
   </article>
 </div></section>
 

@@ -75,10 +75,10 @@
 
 <h2>LLM APPLICATIONS · DEC 2026</h2>
 <ul>
-  <li><b>spruce-rag-qa — document Q&amp;A with citations and refusal</b> (FastAPI / Streamlit) — hybrid retrieval (BM25 + bge-small-zh) and a refusal gate; 30-question real-LLM eval: Recall@5 25/25, Answer 25/25, Refusal 5/5. github.com/1ouxilisi/spruce-rag-qa</li>
-  <li><b>taskpilot-langgraph-agent — multi-tool agent with approval gate</b> (LangGraph) — document search / read-only SQL / email with interrupt() approval and SQLite checkpoint resume; 10/10 tasks, 10/10 approval decisions. github.com/1ouxilisi/taskpilot-langgraph-agent</li>
-  <li><b>leadflow-ai-automation — inbound lead pipeline</b> (FastAPI / SQLite) — extraction, confidence routing, human review, dead-letter replay and idempotency; 10/10 routing, idempotency and replay PASS. github.com/1ouxilisi/leadflow-ai-automation</li>
-  <li><b>framepilot-vision-agent — image + frame-stream agent</b> (Qwen3-VL / OpenCV / FastAPI) — MP4 sampling + SQLite timeline; VLM 5/5 image, 4/4 stream; Dify DSL tested on local Dify 1.16.1. github.com/1ouxilisi/framepilot-vision-agent</li>
+  <li><b>spruce-rag-qa — document Q&amp;A with citations and refusal</b> (FastAPI / Streamlit) — hybrid retrieval (BM25 + bge-small-zh, RRF) and a refusal gate; 60-question eval: Recall@5 46/46, MRR@5 0.989 (BM25-only 0.973, dense-only 0.964); real-LLM 30-question run: Answer 25/25, Refusal 5/5; 13 tests. github.com/1ouxilisi/spruce-rag-qa</li>
+  <li><b>taskpilot-langgraph-agent — multi-tool agent with approval gate</b> (LangGraph) — document search / read-only SQL / email with interrupt() approval and SQLite checkpoint resume; 30-task eval 30/30; gate ablation: no gate runs 6/6 writes unapproved, gate + reject runs 0/6 writes; real-LLM 10/10. github.com/1ouxilisi/taskpilot-langgraph-agent</li>
+  <li><b>leadflow-ai-automation — inbound lead pipeline</b> (FastAPI / SQLite) — extraction, confidence routing, human review, dead-letter replay and idempotency; 30-email eval 30/30 routing, idempotency and replay PASS; router ablation: keyword baseline 83% vs shipped 100%; real-LLM 10/10. github.com/1ouxilisi/leadflow-ai-automation</li>
+  <li><b>framepilot-vision-agent — image + frame-stream agent</b> (Qwen3-VL / OpenCV / FastAPI) — MP4 sampling + SQLite timeline; VLM 5/5 image, 4/4 stream (recorded); eval set expanded to 10 images + 8 stream questions; OCR baseline 8/10; English README + case study. github.com/1ouxilisi/framepilot-vision-agent</li>
 </ul>
 
 <h2>EXPERIENCE</h2>
