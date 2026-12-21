@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG 评测诊断 · 张鸿鑫</title>
+<meta name="description" content="用 5 个工作日，为你的 RAG / 知识库问答系统做一次可量化体检：Recall@5、MRR@5、拒答准确率、失败样例与回归脚本。首批 3 个试点 ¥999。">
+<style>
+  :root{
+    --ink:#17140f;
+    --muted:#6f675b;
+    --faint:#9a9184;
+    --line:#e4dfd4;
+    --bg:#fcfbf8;
+    --paper:#efece5;
+    --accent:#a63d1f;
+    --accent-soft:#f4e7e1;
+    --green:#2f6b4f;
+    --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,serif;
+    --sans:"Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0;background:var(--paper)}
+  body{font-family:var(--sans);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(166,61,31,.35)}
+  a:hover{color:var(--accent)}
+  h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:.01em}
+  p{margin:0}
+  .page{width:920px;max-width:calc(100% - 32px);margin:32px auto;background:var(--bg);padding:58px 70px 48px;
+        box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 48px rgba(40,32,20,.10)}
+
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .name{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+  .name .alias{color:var(--faint);font-weight:400;font-size:15px;letter-spacing:.02em}
+  .contact{font-size:11.5px;color:var(--muted);letter-spacing:.02em;text-align:right;line-height:1.9}
+  .contact b{font-weight:500;color:var(--ink)}
+
+  .eyebrow{margin-top:30px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  h1{font-size:46px;line-height:1.18;margin-top:10px;max-width:760px}
+  .lede{margin-top:18px;font-size:15.5px;line-height:2;color:#3d372e;max-width:720px}
+  .lede em{font-style:normal;color:var(--accent);font-weight:500}
+
+  .offer{margin-top:28px;display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch}
+  .offer-main{background:#17140f;color:#f7f3ea;padding:26px 28px;border-radius:2px}
+  .offer-main .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:#c7a58e;text-transform:uppercase}
+  .offer-main .price{font-family:var(--serif);font-size:40px;line-height:1.1;margin-top:8px;color:#fff}
+  .offer-main .price small{font-family:var(--mono);font-size:12px;font-weight:400;color:#bdb4a7;margin-left:6px}
+  .offer-main p{margin-top:12px;color:#d7d0c4;font-size:13.5px;line-height:1.85}
+  .offer-side{border:1px solid var(--line);background:#f7f3ea;padding:22px 22px}
+  .offer-side .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+  .offer-side ul{margin:8px 0 0;padding:0;list-style:none}
+  .offer-side li{font-size:12.5px;line-height:1.9;color:#4a4338;padding-left:15px;position:relative}
+  .offer-side li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--accent)}
+
+  .sec{margin-top:42px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1.5px solid var(--ink);padding-bottom:10px}
+  .sec-head .num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.12em}
+  .sec-head h2{font-size:22px}
+  .sec-head .note{margin-left:auto;font-size:11px;color:var(--faint)}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .card{border:1px solid var(--line);background:#fffdf8;padding:20px 20px 18px}
+  .card .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+  .card h3{font-size:17px;margin-top:5px}
+  .card p{font-size:13px;line-height:1.9;color:#413a31;margin-top:8px}
+
+  .deliverables{margin:18px 0 0;padding:0;list-style:none;counter-reset:item}
+  .deliverables li{counter-increment:item;position:relative;padding:15px 0 15px 48px;border-bottom:1px solid var(--line)}
+  .deliverables li:last-child{border-bottom:0}
+  .deliverables li:before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:17px;font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.05em}
+  .deliverables b{font-size:14.5px;font-weight:600}
+  .deliverables p{font-size:12.8px;line-height:1.85;color:#4a4338;margin-top:3px}
+
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  .metric{border:1px solid var(--line);background:#fffdf8;padding:18px 14px;text-align:center}
+  .metric b{display:block;font-family:var(--serif);font-size:28px;line-height:1.1;color:var(--ink)}
+  .metric span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted);margin-top:6px}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  .step{border-top:2px solid var(--ink);padding-top:12px}
+  .step .n{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.12em}
+  .step h3{font-size:15px;margin-top:4px}
+  .step p{font-size:12.2px;line-height:1.8;color:#4a4338;margin-top:6px}
+
+  .note-box{margin:20px 0 0;padding:14px 18px;background:#f5f2ea;border-left:2.5px solid var(--accent);font-size:12.5px;line-height:1.9;color:#4a4338}
+  .checklist{margin:14px 0 0;padding:0;list-style:none}
+  .checklist li{position:relative;padding-left:17px;margin:8px 0;font-size:13px;line-height:1.9;color:#413a31}
+  .checklist li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;background:var(--accent)}
+  .checklist.no li:before{background:#b9b1a2}
+
+  .cta{margin-top:34px;background:#17140f;color:#f7f3ea;padding:28px 30px;display:flex;justify-content:space-between;gap:26px;align-items:center}
+  .cta h2{font-size:22px;color:#fff}
+  .cta p{font-size:13px;line-height:1.85;color:#c8c0b3;margin-top:7px;max-width:520px}
+  .cta .links{text-align:right;font-size:12px;line-height:2;color:#d7d0c4;white-space:nowrap}
+  .cta .links a{color:#f7f3ea;border-color:rgba(255,255,255,.35)}
+
+  footer{margin-top:38px;border-top:1.5px solid var(--ink);padding-top:15px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+  footer .f-l{font-family:var(--serif);font-size:13.5px;letter-spacing:.04em}
+  footer .f-r{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+
+  @media screen and (max-width:760px){
+    html,body{background:var(--bg)}
+    .page{width:auto;max-width:none;margin:0;padding:28px 22px 34px;box-shadow:none}
+    .hero-top{flex-direction:column;gap:10px}
+    .contact{text-align:left}
+    h1{font-size:33px}
+    .lede{font-size:14px;line-height:1.9}
+    .offer{grid-template-columns:1fr}
+    .grid-2,.steps{grid-template-columns:1fr}
+    .metrics{grid-template-columns:1fr 1fr}
+    .sec{margin-top:34px}
+    .sec-head{flex-wrap:wrap;gap:8px}
+    .sec-head .note{display:none}
+    .cta{flex-direction:column;align-items:flex-start}
+    .cta .links{text-align:left;white-space:normal}
+    footer{flex-direction:column;gap:6px;align-items:flex-start}
+  }
+  @media print{
+    html,body{background:#fff}
+    .page{width:auto;max-width:none;margin:0;padding:0;box-shadow:none}
+    @page{size:A4;margin:9mm 12mm}
+    .offer-main,.cta{background:#fff;color:#111;border:1px solid #999}
+    .offer-main p,.offer-main .price,.offer-main .k,.cta p,.cta h2,.cta .links,.cta .links a{color:#111}
+    .offer-main{padding:14px}
+    .cta{padding:14px}
+    .sec{margin-top:22px}
+    h1{font-size:30px}
+    .lede{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hero-top">
+    <div class="name">张鸿鑫 <span class="alias">/ 欧西</span></div>
+    <div class="contact">
+      <b>github.com/1ouxilisi</b> · 云南（UTC+8）· 全远程<br>
+      1401360873@qq.com / 微信 ouxijunshen
+    </div>
+  </div>
+
+  <div class="eyebrow">RAG Evaluation Audit / 2026.12</div>
+  <h1>用 5 个工作日，<br>把 RAG 的效果说清楚。</h1>
+  <p class="lede">
+    不做大而全的系统改造。只做一次可复跑的体检：找出检索漏召回、资料没有答案却乱答、引用来路对不上，以及改 prompt 之后悄悄变差的地方。交付<em>评测集、评分脚本、诊断报告和修复优先级</em>。
+  </p>
+
+  <div class="offer">
+    <div class="offer-main">
+      <div class="k">Founding pilot · 首批 3 个名额</div>
+      <div class="price">¥999 <small>/ 单，原价 ¥2,999</small></div>
+      <p>20–30 题定制评测，5 个工作日交付；含 1 次 30 分钟复盘。适合正在做企业知识库、客服 FAQ、产品文档问答或内部制度检索的团队。</p>
+    </div>
+    <div class="offer-side">
+      <div class="k">交付节奏</div>
+      <ul>
+        <li>资料齐备后 5 个工作日</li>
+        <li>不碰生产密钥与无关数据</li>
+        <li>指标口径可复跑、可解释</li>
+        <li>先小额试点，再决定是否继续</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">01</span><h2>你可能正卡在这些地方</h2><span class="note">看起来能答，不等于可验收</span></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="tag">Retrieval</div>
+        <h3>数字、条款、错误码搜不到</h3>
+        <p>向量检索对精确词不敏感。价格、SLA、接口限流、退款条件漏掉一次，业务上就可能是一次事故。</p>
+      </div>
+      <div class="card">
+        <div class="tag">Refusal</div>
+        <h3>文档里没有，模型还在编</h3>
+        <p>“资料中没有答案”不是一句提示词就能保证。需要把无答案样本单独测，固定成回归集。</p>
+      </div>
+      <div class="card">
+        <div class="tag">Regression</div>
+        <h3>改完 prompt，不知道变好还是变差</h3>
+        <p>没有固定评测集和评分脚本，每次调整都只能靠感觉；问题还会在两周后悄悄回来。</p>
+      </div>
+      <div class="card">
+        <div class="tag">Citation</div>
+        <h3>答案看着对，但引用对不上</h3>
+        <p>最后交付给客户或老板的不是一段回答，而是能追溯到原文的结论和证据。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">02</span><h2>你会拿到什么</h2><span class="note">每一项都能落地复跑</span></div>
+    <ol class="deliverables">
+      <li><b>定制评测集（JSONL）</b><p>20–30 题，包含可答题与“资料中没有答案”的不可答题；可基于你的脱敏文档和真实问题整理，也可由我起草后一起确认。</p></li>
+      <li><b>纯 Python 评分脚本</b><p>计算 Recall@K、MRR@K、拒答准确率，逐题输出命中/失败明细；不需要额外服务，拿到命令就能复跑。</p></li>
+      <li><b>诊断报告</b><p>指标汇总、Top 失败样例、根因分类（召回缺失 / 排序靠后 / 拒答失效 / 引用问题）和优先级建议。</p></li>
+      <li><b>30 分钟复盘</b><p>一起看结果，确认下一轮只改一个变量：chunk、embedding、hybrid、rerank 或 prompt，避免同时改一堆东西。</p></li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">03</span><h2>样例结果</h2><span class="note">虚构公司语料 · 30 题</span></div>
+    <div class="metrics">
+      <div class="metric"><b>100%</b><span>Recall@5（25/25）</span></div>
+      <div class="metric"><b>0.980</b><span>MRR@5</span></div>
+      <div class="metric"><b>5/5</b><span>拒答准确率</span></div>
+      <div class="metric"><b>25/25</b><span>答案准确率</span></div>
+    </div>
+    <div class="note-box">
+      样例来自虚构公司“云杉数据”的 11 篇制度/产品文档，全流程可复跑；公开仓库：<a href="https://github.com/1ouxilisi/spruce-rag-qa" target="_blank" rel="noopener">spruce-rag-qa ↗</a>。样例只证明评测方法和交付形态，不代表你的系统效果。
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">04</span><h2>怎么开始</h2><span class="note">不需要先给生产权限</span></div>
+    <div class="steps">
+      <div class="step"><div class="n">01 / SEND</div><h3>发三句话</h3><p>你的场景、现有 RAG 大致怎么搭、最担心漏召回 / 乱答 / 回归中的哪一个。</p></div>
+      <div class="step"><div class="n">02 / SCOPE</div><h3>确认范围</h3><p>确认文档数量、题目来源、能提供的检索/回答输出，以及脱敏方式。</p></div>
+      <div class="step"><div class="n">03 / AUDIT</div><h3>5 个工作日</h3><p>整理评测集、跑评分脚本、抽查失败样例，形成报告。</p></div>
+      <div class="step"><div class="n">04 / REVIEW</div><h3>30 分钟复盘</h3><p>过一遍指标和修复优先级，确认下一轮回归门禁。</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">05</span><h2>需要你提供</h2><span class="note">可以先脱敏，再给我</span></div>
+    <ul class="checklist">
+      <li>10–20 份可脱敏的产品 / 制度 / FAQ 文档，或典型知识库导出；</li>
+      <li>15–25 条真实用户问题（没有也可以一起拟）；</li>
+      <li>现有系统对这些问题返回的 `retrieved_doc_ids` 与 `answer`（JSONL、CSV 或截图整理均可）；</li>
+      <li>确认哪些问题属于“资料中没有答案，应该拒答”。</li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">06</span><h2>边界先说清楚</h2><span class="note">避免后面互相为难</span></div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="tag">包含</div>
+        <h3>评测诊断</h3>
+        <p>评测集、评分脚本、指标报告、失败样例、修复优先级、1 次复盘和 7 天内 1 轮口径修正。</p>
+      </div>
+      <div class="card">
+        <div class="tag">不包含</div>
+        <h3>系统重写</h3>
+        <p>不做全量重构、模型训练、生产上线和 7×24 运维；不承诺“准确率一定提升多少”；不提供法律合规意见。</p>
+      </div>
+    </div>
+    <div class="note-box">
+      如果你需要的是从 0 搭一套 RAG/Agent，或者更大的评测体系与红队项目，可以看 <a href="./services.html">完整服务与报价</a>。这个 ¥999 包只适合作为一次低风险试点。
+    </div>
+  </section>
+
+  <div class="cta">
+    <div>
+      <h2>想先看看你的 RAG 值不值得测？</h2>
+      <p>直接发我：场景 + 现有系统一句话 + 最担心的问题。我会先判断适不适合做，不适合会直说。</p>
+    </div>
+    <div class="links">
+      <div><a href="mailto:1401360873@qq.com?subject=RAG%E8%AF%84%E6%B5%8B%E8%AF%8A%E6%96%AD%E5%92%A8%E8%AF%A2">1401360873@qq.com</a></div>
+      <div>微信：ouxijunshen</div>
+      <div><a href="./services.html">完整服务与报价 →</a></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-l">张鸿鑫 · 独立 AI 工程师 · 只接全远程</div>
+    <div class="f-r">RAG Evaluation Audit · v0.1 · 2026.12</div>
+  </footer>
+
+</div>
+</body>
+</html>
