@@ -1006,7 +1006,7 @@
       var pct = Math.round((s.refusal_rate || 0) * 100);
       state.textContent = '在线 · 平均 ' + s.avg_latency_s + 's · 拒答 ' + pct + '%';
     })
-    .catch(function () {});
+    .catch(function () { state.textContent = '演示当前离线 · 点开看仓库'; var tag = count.parentNode; if (tag) tag.textContent = 'DEMO · 8000 PASSAGES'; });
 })();
 </script>
 </body>
