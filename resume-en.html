@@ -80,7 +80,7 @@
   <li><b>leadflow-ai-automation — inbound lead pipeline</b> (FastAPI / SQLite) — extraction, confidence routing, human review, dead-letter replay and idempotency; 30-email eval 30/30 routing, idempotency and replay PASS; router ablation: keyword baseline 83% vs shipped 100%; real-LLM 10/10. github.com/1ouxilisi/leadflow-ai-automation</li>
   <li><b>framepilot-vision-agent — image + frame-stream agent</b> (Qwen3-VL / OpenCV / FastAPI) — MP4 sampling + SQLite timeline; VLM 5/5 image, 4/4 stream (recorded); eval set expanded to 10 images + 8 stream questions; OCR baseline 8/10; English README + case study. github.com/1ouxilisi/framepilot-vision-agent</li>
   <li><b>triton-operator-portfolio — 7 LLM kernels in Triton</b> (Triton / CUDA / PyTorch) — RTX 5060 Laptop GPU: 21/21 checks pass (max abs error ≤ 9.54e-7), best 9.51× vs PyTorch eager, FlashAttention-2 22.1 TFLOPS; RMSNorm at 8192×4096 (0.86×) kept in the report. github.com/1ouxilisi/triton-operator-portfolio</li>
-  <li><b>powerline-inspection — power-line inspection vision</b> (YOLO11n / OpenCV) — corridor hazards, multi-frame aggregation + CPLID insulator defects; val mAP50 0.961; 48/50 defect images at conf 0.35; batch dashboard + unified review; ONNX 59.5 ms/img on host CPU; 95 tests. github.com/1ouxilisi/powerline-inspection</li>
+  <li><b>powerline-inspection — power-line inspection vision</b> (YOLO11n / OpenCV) — corridor hazards, multi-frame aggregation + CPLID insulator defects; val mAP50 0.961; 48/50 defect images at conf 0.35; batch dashboard + unified review; ONNX 59.5 ms/img on host CPU; 100 tests. github.com/1ouxilisi/powerline-inspection</li>
 </ul>
 
 <h2>HOW I WORK</h2>
