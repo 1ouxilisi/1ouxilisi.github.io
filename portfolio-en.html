@@ -128,6 +128,24 @@
 <div class="stat"><b>0 → 60.3%</b><span>exact five-field match after fine-tuning + a rule guard</span></div>
 </div>
 </div>
+<section id="mainlines"><div class="wrap">
+<h2>Two main lines, everything else supports them</h2>
+<p class="sub">Every repository and local product below folds into one of two lines. Listed first are the two public repositories that carry the evidence.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:12px">
+<div style="border:1px solid rgba(0,0,0,.14);border-radius:10px;padding:14px 16px">
+<p class="kicker">A · LLM security &amp; evaluation</p>
+<h3><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">rag-agent-redteam-lab ↗</a></h3>
+<p>Offline RAG + Agent indirect prompt-injection lab: 24 injection variants × 8 defense tiers (D0–D7) × 4 local models (3B–14B). Undefended: out-of-bounds secret read 211/240 = 87.9%, full chain (read → exfiltrate) 117/240 = 48.8%. Prompt hardening is not a defense on 14B; path allow-lists, read-side redaction and a structured egress allow-list are. Every cell reports n, Wilson 95% CI and one-sided Fisher p; raw JSON ships in the repo.</p>
+<p><small>Supporting: llm-security-bench · app-privacy-checker · eval-kit · ai-security-agent-platform</small></p>
+</div>
+<div style="border:1px solid rgba(0,0,0,.14);border-radius:10px;padding:14px 16px">
+<p class="kicker">B · Industrial / EDA</p>
+<h3><a href="https://github.com/1ouxilisi/sha256-openlane-tapeout" target="_blank" rel="noopener">sha256-openlane-tapeout ↗</a></h3>
+<p>RTL to GDSII on a fully open toolchain: OpenLane 1.1.1 + SkyWater sky130A, no commercial EDA and zero manufacturing cost. Seven generations converged timing sign-off across three PVT corners; v7 reworked the message scheduler and pushed the same die to 55.56 MHz (−40 °C corner: 51.4 MHz), with layouts, verification evidence and a stated-limits section.</p>
+<p><small>Supporting: digital-backend-portfolio · triton-operator-portfolio · citygrid · plc-robot-cell · powerline-inspection</small></p>
+</div>
+</div>
+</div></section>
 <section id="llm"><div class="wrap">
 <h2>Four runnable LLM application builds</h2>
 <p class="sub">New in Dec 2026: small end-to-end applications, each with real-model evaluation, pytest, a Streamlit UI, passing GitHub Actions CI, and the failure modes left in the README. All four are compiled into one PDF: <a href="case-studies-en.pdf">4 case studies (PDF)</a>.</p>

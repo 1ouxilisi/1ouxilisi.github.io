@@ -454,6 +454,25 @@
 </div>
 <div class="toc"><div class="toc-item"><b>01</b><span>taskpilot-langgraph-agent</span><em>LangGraph 审批 Agent</em></div><div class="toc-item"><b>02</b><span>spruce-rag-qa</span><em>RAG 问答与拒答</em></div><div class="toc-item"><b>03</b><span>rag-demo-api</span><em>在线 RAG / 引用拒答</em></div><div class="toc-item"><b>04</b><span>agent-contract-fix</span><em>Agent 接口契约</em></div><div class="toc-item"><b>05</b><span>leadflow-ai-automation</span><em>线索抽取流水线</em></div><div class="toc-item"><b>06</b><span>framepilot-vision-agent</span><em>图文对话 / 帧流</em></div><div class="toc-item"><b>07</b><span>nev-fault-diagnosis</span><em>AI Agent / MCP</em></div><div class="toc-item"><b>08</b><span>terminal-bench-tinyinfer</span><em>Terminal 评测</em></div><div class="toc-item"><b>09</b><span>terminal-bench-torch</span><em>CPU-only PyTorch</em></div><div class="toc-item"><b>10</b><span>citygrid</span><em>城市电网规划</em></div><div class="toc-item"><b>11</b><span>app-privacy-checker</span><em>隐私合规自查</em></div><div class="toc-item"><b>12</b><span>闪电秒杀</span><em>全栈高并发</em></div><div class="toc-item"><b>13</b><span>triton-operator-portfolio</span><em>Triton 算子 / 真 GPU 实测</em></div><div class="toc-item"><b>14</b><span>powerline-inspection</span><em>电力巡检 / 绝缘子缺陷</em></div><div class="toc-item"><b>15</b><span>storyboard-toolkit + comfyui-storyboard</span><em>AI 创作工具</em></div><div class="toc-item"><b>16</b><span>翡翠 AI 话术工作台</span><em>产品化交付</em></div><div class="toc-item"><b>17</b><span>修机宝</span><em>桌面端 SaaS</em></div></div>
 </section>
+<section class="section">
+<div class="section-label">00 / 两条主线</div>
+<h2>全部资产收成两条主线。</h2>
+<p>其余仓库是这两条线的支撑与旧作；下面的项目按能核验的证据排序。</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:12px">
+<div style="border:1px solid rgba(0,0,0,.14);border-radius:10px;padding:14px 16px">
+<div class="project-kicker"><b>A</b> LLM 安全与评测</div>
+<h3><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">rag-agent-redteam-lab ↗</a></h3>
+<p class="project-desc">离线可跑的 RAG + Agent 提示注入靶场：24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）。无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；提示词加固对 14b 不是防御；路径白名单、读侧脱敏、结构化出口白名单才是按得住的档位。每格报 n、Wilson 95% CI 与 Fisher 单侧 p，原始 JSON 在仓库内。</p>
+<p class="project-sub">副手：llm-security-bench · app-privacy-checker · eval-kit · ai-security-agent-platform</p>
+</div>
+<div style="border:1px solid rgba(0,0,0,.14);border-radius:10px;padding:14px 16px">
+<div class="project-kicker"><b>B</b> 工业 / EDA</div>
+<h3><a href="https://github.com/1ouxilisi/sha256-openlane-tapeout" target="_blank" rel="noopener">sha256-openlane-tapeout ↗</a></h3>
+<p class="project-desc">从 RTL 到 GDSII 的完整数字芯片闭环：OpenLane 1.1.1 + SkyWater sky130A，零商业 EDA、零流片成本；七代迭代做到三 PVT corner 时序签核收敛，v7 换消息调度后在同一块 die 上把频率推到 55.56 MHz（−40 °C 冷角 51.4 MHz），附版图、验证证据与边界说明。</p>
+<p class="project-sub">副手：digital-backend-portfolio · triton-operator-portfolio · citygrid · plc-robot-cell · powerline-inspection</p>
+</div>
+</div>
+</section>
 <section class="section work">
 <div class="section-head">
 <div>
