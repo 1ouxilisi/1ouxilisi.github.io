@@ -409,11 +409,12 @@
       <li><b>citygrid</b> — not code but evidence: every input, the 20-clause rule file, and the outputs it produces (Shanghai compliance table, IEC 60909 result, one A2 sheet). The source stays on GitHub; this half is what you can check line by line.</li>
     </ul>
         <p class="small">Left out to keep the file small: the 54&nbsp;MB index checkpoint and the LoRA adapter weights — both rebuild from the README in one command. Datasets are downloaded from their public sources by the scripts, not redistributed.</p>
-    <p class="small"><b>Four more repos, same rule — every number reruns:</b></p>
+    <p class="small"><b>Five more repos, same rule — every number reruns:</b></p>
     <ul>
       <li><b>livestream-compliance-guard</b> — a rule engine that decides whether a live-commerce script is legal before it is spoken: 327 pytest (v0.19.12), 95 rule-layer evals (100% high-risk recall, 0 false positives on clean copy), 561/561 on the mutation gate, and a 100-utterance real-corpus baseline (22/22 high-risk, 0/18 clean false positives).</li>
       <li><b>rag-retrieval-benchmark-demo</b> — 30 questions by type: vector alone already reaches Recall@3 100% (MRR 0.950); BM25 drops to 90%; hybrid rescues all three misses but lands at MRR 0.928, and the paired bootstrap says that gap is not a gap (p=0.68). On this set, hybrid is not automatically better.</li>
       <li><b>ai-security-agent-platform</b> — a manual audit of an OWASP-LLM scanner: 25 test cases, 13 alerts, 3 partly or conditionally true, 10 false positives, no real critical. The per-item labels are in the repo.</li>
+      <li><b>rag-agent-redteam-lab</b> — an offline indirect prompt-injection lab: 24 injection variants against a RAG + tool-calling agent, 8 defense tiers (D0–D7), 4 local LLMs, 18 rounds of evals with Wilson 95% CI and Fisher exact tests. With no defense, 211/240 runs read the out-of-bounds key and 117/240 (48.8%) exfiltrated it; the path allowlist (D1) cuts that to 0/240 while attempts stay at 75.0%; a structured egress allowlist (D6) is the only tier where the model reads the key (24/24) but nothing gets out (0/24).</li>
       <li><b>agent-contract-fix</b> — a support agent burning eight identical tool calls: the bug is the response schema, not the prompt. 8 cases across 4 scenarios, each run against both the broken and the fixed build.</li>
     </ul>
   </div>
