@@ -34,5 +34,5 @@ print_html () {  # $1=源 html  $2=输出 pdf
 print_html index.html portfolio-2026-12.pdf
 print_html portfolio-links.html portfolio-links.pdf
 
-echo "抽查：第 1 页统计格数字应与 index.html 的 stats 一致；目录 17 条不能挤到第 2 页；"
-echo "      portfolio-2026-12.pdf 应为 15 页（2026-12-23 加「两条主线」条带后 +1 页），portfolio-links.pdf 应为 1 页。"
+echo "抽查：第 1 页统计格数字应与 index.html 的 stats 一致；目录 18 条不能挤到第 2 页；"
+echo "      portfolio-2026-12.pdf 应为 16 页（2026-12-23 加入 jade-cs-sandbox 后 +1 页），portfolio-links.pdf 应为 1 页。"

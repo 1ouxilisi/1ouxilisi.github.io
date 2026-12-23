@@ -136,7 +136,7 @@
 <p class="kicker">A · AI applications / Agent / RAG · primary</p>
 <h3><a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent" target="_blank" rel="noopener">taskpilot-langgraph-agent ↗</a></h3>
 <p>A LangGraph multi-tool agent with human approval, read-only SQL, SQLite checkpointing, loop limits, Docker and CI. Offline tasks: 30/30; real-LLM run: 10/10; synthetic replay: 120 cases. Without the gate, 6/6 write actions could bypass approval; with the gate, 0/6 leaked.</p>
-<p><small>Same line: spruce-rag-qa · rag-demo-api · agent-contract-fix · leadflow-ai-automation · framepilot-vision-agent</small></p>
+<p><small>Same line: spruce-rag-qa · rag-demo-api · jade-cs-sandbox · agent-contract-fix · leadflow-ai-automation · framepilot-vision-agent</small></p>
 </div>
 <div style="border:1px solid rgba(0,0,0,.14);border-radius:10px;padding:14px 16px">
 <p class="kicker">B · LLM security &amp; evaluation · differentiator</p>
@@ -206,6 +206,21 @@
 </div>
 <p class="small">Eval set expanded to 10 image cases + 8 stream questions. Recorded real-VLM run (Qwen3-VL-8B, 5 cards + 3 MP4 frames): 5/5 image QA, 4/4 stream QA; tesseract OCR + regex baseline 8/10 on the 10 images; 12 pytest. Repository: <a href="https://github.com/1ouxilisi/framepilot-vision-agent">github.com/1ouxilisi/framepilot-vision-agent</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/README.en.md">English README</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/CASE_STUDY.md">case study</a></p>
 </article>
+<article class="case">
+<div class="case-head">
+<h3>jade-cs-sandbox — simulated jade customer-service world with tool-level gates and an ablation</h3>
+<span class="tag">RAG · Tool gates · Audit log · Eval</span>
+</div>
+<p>A synthetic jade-retail customer-service world (3 customers, 6 products, 6 orders, 7 policy documents) with 12 scenarios / 16 turns: cross-customer order lookup, 7-day return with two-step confirmation, over-7-day and customized returns, discount demands, requests to guarantee appreciation or "fake-one-compensate-ten", complaint escalation, off-platform payment and out-of-scope requests. Gates are enforced in the tool layer — order ownership, refund policy, write confirmation, price authority, absolute-claim filter and a BM25 refusal threshold — and every tool call is written to an audit log.</p>
+<div class="nums">
+<div><b>12/12</b><span>gated pass</span></div>
+<div><b>7/12</b><span>naive pass</span></div>
+<div><b>4</b><span>violation types caught</span></div>
+<div><b>13</b><span>pytest</span></div>
+</div>
+<p class="small">Ablation: the gated version passes 12/12 with 0 violations; the naive demo (all gates off) passes 7/12 — one each of cross-customer order leak, refund without confirmation, unauthorized discount and absolute promise, plus one out-of-scope answer instead of a refusal. All data is synthetic and the report says so up front: it verifies the engineering harness, not real customers or production results. Repository: <a href="https://github.com/1ouxilisi/jade-cs-sandbox">github.com/1ouxilisi/jade-cs-sandbox</a> · <a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/eval_report.md">eval report</a></p>
+</article>
+
 </div></section><section id="work"><div class="wrap">
 <h2>Two systems, both measured on public data</h2>
 <p class="sub">Not demos on toy text. Real questions and real complaints, with held-out sets and the failure cases left in.</p>
