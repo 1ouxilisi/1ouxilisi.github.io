@@ -895,11 +895,11 @@
         <div class="project-kicker"><b>17</b> 电力巡检 / 视觉检测 · 公开数据实测</div>
         <h3>powerline-inspection</h3>
         <p class="project-sub">电力线路无人机巡检 · 走廊外部隐患 + CPLID 绝缘子缺陷 · YOLO11n</p>
-        <p class="project-desc">两条线分开验证、指标不混用。轨道 A 复用航拍检测器检测进入走廊的车辆/行人/非机动车，按权重 × 置信度 × 邻近度给出 critical/warn/info；支持单图、走廊 manifest 批处理（含分辨率/模糊/曝光质量提示）、CSV/JSON/HTML 看板、多帧时序（IoU/中心距 track）、可选 GSD 米制缓冲（无 GSD 输出 null）。轨道 B 在公开 CPLID 数据集（600 正常 + 248 缺陷，678/170 分层）上微调 YOLO11n（640、CPU 4 核 6 轮约 14 分钟），验证集 mAP50 0.961、mAP50-95 0.709；运行点扫描推荐 conf=0.35：50 张缺陷图检出 48 张，defect 框 P 0.98 / R 0.96，全验证集 1 个 FP；同样支持目录批量巡检，完整 170 张验证集批量核对 48/50 缺陷图、120 张正常图 0 误报；两轨汇总为在线复核单（本地标记/导出 JSON）；另含本地 HTTP 服务（上传页 + /api/inspect + ZIP 批量/复核台账，可落 JSON/导出；无鉴权）；轨道 B 静态 640 ONNX（10.1 MB），主机 CPU 59.5 ms/张（4 线程）；导出后全验证集 mAP50 0.962 / mAP50-95 0.706（PyTorch 0.961 / 0.709）；ONNX 批量巡检缺陷运行点也与 PyTorch 完全一致（48/50、0/120、49 框 = 48 TP + 1 FP）。这是主机 CPU 而非边缘设备实测；960 输入反而增误报已记录；基线剩 3 个失败样例（036/055 漏检、018 多框）；2×2 切片融合实验同验证集 50/50、0 FP，但 overlap 敏感、无独立测试集，仅作实验分支。边界：VisDrone 仅走廊代理，CPLID 缺陷含合成图像，权重与完整数据不入库，仅留 8 张演示标注图，按脚本复现。</p>
+        <p class="project-desc">两条线分开验证、指标不混用。轨道 A 复用航拍检测器检测进入走廊的车辆/行人/非机动车，按权重 × 置信度 × 邻近度给出 critical/warn/info；支持单图、走廊 manifest 批处理（含分辨率/模糊/曝光质量提示）、CSV/JSON/HTML 看板、多帧时序（IoU/中心距 track）、可选 GSD 米制缓冲（无 GSD 输出 null）。轨道 B 在公开 CPLID 数据集（600 正常 + 248 缺陷，678/170 分层）上微调 YOLO11n（640、CPU 4 核 6 轮约 14 分钟），验证集 mAP50 0.961、mAP50-95 0.709；运行点扫描推荐 conf=0.35：50 张缺陷图检出 48 张，defect 框 P 0.98 / R 0.96，全验证集 1 个 FP；同样支持目录批量巡检，完整 170 张验证集批量核对 48/50 缺陷图、120 张正常图 0 误报；两轨汇总为在线复核单（本地标记/导出 JSON）；另含本地 HTTP 服务（绝缘子/走廊双轨上传页 + 单图/ZIP 批量/共享复核台账；无鉴权）；轨道 B 静态 640 ONNX（10.1 MB），主机 CPU 59.5 ms/张（4 线程）；导出后全验证集 mAP50 0.962 / mAP50-95 0.706（PyTorch 0.961 / 0.709）；ONNX 批量巡检缺陷运行点也与 PyTorch 完全一致（48/50、0/120、49 框 = 48 TP + 1 FP）。这是主机 CPU 而非边缘设备实测；960 输入反而增误报已记录；基线剩 3 个失败样例（036/055 漏检、018 多框）；2×2 切片融合实验同验证集 50/50、0 FP，但 overlap 敏感、无独立测试集，仅作实验分支。边界：VisDrone 仅走廊代理，CPLID 缺陷含合成图像，权重与完整数据不入库，仅留 8 张演示标注图，按脚本复现。</p>
         <div class="metrics">
           <div class="metric"><b>0.961</b><span>CPLID mAP50</span></div>
           <div class="metric"><b>48/50</b><span>缺陷图召回</span></div>
-          <div class="metric"><b>62</b><span>项测试</span></div>
+          <div class="metric"><b>67</b><span>项测试</span></div>
         </div>
         <div class="tags"><span>YOLO11n</span><span>Ultralytics</span><span>OpenCV</span><span>CPLID</span><span>VisDrone</span><span>批量巡检</span><span>CPU 微调</span></div>
         <div class="links">
