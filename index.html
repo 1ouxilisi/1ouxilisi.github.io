@@ -895,7 +895,7 @@
         <div class="project-kicker"><b>17</b> 电力巡检 / 视觉检测 · 公开数据实测</div>
         <h3>powerline-inspection</h3>
         <p class="project-sub">电力线路无人机巡检 · 走廊外部隐患 + CPLID 绝缘子缺陷 · YOLO11n</p>
-        <p class="project-desc">两条线分开验证、指标不混用。轨道 A 复用无人机航拍检测器检测进入走廊的车辆/行人/非机动车，按目标权重 × 置信度 × 走廊邻近度给出 critical / warn / info；支持单图、逐图走廊 manifest 批处理、CSV/JSON/HTML 巡检看板、多帧时序聚合（IoU/中心距关联 track），以及可选 GSD 米制缓冲（未给 GSD 时明确输出 null，不伪造距离）。轨道 B 在公开 CPLID 数据集（600 正常 + 248 含缺陷，分层 678/170）上微调 YOLO11n（640、CPU 4 核 6 轮约 14 分钟），验证集 mAP50 0.961、mAP50-95 0.709；运行点扫描推荐 conf=0.35：50 张缺陷图检出 48 张，defect 框 P 0.98 / R 0.96，全验证集 1 个 FP；同样支持目录批量巡检、CSV/JSON/HTML 看板，完整 170 张验证集批量核对 48/50 缺陷图、120 张正常图 0 误报；两轨结果可汇总成在线统一复核单，按分数/置信度列出待复核队列，支持浏览器本地标记已复核/存疑、筛选与导出 JSON；轨道 B 已导出静态 640 ONNX（10.1 MB），在 4 vCPU 主机 CPU 上测单张 batch=1：4 线程均值 59.5 ms（P95 64.7 ms）、1 线程 80.8 ms；导出后在同一 170 张验证集上复核 mAP50 0.9616、mAP50-95 0.7061，与 PyTorch（0.9610 / 0.7088）基本一致，defect mAP50 0.9791。这是主机 CPU 延迟而非 Jetson/瑞芯微等边缘设备实测。同时如实记录 960 输入反而增加误报。边界写清：VisDrone 交通类仅作走廊代理，CPLID 缺陷含合成图像，权重与完整数据不入库，仓库仅保留 5 张演示标注图，按脚本复现。</p>
+        <p class="project-desc">两条线分开验证、指标不混用。轨道 A 复用无人机航拍检测器检测进入走廊的车辆/行人/非机动车，按目标权重 × 置信度 × 走廊邻近度给出 critical / warn / info；支持单图、逐图走廊 manifest 批处理、CSV/JSON/HTML 巡检看板、多帧时序聚合（IoU/中心距关联 track），以及可选 GSD 米制缓冲（未给 GSD 时明确输出 null，不伪造距离）。轨道 B 在公开 CPLID 数据集（600 正常 + 248 含缺陷，分层 678/170）上微调 YOLO11n（640、CPU 4 核 6 轮约 14 分钟），验证集 mAP50 0.961、mAP50-95 0.709；运行点扫描推荐 conf=0.35：50 张缺陷图检出 48 张，defect 框 P 0.98 / R 0.96，全验证集 1 个 FP；同样支持目录批量巡检、CSV/JSON/HTML 看板，完整 170 张验证集批量核对 48/50 缺陷图、120 张正常图 0 误报；两轨结果可汇总成在线统一复核单，按分数/置信度列出待复核队列，支持浏览器本地标记已复核/存疑、筛选与导出 JSON；轨道 B 已导出静态 640 ONNX（10.1 MB），在 4 vCPU 主机 CPU 上测单张 batch=1：4 线程均值 59.5 ms（P95 64.7 ms）、1 线程 80.8 ms；导出后在同一 170 张验证集上复核 mAP50 0.9616、mAP50-95 0.7061，与 PyTorch（0.9610 / 0.7088）基本一致，defect mAP50 0.9791；直接用 ONNX 跑 170 张批量巡检（conf=0.35）的缺陷结果也与 PyTorch 完全一致（48/50 缺陷图、120 正常图 0 误报、49 框 = 48 TP + 1 FP）。这是主机 CPU 延迟而非 Jetson/瑞芯微等边缘设备实测。同时如实记录 960 输入反而增加误报。边界写清：VisDrone 交通类仅作走廊代理，CPLID 缺陷含合成图像，权重与完整数据不入库，仓库仅保留 5 张演示标注图，按脚本复现。</p>
         <div class="metrics">
           <div class="metric"><b>0.961</b><span>CPLID mAP50</span></div>
           <div class="metric"><b>48/50</b><span>缺陷图召回</span></div>
@@ -912,6 +912,7 @@
           <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_val_batch.json" target="_blank" rel="noopener">验证集批量核对 ↗</a>
           <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_bench.json" target="_blank" rel="noopener">ONNX 主机 CPU 基准 ↗</a>
           <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val.json" target="_blank" rel="noopener">ONNX 全验证集精度 ↗</a>
+          <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val_batch.json" target="_blank" rel="noopener">ONNX 批量运行点核对 ↗</a>
           <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/README.md" target="_blank" rel="noopener">README ↗</a>
         </div>
       </div>
