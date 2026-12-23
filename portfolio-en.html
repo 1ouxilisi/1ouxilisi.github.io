@@ -163,6 +163,25 @@
   </article>
 </div></section>
 
+<section id="powerline"><div class="wrap">
+  <h2>Power-line inspection, with the boundary kept visible</h2>
+  <p class="sub">Two separate tracks: a corridor-hazard proxy built on VisDrone, and a real insulator-defect detector fine-tuned on CPLID. The numbers are never mixed.</p>
+
+  <article class="case">
+    <div class="case-head">
+      <h3>powerline-inspection — YOLO11n corridor hazards + CPLID insulator defects</h3>
+      <span class="tag">YOLO11n · OpenCV · Ultralytics</span>
+    </div>
+    <p>Track A detects vehicles, pedestrians and bicycles entering a normalized corridor polygon and ranks them into critical / warn / info, with batch manifests, CSV/JSON/HTML dashboards, optional GSD-to-meter buffers, and 20 unit tests. Track B fine-tunes YOLO11n on CPLID (600 normal + 248 defective images, 678/170 split; 6 epochs on 4 vCPU in ~14 min): val mAP50 0.961, mAP50-95 0.709. An operating-point sweep recommends conf=0.35: 48/50 defect images found, defect-box precision 0.98 / recall 0.96, one false positive across the full validation set; 960 input increased false positives and was not adopted.</p>
+    <div class="nums">
+      <div><b>0.961</b><span>CPLID mAP50</span></div>
+      <div><b>48/50</b><span>defect-image recall @ 0.35</span></div>
+      <div><b>20</b><span>unit tests</span></div>
+    </div>
+    <p class="small">Limits: VisDrone is a proxy for corridor hazards, not power-equipment defects; CPLID includes synthetic defect composites and only 170 validation images. Weights and dataset images are not committed. Repository: <a href="https://github.com/1ouxilisi/powerline-inspection">github.com/1ouxilisi/powerline-inspection</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/CPLID_FINETUNE.md">CPLID fine-tuning note</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_sweep.json">sweep JSON</a></p>
+  </article>
+</div></section>
+
 <section id="work"><div class="wrap">
   <h2>Two systems, both measured on public data</h2>
   <p class="sub">Not demos on toy text. Real questions and real complaints, with held-out sets and the failure cases left in.</p>
