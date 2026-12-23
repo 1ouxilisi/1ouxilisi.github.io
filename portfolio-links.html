@@ -11,28 +11,28 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:#efece5}
   body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
-  .page{width:210mm;min-height:297mm;margin:0 auto;background:var(--bg);padding:11mm 12mm 9mm}
+  .page{width:210mm;min-height:297mm;margin:0 auto;background:var(--bg);padding:9mm 12mm 7mm}
   a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(166,61,31,.35)}
   h1,h2{margin:0;font-family:var(--serif);font-weight:600}
   .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:3mm}
   .name{font-family:var(--serif);font-size:16pt}.name span{color:var(--muted);font-size:11pt}
   .meta{font-family:var(--mono);font-size:8pt;color:var(--muted);text-align:right;line-height:1.7}
-  h1{font-size:21pt;margin-top:4mm;line-height:1.2}
-  .lede{margin:2.5mm 0 0;font-size:8.6pt;line-height:1.55;color:#3d372e;max-width:185mm}
-  .sec{margin-top:4mm}
-  .sec-head{display:flex;align-items:baseline;gap:3mm;border-bottom:1.5px solid var(--ink);padding-bottom:1.4mm}
+  h1{font-size:19pt;margin-top:2.4mm;line-height:1.15}
+  .lede{margin:1.8mm 0 0;font-size:8.2pt;line-height:1.45;color:#3d372e;max-width:185mm}
+  .sec{margin-top:2.4mm}
+  .sec-head{display:flex;align-items:baseline;gap:3mm;border-bottom:1.5px solid var(--ink);padding-bottom:.8mm}
   .sec-head .num{font-family:var(--mono);font-size:8pt;color:var(--accent);letter-spacing:.12em}
   .sec-head h2{font-size:12pt}
   .sec-head .note{margin-left:auto;font-size:8pt;color:var(--muted)}
-  table{width:100%;border-collapse:collapse;margin-top:3mm}
-  th,td{text-align:left;vertical-align:top;padding:1.15mm 1.4mm;border-bottom:1px solid var(--line);font-size:8pt;line-height:1.35}
+  table{width:100%;border-collapse:collapse;margin-top:1.6mm}
+  th,td{text-align:left;vertical-align:top;padding:.72mm 1.4mm;border-bottom:1px solid var(--line);font-size:7.8pt;line-height:1.28}
   th{font-family:var(--mono);font-size:6.8pt;color:var(--muted);letter-spacing:.08em;font-weight:500}
   td.id{font-family:var(--mono);font-size:8pt;color:var(--accent);white-space:nowrap}
   td.name{font-weight:600;white-space:nowrap;font-size:8.2pt}
   td.link{font-family:var(--mono);font-size:7.1pt;word-break:break-all}
   .muted{color:var(--muted)}
-  .box{margin-top:3mm;padding:2.2mm 2.8mm;background:#f5f2ea;border-left:2.5px solid var(--accent);font-size:7.9pt;line-height:1.5;color:#4a4338}
-  footer{margin-top:4mm;border-top:1.5px solid var(--ink);padding-top:1.8mm;display:flex;justify-content:space-between;font-family:var(--mono);font-size:6.9pt;color:var(--muted)}
+  .box{margin-top:2mm;padding:1.8mm 2.8mm;background:#f5f2ea;border-left:2.5px solid var(--accent);font-size:7.6pt;line-height:1.4;color:#4a4338}
+  footer{margin-top:2mm;border-top:1.5px solid var(--ink);padding-top:1.4mm;display:flex;justify-content:space-between;font-family:var(--mono);font-size:6.9pt;color:var(--muted)}
   @page{size:A4;margin:0}
   @media print{html,body{background:#fff}.page{margin:0;box-shadow:none}}
 </style>
@@ -46,6 +46,16 @@
 
   <h1>作品集链接索引</h1>
   <p class="lede">这页只做一件事：把作品集里提到的项目、仓库和证据，变成可以直接点开的链接。适合在平台聊天、邮件或 PDF 附件里替换“待上传”“可本地演示”这类无法验证的描述。</p>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">00</span><h2>AI 算子 / Triton</h2><span class="note">真 GPU 实测 · 21/21 数值对齐 · 可复跑</span></div>
+    <table>
+      <thead><tr><th>#</th><th>项目</th><th>可验证链接</th></tr></thead>
+      <tbody>
+        <tr><td class="id">16</td><td class="name">triton-operator-portfolio</td><td class="link"><a href="https://github.com/1ouxilisi/triton-operator-portfolio">github.com/1ouxilisi/triton-operator-portfolio</a><br><span class="muted">7 个 Triton kernel · RTX 5060 Laptop 真 GPU 21/21 通过 · 最高 9.51× · 251.9–268.6 GB/s · </span><a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/gpu_bench.json">gpu_bench.json ↗</a></td></tr>
+      </tbody>
+    </table>
+  </section>
 
   <section class="sec">
     <div class="sec-head"><span class="num">01</span><h2>主项目</h2><span class="note">7 个 + 2 个评测任务包</span></div>
