@@ -215,10 +215,10 @@
 <div class="nums">
 <div><b>12/12</b><span>gated pass</span></div>
 <div><b>7/12</b><span>naive pass</span></div>
-<div><b>4</b><span>violation types caught</span></div>
-<div><b>13</b><span>pytest</span></div>
+<div><b>97.7%</b><span>intent domain accuracy</span></div>
+<div><b>83.3%</b><span>clause Hit@3</span></div>
 </div>
-<p class="small">Ablation: the gated version passes 12/12 with 0 violations; the naive demo (all gates off) passes 7/12 — one each of cross-customer order leak, refund without confirmation, unauthorized discount and absolute promise, plus one out-of-scope answer instead of a refusal. All data is synthetic and the report says so up front: it verifies the engineering harness, not real customers or production results. Repository: <a href="https://github.com/1ouxilisi/jade-cs-sandbox">github.com/1ouxilisi/jade-cs-sandbox</a> · <a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/eval_report.md">eval report</a></p>
+<p class="small">Ablation: the gated version passes 12/12 with 0 violations; the naive demo (all gates off) passes 7/12 — one each of cross-customer order leak, refund without confirmation, unauthorized discount and absolute promise, plus one out-of-scope answer instead of a refusal. Two public datasets are used for comparison: on JDDC-Intent-v1 (214 real customer-service queries) the rule router reaches 97.7% domain accuracy and 92.1% joint domain+action accuracy (majority baseline 25.2%); on the 38 articles of China's 7-day no-reason return regulation, BM25 clause retrieval gets Hit@1 72.2%, Hit@3 83.3%, MRR 0.78 and refuses 5/5 out-of-scope questions. Business data is synthetic and public data is comparison-only; the report states it verifies the engineering harness, not real customers or production results. 17 pytest. Repository: <a href="https://github.com/1ouxilisi/jade-cs-sandbox">github.com/1ouxilisi/jade-cs-sandbox</a> · <a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/eval_report.md">eval report</a></p>
 </article>
 
 </div></section><section id="work"><div class="wrap">

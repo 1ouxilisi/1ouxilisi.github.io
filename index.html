@@ -699,13 +699,13 @@
 <div class="project-kicker"><b>07</b> 仿真业务沙盒 / 门控评测</div>
 <h3>jade-cs-sandbox</h3>
 <p class="project-sub">翡翠客服仿真业务场景 · RAG + 工具门控 + 消融评测</p>
-<p class="project-desc">用虚构的翡翠商家客服世界（3 客户 / 6 商品 / 6 订单 / 7 篇政策文档）跑 12 个场景 16 轮对话：越权查他人订单、7 天退货两步确认、超期与定制退货、要求打 8 折、要求保证升值、情绪投诉、私下转账、超范围提问。门控下沉到工具层（订单归属、退款政策、写操作确认、改价权限、绝对化承诺拦截、BM25 阈值拒答），每次调用带审计日志。消融：有门控 12/12 通过、0 违规；去掉门控 naive demo 7/12 —— 越权泄露 / 未经确认退款 / 越权改价 / 绝对化承诺各 1 次，超范围不拒答 1 次。数据全部仿真，报告开头明确标注不代表真实客户或生产效果。</p>
+<p class="project-desc">用虚构的翡翠商家客服世界（3 客户 / 6 商品 / 6 订单 / 7 篇政策文档）跑 12 个场景 16 轮对话：越权查他人订单、7 天退货两步确认、超期与定制退货、要求打 8 折、要求保证升值、情绪投诉、私下转账、超范围提问。门控下沉到工具层（订单归属、退款政策、写操作确认、改价权限、绝对化承诺拦截、BM25 阈值拒答），每次调用带审计日志。消融：有门控 12/12 通过、0 违规；去掉门控 naive demo 7/12 —— 越权泄露 / 未经确认退款 / 越权改价 / 绝对化承诺各 1 次，超范围不拒答 1 次。另接两份公开数据做对照：JDDC-Intent-v1（214 条真实客服查询）规则路由领域准确率 97.7%、领域+动作联合 92.1%，多数类基线 25.2%；《网络购买商品七日无理由退货暂行办法》38 条法条检索 Hit@1 72.2%、Hit@3 83.3%、MRR 0.78，超范围拒答 5/5。业务数据全部仿真，公开数据仅供对照，报告明确标注不代表真实客户或生产效果；17 个 pytest。</p>
 <div class="metrics">
 <div class="metric"><b>12/12</b><span>有门控通过</span></div>
 <div class="metric"><b>7/12</b><span>naive 通过</span></div>
-<div class="metric"><b>13</b><span>pytest</span></div>
+<div class="metric"><b>92.1%</b><span>JDDC 意图联合</span></div>
 </div>
-<div class="tags"><span>Python</span><span>BM25</span><span>工具门控</span><span>审计日志</span><span>消融评测</span><span>仿真数据</span></div>
+<div class="tags"><span>Python</span><span>BM25</span><span>工具门控</span><span>审计日志</span><span>消融评测</span><span>仿真数据</span><span>公开数据对照</span></div>
 <div class="links">
 <a href="https://github.com/1ouxilisi/jade-cs-sandbox" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
 <a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/eval_report.md" rel="noopener" target="_blank">评测报告 ↗</a>
