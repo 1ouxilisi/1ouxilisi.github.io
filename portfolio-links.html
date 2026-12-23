@@ -11,7 +11,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0;background:#efece5}
   body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
-  .page{width:210mm;min-height:297mm;margin:0 auto;background:var(--bg);padding:9mm 12mm 5mm}
+  .page{width:210mm;min-height:297mm;margin:0 auto;background:var(--bg);padding:9mm 12mm 3mm}
   a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(166,61,31,.35)}
   h1,h2{margin:0;font-family:var(--serif);font-weight:600}
   .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:3mm}
@@ -32,7 +32,7 @@
   td.link{font-family:var(--mono);font-size:7.1pt;word-break:break-all}
   .muted{color:var(--muted)}
   .box{margin-top:1.5mm;padding:1.6mm 2.8mm;background:#f5f2ea;border-left:2.5px solid var(--accent);font-size:7.6pt;line-height:1.4;color:#4a4338}
-  footer{margin-top:1.4mm;border-top:1.5px solid var(--ink);padding-top:1.4mm;display:flex;justify-content:space-between;font-family:var(--mono);font-size:6.9pt;color:var(--muted)}
+  footer{margin-top:0.8mm;border-top:1.5px solid var(--ink);padding-top:1.4mm;display:flex;justify-content:space-between;font-family:var(--mono);font-size:6.9pt;color:var(--muted)}
   @page{size:A4;margin:0}
   @media print{html,body{background:#fff}.page{margin:0;box-shadow:none}}
 </style>
@@ -106,7 +106,7 @@
     <table>
       <thead><tr><th>#</th><th>项目</th><th>可验证链接</th></tr></thead>
       <tbody>
-        <tr><td class="id">17</td><td class="name">powerline-inspection</td><td class="link"><a href="https://1ouxilisi.github.io/powerline/">在线复核看板 ↗</a> · <a href="https://1ouxilisi.github.io/powerline/sequence/">多帧时序 ↗</a> · <a href="https://1ouxilisi.github.io/powerline/failures/">已知失败样例 ↗</a> · <a href="https://1ouxilisi.github.io/powerline/eval/">走廊评估 ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection">github.com/1ouxilisi/powerline-inspection</a><br><span class="muted">走廊隐患 + 时序 · CPLID 绝缘子（mAP50 0.961，48/50，1 FP）+ 批量/复核单/失败样例 · ONNX 59.5 ms / mAP50 0.962 / 批量一致 · 切片融合 · HTTP/ZIP/双轨 · 留出评估 mAP50 0.268 · 82 tests</span><br><a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/CPLID_FINETUNE.md">docs/CPLID_FINETUNE.md ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_sweep.json">cplid_sweep.json ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_bench.json">cplid_onnx_bench.json ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val.json">cplid_onnx_val.json ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val_batch.json">cplid_onnx_val_batch.json ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_ensemble_val.json">cplid_ensemble_val.json ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/API_SERVICE.md">API_SERVICE.md ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/powerline-inspection-one-pager.pdf">一页纸 PDF ↗</a></td></tr>
+        <tr><td class="id">17</td><td class="name">powerline-inspection</td><td class="link"><a href="https://1ouxilisi.github.io/powerline/">在线复核看板 ↗</a> · <a href="https://1ouxilisi.github.io/powerline/sequence/">多帧时序 ↗</a> · <a href="https://1ouxilisi.github.io/powerline/failures/">已知失败样例 ↗</a> · <a href="https://1ouxilisi.github.io/powerline/eval/">走廊评估 ↗</a> · <a href="https://1ouxilisi.github.io/powerline/robustness/">鲁棒性 ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection">github.com/1ouxilisi/powerline-inspection</a><br><span class="muted">走廊隐患 + 时序 · CPLID 绝缘子（mAP50 0.961，48/50，1 FP）+ 批量/复核 · ONNX 59.5 ms / 0.962 · 切片融合 · HTTP/ZIP/双轨 · 留出评估 mAP50 0.268 · 86 tests</span><br><a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/CPLID_FINETUNE.md">docs/CPLID_FINETUNE.md ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_sweep.json">cplid_sweep.json ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_bench.json">cplid_onnx_bench.json ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val.json">cplid_onnx_val.json ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val_batch.json">cplid_onnx_val_batch.json ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_ensemble_val.json">cplid_ensemble_val.json ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/API_SERVICE.md">API_SERVICE.md ↗</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/powerline-inspection-one-pager.pdf">一页纸 PDF ↗</a></td></tr>
       </tbody>
     </table>
   </section>
