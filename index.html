@@ -347,12 +347,7 @@
     .toc-item { font-size: 7.1pt; line-height: 1.3; padding-bottom: 0; }
     .toc-item b { font-size: 6.7pt; }
     .toc-item em { font-size: 7.1pt; }
-    .work, .also, .skills { break-before: page; page-break-before: always; }
-    .skills + .how { break-before: auto; page-break-before: auto; margin-top: 6mm; }
-    .skills + .how .section-head { flex-direction: row; align-items: flex-end; }
-    .skills + .how .section-head p { text-align: right; }
-    .skills + .how .principles { grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-    .skills + .how .principle p { font-size: 7.6pt; }
+    .work, .also, .skills, .how { break-before: page; page-break-before: always; }
     .profile { gap: 10mm; }
     .profile h2 { font-size: 18pt; }
     .profile p { font-size: 8.6pt; margin-top: 2mm; }
@@ -384,11 +379,10 @@
     .also-body h3 { font-size: 13pt; }
     .also-body p, .also-item p { font-size: 7.8pt; }
     .also-item { padding: 3mm; }
-    .skill-grid { grid-template-columns: repeat(4, 1fr); gap: 2mm; }
-    .skill { padding: 2mm; break-inside: avoid; }
-    .skill h3 { font-size: 8.6pt; }
-    .skill p { font-size: 7pt; line-height: 1.45; }
-    .skill .ev { font-size: 6.2pt; line-height: 1.4; }
+    .skill { padding: 3mm; break-inside: avoid; }
+    .skill h3 { font-size: 9.5pt; }
+    .skill p { font-size: 7.8pt; }
+    .skill .ev { font-size: 7pt; }
     .principles { gap: 4mm; break-inside: avoid; page-break-inside: avoid; }
     .principle p { font-size: 8pt; }
     .closing {
@@ -401,7 +395,7 @@
     .closing p { color: #333; font-size: 8.5pt; }
     .closing-links { color: #111; font-size: 8pt; }
     .closing-links a { border-color: #999; }
-    footer { margin-top: 3mm; font-size: 7.5pt; }
+    footer { margin-top: 8mm; font-size: 7.5pt; }
     a { color: #111; }
   }
 @media print{ .project-media{aspect-ratio:auto;height:56mm;} .project-media img{object-fit:contain !important;padding:0 !important;} .evidence-strip{grid-template-columns:repeat(3,1fr) !important;margin-top:4mm;} .evidence-item{padding:2.5mm 0 !important;} .evidence-item + .evidence-item{border-left:1px solid #ddd !important;border-top:0 !important;padding-left:3mm !important;} .evidence-item p{margin-top:1mm;line-height:1.5;font-size:8pt;} .evidence-item h4{font-size:9pt;margin-top:1mm;} }
@@ -919,7 +913,7 @@
         <div class="metrics">
           <div class="metric"><b>0.961</b><span>CPLID mAP50</span></div>
           <div class="metric"><b>48/50</b><span>缺陷图召回</span></div>
-          <div class="metric"><b>90</b><span>项测试</span></div>
+          <div class="metric"><b>95</b><span>项测试</span></div>
         </div>
         <div class="tags"><span>YOLO11n</span><span>Ultralytics</span><span>OpenCV</span><span>CPLID</span><span>VisDrone</span><span>批量巡检</span><span>CPU 微调</span></div>
         <div class="links">
