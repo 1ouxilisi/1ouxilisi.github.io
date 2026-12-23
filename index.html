@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>张鸿鑫 · 欧西｜AI 应用与工程交付作品集</title>
 <style>
   :root {
@@ -400,694 +401,644 @@
   }
 @media print{ .project-media{aspect-ratio:auto;height:56mm;} .project-media img{object-fit:contain !important;padding:0 !important;} .evidence-strip{grid-template-columns:repeat(3,1fr) !important;margin-top:4mm;} .evidence-item{padding:2.5mm 0 !important;} .evidence-item + .evidence-item{border-left:1px solid #ddd !important;border-top:0 !important;padding-left:3mm !important;} .evidence-item p{margin-top:1mm;line-height:1.5;font-size:8pt;} .evidence-item h4{font-size:9pt;margin-top:1mm;} }
 </style>
-<meta property="og:type" content="website">
-<meta property="og:title" content="张鸿鑫 · AI 应用工程">
-<meta property="og:description" content="可核验的项目、能复跑的数字、写清楚的边界。LLM / RAG / Agent 落地与评测。">
-<meta property="og:url" content="https://1ouxilisi.github.io/">
-<meta property="og:image" content="https://1ouxilisi.github.io/assets/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta content="website" property="og:type"/>
+<meta content="张鸿鑫 · AI 应用工程" property="og:title"/>
+<meta content="可核验的项目、能复跑的数字、写清楚的边界。LLM / RAG / Agent 落地与评测。" property="og:description"/>
+<meta content="https://1ouxilisi.github.io/" property="og:url"/>
+<meta content="https://1ouxilisi.github.io/assets/og-cover.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
 </head>
 <body>
 <div class="page">
-
-  <header class="hero">
-    <div class="hero-top">
-      <span>Portfolio / 2026.12</span>
-      <span>Remote · China</span>
-    </div>
-    <h1>张鸿鑫 <em>欧西</em></h1>
-    <p class="role">AI 应用工程 · Triton 算子 · 全栈交付 · 电气工程背景</p>
-    <p class="lede">把工程规则、模型能力和业务流程，做成能运行、能验收、能卖的东西。</p>
-    <div class="hero-bottom">
-      <div class="stats">
-<div class="stat"><b>17</b><span>可核验项目</span></div>
-        <div class="stat"><b>337</b><span>citygrid 自动化测试</span></div>
-        <div class="stat"><b>200</b><span>并发抢购实测</span></div>
-        <div class="stat"><b>9.51×</b><span>Triton 实测加速比</span></div>
-      </div>
-      <div class="contact">
-        <div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a></div>
-        <div>1401360873@qq.com</div>
-        <div><a href="https://1ouxilisi.github.io/" target="_blank" rel="noopener">1ouxilisi.github.io</a></div>
-        <div><a href="portfolio-2026-12.pdf">PDF 下载 / 打印版</a></div>
-        <div><a href="portfolio-links.pdf">链接索引 PDF</a></div>
-        <div><a href="portfolio-archive.html">作品集归档 / 全部版本</a></div>
-         <div><a href="resume.pdf">简历 PDF</a></div>
-         <div><a href="services.html">服务与报价</a> · <a href="rag-eval-audit.html">RAG 交付验收与回归评测</a></div>
-         <div><a href="portfolio-en.html">English version ↗</a></div>
-        <div>云南 · 德宏 / 远程</div>
-      </div>
-    </div>
-  </header>
-
-  <section class="section">
-    <div class="profile">
-      <div>
-        <div class="section-label">01 / Profile</div>
-        <h2>一个人，从规则到上线。</h2>
-        <p>电气工程本科出身，做过 6 年 AI 应用与工程实践。习惯把模糊需求拆成可验收的模块：先定边界，再写代码，最后用测试、图纸、文档和真实运行记录证明它能工作。</p>
-        <p>不编职位，不包装不存在的经历。这个作品集只收录三类东西：本地能跑的项目、公开可查的仓库、已经做成产品并配套销售与交付物的工作。</p>
-      </div>
-      <aside class="profile-side">
-        <dl>
-          <dt>学历</dt><dd>昆明理工大学津桥学院 · 电气工程及其自动化 · 本科</dd>
-          <dt>方向</dt><dd>AI 算子 / AI 应用 / Agent / 全栈 / 电气能源</dd>
-          <dt>交付</dt><dd>源码 + 部署说明 + 跑通记录</dd>
-          <dt>方式</dt><dd>远程 · 按里程碑结算</dd>
-        </dl>
-        <p class="note">截图均来自本地实际运行；代码项目附 GitHub，产品项目可提供安装包或本地演示。</p>
-      </aside>
-    </div>
-    <div class="toc">
-      <div class="toc-item"><b>01</b><span>rag-demo-api</span><em>知识库问答 API</em></div>
-    <div class="toc-item"><b>02</b><span>citygrid</span><em>城市电网规划</em></div>
-      <div class="toc-item"><b>03</b><span>app-privacy-checker</span><em>隐私合规自查</em></div>
-      <div class="toc-item"><b>04</b><span>闪电秒杀</span><em>全栈高并发</em></div>
-      <div class="toc-item"><b>05</b><span>nev-fault-diagnosis</span><em>AI Agent / MCP</em></div>
-      <div class="toc-item"><b>06</b><span>storyboard-toolkit</span><em>AI 创作工具</em></div>
-      <div class="toc-item"><b>07</b><span>翡翠 AI 话术工作台</span><em>产品化交付</em></div>
-      <div class="toc-item"><b>08</b><span>修机宝</span><em>桌面端 SaaS</em></div>
-      <div class="toc-item"><b>09</b><span>terminal-bench-tinyinfer</span><em>Terminal 评测</em></div>
-      <div class="toc-item"><b>10</b><span>terminal-bench-torch</span><em>CPU-only PyTorch</em></div>
-      <div class="toc-item"><b>11</b><span>agent-contract-fix</span><em>Agent 接口契约</em></div>
-      <div class="toc-item"><b>12</b><span>spruce-rag-qa</span><em>RAG 问答与拒答</em></div>
-      <div class="toc-item"><b>13</b><span>taskpilot-langgraph-agent</span><em>LangGraph 审批 Agent</em></div>
-      <div class="toc-item"><b>14</b><span>leadflow-ai-automation</span><em>线索抽取流水线</em></div>
-    <div class="toc-item"><b>15</b><span>framepilot-vision-agent</span><em>图文对话 / 帧流</em></div>
-      <div class="toc-item"><b>16</b><span>triton-operator-portfolio</span><em>Triton 算子 / 真 GPU 实测</em></div>
-      <div class="toc-item"><b>17</b><span>powerline-inspection</span><em>电力巡检 / 绝缘子缺陷</em></div>
-    </div>
-  </section>
-
-  <section class="section work">
-    <div class="section-head">
-      <div>
-        <div class="section-label">02 / Selected Work</div>
-        <h2>可核验的项目</h2>
-      </div>
-      <p>从 337 项测试的电网规划工具，到 200 并发不超卖的秒杀系统，到 RTX 5060 上 7 个 Triton kernel 的真 GPU 实测（最高 9.51×），到 973 项测试的 App 隐私合规扫描、能直接卖给商家的桌面软件，再到公开 CPLID 数据上微调的电力绝缘子缺陷检测（mAP50 0.961）；另有两道给终端 Coding Agent 出的可自动判分评测题。第一条是能直接点开提问的在线 demo，带引用，也敢说不知道。</p>
-    </div>
-
-    <article class="project">
-      <div class="project-media contain" style="background:#0f1115">
-        <span class="media-tag">LIVE · <span id="rag-count">8000 PASSAGES</span></span>
-        <img src="assets/rag-demo.webp" alt="rag-demo-api 问答页面：爬行垫问题已作答，带 [1] 引用与 1.07s 耗时" />
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>01</b> 检索增强 / 产品化</div>
-        <h3>rag-demo-api</h3>
-        <p class="project-sub">知识库问答内核 · 检索 + 出处 + 敢说不知道 · Python</p>
-        <p class="project-desc">把「检索—作答—拒答」做成一套能换领域的内核：8000 段语料上 BM25 与 bge-m3（1024 维）双路召回融合，top-5 有 90% 落在金标段落；每条回答带 <code>[n]</code> 引用，能点回原文段落。超纲问题先用 BM25 / 向量初筛，再用 IDF 字面覆盖率补刀——向量相似度单独当门控几乎拦不住跨领域提问，实测 40 道最多拦 1 道，所以必须两道。生成走 OpenAI 兼容接口（本机 Qwen3-8B），全程无云 Key；换一份 <code>corpus.jsonl</code> 就是另一个领域，鉴权、限流、抽取式兜底已现成。</p>
-        <div class="metrics">
-          <div class="metric"><b>8000</b><span>段语料</span></div>
-          <div class="metric"><b>82.5%</b><span>超纲拒答</span></div>
-          <div class="metric"><b>1.1 s</b><span>单问延迟</span></div>
-        </div>
-        <div class="tags"><span>FastAPI</span><span>BM25</span><span>bge-m3</span><span>Qwen3-8B</span><span>Ollama</span><span>引用溯源</span></div>
-        <div class="links"><a id="rag-live" data-api="https://seo-around-steam-vernon.trycloudflare.com" href="https://1ouxilisi.github.io/go/rag/" target="_blank" rel="noopener">在线试用 ↗</a> <a href="https://github.com/1ouxilisi/rag-demo-api" target="_blank" rel="noopener">GitHub 仓库 ↗</a> <span class="muted-link" id="rag-state">演示跑在本机，可能离线</span></div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media contain">
-        <span class="media-tag">A2 DRAWING · GENERATED</span>
-        <img src="assets/citygrid-drawing.webp" alt="citygrid 生成的 220kV/110kV 电网地理接线图" />
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>02</b> 电气工程 / 软件工程</div>
-        <h3>citygrid</h3>
-        <p class="project-sub">城市电网规划工具 · Python</p>
-        <p class="project-desc">把城网规划规范写成可执行软件：20 条规则各带条文号（单算例适用 19 条），7 项交叉校核（容载比 / 短路 / N-1 / 通道 / 电压 / 无功 / 保护），4 个真实区域跑通。输入用地面积、负荷密度和主变配置，输出站数容量、10kV 回数、合规表、投资估算、A2 图纸与四份可签字交付物（体检报告 / 阈值确认单 / 校核说明 / 未达标说明）。IEC 60909 短路模块含变压器阻抗校正 K_T：Ik″=38.08kA、ip=73.0kA。另附 20 城公开数据合规基线与规则变更检测。</p>
-        <div class="metrics">
-          <div class="metric"><b>337</b><span>项自动化测试</span></div>
-          <div class="metric"><b>20</b><span>条规范规则</span></div>
-          <div class="metric"><b>49.5×</b><span>GPU 加速比</span></div>
-        </div>
-        <div class="tags"><span>Python</span><span>pytest</span><span>IEC 60909</span><span>Matplotlib</span><span>GPU</span><span>CI</span></div>
-        <div class="links"><a href="https://github.com/1ouxilisi/citygrid" target="_blank" rel="noopener">GitHub 仓库 ↗</a> <a href="https://github.com/1ouxilisi/citygrid/blob/main/docs/one-pager-zh.md" target="_blank" rel="noopener">一页说明 ↗</a></div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">LOCAL RUN · 1400×688</span>
-        <img src="assets/privacy-checker.webp" alt="App 隐私合规检测工具的扫描入口页面" />
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>03</b> 静态分析 / 合规工具</div>
-        <h3>app-privacy-checker</h3>
-        <p class="project-sub">App 隐私合规静态自查 · Python</p>
-        <p class="project-desc">给一个 APK 或 IPA，输出一份每条结论都能定位到证据的报告：119 条规则、7 种格式（Word / PDF / HTML / Markdown / JSON / CSV / Excel）、973 项测试。最核心的处理是把“读不到”和“不存在”分开——App Store 分发的 IPA 带 FairPlay 加密（Mach-O 头 <code>LC_ENCRYPTION_INFO</code> 的 <code>cryptid = 1</code>，<code>__TEXT</code> 段是密文），直接 strings / grep 出来全是随机字节，所以字符串类规则一律标“需解密包”并降级结论，不报“缺失”。迭代 32 个版本，另含权限声明与运行时申请的权限级对齐、SDK 清单识别、重打包检测。</p>
-        <div class="metrics">
-          <div class="metric"><b>973</b><span>项测试</span></div>
-          <div class="metric"><b>119</b><span>条检测规则</span></div>
-          <div class="metric"><b>7</b><span>种报告格式</span></div>
-        </div>
-        <div class="tags"><span>Python</span><span>pytest</span><span>APK</span><span>IPA</span><span>Mach-O</span><span>静态分析</span></div>
-        <div class="links"><a href="https://github.com/1ouxilisi/app-privacy-checker" target="_blank" rel="noopener">GitHub 仓库 ↗</a> <a href="samples/fdroid-report.html" target="_blank" rel="noopener">看一份真实报告 ↗</a></div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">LOCAL RUN · 1440×1000</span>
-        <img src="assets/seckill.webp" alt="闪电秒杀前端商品列表页面" />
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>04</b> 全栈 / 高并发</div>
-        <h3>闪电秒杀</h3>
-        <p class="project-sub">电商限时秒杀系统 · Vue3 + Node.js</p>
-        <p class="project-desc">前后端分离的秒杀闭环：商品列表、详情、倒计时、下单、结果页和后台管理。库存扣减用原子条件更新，防重复下单用唯一索引加事务；200 个不同用户抢 10 件库存，成功 10、剩余 0、无超卖；50 个同一用户并发，成功 1、重复 49、剩余 49。MySQL 为主路径，SQLite 兜底，Redis 可选。</p>
-        <div class="metrics">
-          <div class="metric"><b>11</b><span>项接口验证</span></div>
-          <div class="metric"><b>200</b><span>并发实测</span></div>
-          <div class="metric"><b>0</b><span>超卖</span></div>
-        </div>
-        <div class="tags"><span>Vue3</span><span>Express</span><span>MySQL</span><span>SQLite</span><span>Redis</span><span>Element Plus</span></div>
-        <div class="links"><span class="muted-link">源码可本地演示</span></div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">MCP · 7 TOOLS</span>
-        <div class="diagram">
-          <div class="diagram-core"><b>MCP Server</b>故障诊断编排</div>
-          <div class="diagram-line"></div>
-          <div class="diagram-tools">
-            <span>故障码读取</span><span>症状问诊</span><span>电池分析</span><span>电机分析</span>
-            <span>充电系统</span><span>历史案例</span><span>维修建议</span><span>报告生成</span>
-          </div>
-          <div class="diagram-caption">7 tools · 1300+ records · 37 assertions</div>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>05</b> AI Agent / 知识工程</div>
-        <h3>nev-fault-diagnosis</h3>
-        <p class="project-sub">新能源车故障诊断 MCP · 技能包</p>
-        <p class="project-desc">把“症状 → 故障原因 → 维修建议”做成可挂载的智能体技能：7 个工具覆盖故障码、症状问诊、电池、电机、充电系统、历史案例和报告生成；1300+ 条诊断数据，37 条断言保证工具输出可校验。适合接入支持 MCP 的 Agent 平台，按次或按项目使用。</p>
-        <div class="metrics">
-          <div class="metric"><b>7</b><span>个工具</span></div>
-          <div class="metric"><b>1300+</b><span>条诊断数据</span></div>
-          <div class="metric"><b>37</b><span>条断言</span></div>
-        </div>
-        <div class="tags"><span>MCP</span><span>Agent Skill</span><span>Python</span><span>知识库</span><span>JSON Schema</span></div>
-        <div class="links"><span class="muted-link">技能包可本地演示</span></div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">STORYBOARD · 12 SHOTS</span>
-        <img src="assets/storyboard.webp" alt="分镜工作台生成的 12 个镜头分镜表" />
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>06</b> AI 创作 / 工具产品</div>
-        <h3>storyboard-toolkit + comfyui-storyboard</h3>
-        <p class="project-sub">小说 / 剧本一键转分镜 · 单文件 HTML + ComfyUI 节点</p>
-        <p class="project-desc">把小说或剧本拆成可拍的镜头表：场次、景别、运镜、时长、画面描述、中文提示词和台词。单文件 HTML 离线运行，localStorage 存草稿，导出 CSV；另有 ComfyUI 自定义节点 StoryboardSplitter / StoryboardToCSV，纯 Python 标准库、无 torch 依赖，可在 ComfyUI Manager 搜到。Lite 免费、完整版 ¥29 买断。</p>
-        <div class="metrics">
-          <div class="metric"><b>2</b><span>个开源仓库</span></div>
-          <div class="metric"><b>4</b><span>套风格模板</span></div>
-          <div class="metric"><b>12</b><span>镜头示例</span></div>
-        </div>
-        <div class="tags"><span>单文件 HTML</span><span>ComfyUI</span><span>Python</span><span>CSV</span><span>本地优先</span></div>
-        <div class="links">
-          <a href="https://github.com/1ouxilisi/storyboard-toolkit" target="_blank" rel="noopener">storyboard-toolkit ↗</a>
-          <a href="https://github.com/1ouxilisi/comfyui-storyboard" target="_blank" rel="noopener">comfyui-storyboard ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">PRODUCT · v5.2</span>
-        <img src="assets/jade.webp" alt="翡翠 AI 话术工作台生成结果与合规自检" />
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>07</b> 产品化 / AI 工作流</div>
-        <h3>翡翠 AI 话术工作台</h3>
-        <p class="project-sub">直播话术生成 + 合规审查 · 单文件 Web 应用</p>
-        <p class="project-desc">面向翡翠直播商家的 AI 话术工具：按品类、种水、底色、工艺、瑕疵、售价生成整场话术，同时做 8 类合规审查（绝对化用语、虚假宣传、价格对比、虚假稀缺、逼单、场外引导、虚构人设、迷信功效），红黄标提示。接魔搭 Qwen3，没配 Key 也能用本地模板；带商家管理、数字证书、供应链看板、激活码与设备绑定、备份导出。配套销售页、报价单、30 条话术手册、部署教程和客户交付包。</p>
-        <div class="metrics">
-          <div class="metric"><b>8</b><span>类合规审查</span></div>
-          <div class="metric"><b>Qwen3</b><span>模型接入</span></div>
-          <div class="metric"><b>v5.2</b><span>已产品化</span></div>
-        </div>
-        <div class="tags"><span>单文件 HTML</span><span>Qwen3</span><span>localStorage</span><span>激活码</span><span>销售页</span><span>客户交付包</span></div>
-        <div class="links"><span class="muted-link">可提供本地演示与客户交付包</span></div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">PRODUCT SITE · v1.5</span>
-        <img src="assets/xiujibao.webp" alt="修机宝手机维修店管理系统产品官网" />
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>08</b> 桌面端 / 行业 SaaS</div>
-        <h3>修机宝</h3>
-        <p class="project-sub">手机维修店一站式管理系统 · Electron</p>
-        <p class="project-desc">把维修店的一天搬进软件：工作台、工单管理（核心）、预约、客户、会员充值积分、库存。工单支持快速开单、技师分配、状态流转、取机验证和自动保修；桌面端带激活码授权，配套产品官网、v1.5 使用说明书、激活码生成器和桌面版安装包。从 v1.1 迭代到 v1.5，功能与文案都按门店实际流程改过。</p>
-        <div class="metrics">
-          <div class="metric"><b>7</b><span>大核心模块</span></div>
-          <div class="metric"><b>Electron</b><span>桌面端</span></div>
-          <div class="metric"><b>v1.5</b><span>当前版本</span></div>
-        </div>
-        <div class="tags"><span>Electron</span><span>JavaScript</span><span>桌面端</span><span>激活码</span><span>产品官网</span><span>使用手册</span></div>
-        <div class="links"><span class="muted-link">可提供安装包与功能演示</span></div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">TERMINAL BENCH · 5 BUGS</span>
-        <div class="diagram">
-          <div class="diagram-core"><b>Terminal Coding Agent</b>可复现评测题</div>
-          <div class="diagram-line"></div>
-          <div class="diagram-tools">
-            <span>Tokenizer</span><span>坏行清洗</span><span>Partial batch</span><span>Accuracy 分母</span><span>吞吐口径</span>
-          </div>
-          <div class="diagram-caption">10 可见 / 9 隐藏 · baseline 8 失败 · golden 1.0</div>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>09</b> 评测工程 / Terminal Bench</div>
-        <h3>terminal-bench-tinyinfer</h3>
-        <p class="project-sub">CPU-only 推理管线评测任务包 · Python + Docker</p>
-        <p class="project-desc">给终端 Coding Agent 设计的一道可复现评测题：带 5 类语义 bug 的 CPU-only 推理管线、Docker 环境、黄金解法、10 条可见测试、9 条隐藏测试和防作弊判卷器。判卷器会校验可见测试哈希，改测试直接 0 分；隐藏测试用不同数据覆盖空输入、全坏输入、无标签和 batch 不变性；baseline 8 条失败，golden 1.0。</p>
-        <div class="metrics">
-          <div class="metric"><b>5</b><span>类语义 bug</span></div>
-          <div class="metric"><b>10 / 9</b><span>可见 / 隐藏测试</span></div>
-          <div class="metric"><b>1.0</b><span>golden 分数</span></div>
-        </div>
-        <div class="tags"><span>Python</span><span>Docker</span><span>unittest</span><span>CLI</span><span>benchmark</span><span>grader</span><span>anti-cheat</span><span>CPU-only</span></div>
-        <div class="links">
-          <a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-          <a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer/blob/main/README.md" target="_blank" rel="noopener">设计与指标 ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">TERMINAL BENCH · PYTORCH</span>
-        <div class="diagram">
-          <div class="diagram-core"><b>CPU-only PyTorch</b>推理评测题</div>
-          <div class="diagram-line"></div>
-          <div class="diagram-tools">
-            <span>checkpoint 加载</span><span>masked pooling</span><span>eval / no_grad</span><span>partial batch</span><span>token 统计</span>
-          </div>
-          <div class="diagram-caption">13 可见 / 10 隐藏 · baseline 10 失败 · 7.9 KB checkpoint</div>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>10</b> 推理工程 / PyTorch</div>
-        <h3>terminal-bench-torch</h3>
-        <p class="project-sub">CPU-only PyTorch 推理评测任务包 · PyTorch + Docker</p>
-        <p class="project-desc">给终端 AI Agent 设计的一道 CPU-only PyTorch 推理题：加载 7.9 KB checkpoint、masked mean pooling、确定性推理、partial batch、accuracy/token 统计；13 条可见测试、10 条隐藏测试和防作弊判卷器。baseline 10 条失败/报错，golden 1.0；2 CPU / 2 GB / 无 GPU / 无网络。</p>
-        <div class="metrics">
-          <div class="metric"><b>13 / 10</b><span>可见 / 隐藏测试</span></div>
-          <div class="metric"><b>7.9 KB</b><span>checkpoint</span></div>
-          <div class="metric"><b>10 → 0</b><span>baseline 失败</span></div>
-        </div>
-        <div class="tags"><span>PyTorch</span><span>CPU-only</span><span>Inference</span><span>Checkpoint</span><span>Masked Pooling</span><span>Determinism</span><span>Grader</span></div>
-        <div class="links">
-          <a href="https://github.com/1ouxilisi/terminal-bench-torch" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-          <a href="https://github.com/1ouxilisi/terminal-bench-torch/blob/main/README.md" target="_blank" rel="noopener">设计与指标 ↗</a>
-        </div>
-      </div>
-    </article>
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">AGENT LOOP · 8 CASES</span>
-        <div class="diagram">
-          <div class="diagram-core"><b>query_order</b>返回体里没有“结束”这个字段</div>
-          <div class="diagram-line"></div>
-          <div class="diagram-tools">
-            <span>status</span><span>terminal</span><span>contract_violation</span><span>tool_timeout</span>
-          </div>
-          <div class="diagram-caption">4 场景 × 2 个版本 · 坏版本烧完 8 轮 · 修好 2 轮结束</div>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>11</b> Agent 调试 / 接口契约</div>
-        <h3>agent-contract-fix</h3>
-        <p class="project-sub">“模型反复调同一个工具”的根因定位 · 纯标准库</p>
-        <p class="project-desc">客服 Agent 卡在同一个订单上：同样的参数查了 8 次然后超时，用户只看到转圈。表面像提示词问题，实际是 query_order 的返回体里没有任何字段能说明“这单已经办完了”，循环没有可判断的谓词，模型唯一能做的就是再调一次——所以“不要重复调用”这类提示补不进去。改的不是提示词，是契约：返回体加 status 与 terminal 两个必填字段，缺字段直接以 contract_violation 结束而不是重试，工具超时单独计数并各自设重试上限。8 个用例、4 个场景，每个场景同时跑坏版本与修好版本，坏版本的失败本身就是证据。</p>
-        <div class="metrics">
-          <div class="metric"><b>8</b><span>个用例</span></div>
-          <div class="metric"><b>2</b><span>个版本对照</span></div>
-          <div class="metric"><b>8 → 2</b><span>轮数收敛</span></div>
-        </div>
-        <div class="tags"><span>Python</span><span>Agent Loop</span><span>Tool Schema</span><span>回归测试</span><span>零依赖</span></div>
-        <div class="links">
-          <a href="https://github.com/1ouxilisi/agent-contract-fix" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-        </div>
-      </div>
-    </article>
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">RAG · 60 QUESTIONS</span>
-        <div class="diagram">
-          <div class="diagram-core"><b>HybridRetriever</b>BM25 + bge-small-zh → 回答带引用 / 敢拒答</div>
-          <div class="diagram-line"></div>
-          <div class="diagram-tools">
-            <span>混合检索</span><span>相似度门槛</span><span>引用 [n]</span><span>LLM 裁判评测</span>
-          </div>
-          <div class="diagram-caption">60 题 · Recall@5 46/46 · MRR 0.989 · Hybrid RRF</div>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>12</b> RAG / 评测 · CI 通过</div>
-        <h3>spruce-rag-qa</h3>
-        <p class="project-sub">带引用与拒答的知识库问答 · Python + FastAPI</p>
-        <p class="project-desc">把「检索—作答—拒答」做成可评测的 RAG 管线：BM25 与 bge-small-zh 向量双路召回，距离门槛先拦截离题问题，回答必须带 <code>[n]</code> 引用；评测集 60 题（46 可答 + 14 不可答）同时测 Recall、MRR、Answer 与 Refusal；检索消融 BM25-only MRR 0.973 / Dense-only 0.964 / Hybrid RRF 0.989（Hit@1 45/46）。真实 LLM 30 题跑出 25/25 回答正确、5/5 拒答；13 项 pytest。</p>
-        <div class="metrics">
-          <div class="metric"><b>46/46</b><span>Recall@5</span></div>
-          <div class="metric"><b>0.989</b><span>MRR@5</span></div>
-          <div class="metric"><b>25/25</b><span>真实 LLM 答题</span></div>
-        </div>
-        <div class="tags"><span>Python</span><span>FastAPI</span><span>BM25</span><span>bge-small-zh</span><span>引用溯源</span><span>拒答门</span></div>
-        <div class="links">
-          <a href="https://github.com/1ouxilisi/spruce-rag-qa" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-          <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a>
-          <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/ablation.md" target="_blank" rel="noopener">消融对比 ↗</a>
-          <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/CASE_STUDY.md" target="_blank" rel="noopener">英文案例 ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">LANGGRAPH · APPROVAL GATE</span>
-        <div class="diagram">
-          <div class="diagram-core"><b>LangGraph Agent</b>工具调用 → 写操作 interrupt 人工审批</div>
-          <div class="diagram-line"></div>
-          <div class="diagram-tools">
-            <span>search_docs</span><span>sql_query</span><span>send_email</span><span>审批中断/恢复</span>
-          </div>
-          <div class="diagram-caption">30 任务 · 30/30 成功 · 无门控 6/6 写操作未审批</div>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>13</b> Agent / 人机审批 · CI 通过</div>
-        <h3>taskpilot-langgraph-agent</h3>
-        <p class="project-sub">多工具任务 Agent + 人工审批门 · LangGraph + SQLite</p>
-        <p class="project-desc">一个把「查文档、查数据库、发邮件」串起来的任务 Agent：读操作用 <code>search_docs</code> / <code>sql_query</code>，写操作 <code>send_email</code> 先触发 <code>interrupt</code> 等人工批准；拒绝时把 rejected 结果写回消息并结束。状态可持久化，含 30 条任务的工具轨迹 / 审批门 / 答案评测（离线 30/30；真实 LLM 原 10 条 10/10）；安全门控消融：去掉审批门 6/6 写操作未经审批执行，拒绝路径 0/6 写操作且审批逻辑 30/30 正确。</p>
-        <div class="metrics">
-          <div class="metric"><b>30/30</b><span>任务成功</span></div>
-          <div class="metric"><b>30/30</b><span>审批门正确</span></div>
-          <div class="metric"><b>3</b><span>个工具</span></div>
-        </div>
-        <div class="tags"><span>LangGraph</span><span>Tool Calling</span><span>Human-in-the-loop</span><span>SQLite</span><span>FastAPI</span></div>
-        <div class="links">
-          <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-          <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a>
-          <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/ablation.md" target="_blank" rel="noopener">消融对比 ↗</a>
-          <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/CASE_STUDY.md" target="_blank" rel="noopener">英文案例 ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">LEAD PIPELINE · IDEMPOTENT</span>
-        <div class="diagram">
-          <div class="diagram-core"><b>LeadFlow</b>邮件 → 线索 → 路由</div>
-          <div class="diagram-line"></div>
-          <div class="diagram-tools">
-            <span>抽取</span><span>auto</span><span>复核</span><span>重放</span>
-          </div>
-          <div class="diagram-caption">30 封邮件 · 离线 30/30 · 关键词基线 83%</div>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>14</b> 自动化 / 线索流水线 · CI 通过</div>
-        <h3>leadflow-ai-automation</h3>
-        <p class="project-sub">销售线索抽取与复核流水线 · Python + FastAPI + SQLite</p>
-        <p class="project-desc">把收到的邮件变成结构化线索：抽取公司、联系人、预算、需求与 confidence，达到阈值自动进 CRM 并通知；低置信度转人工复核；空邮件或抽取失败落死信，可重复重放。按 message_id 幂等，重复邮件不会重复建线索。评测集 30 封（15 auto / 10 复核 / 5 死信）离线 30/30，幂等与死信重放均 PASS；路由消融：关键词基线 83%（auto 精确率 78%）、全自动 67%、出货 100%，阈值 0.50/0.70/0.85 → 87%/100%/83%；22 项 pytest。</p>
-        <div class="metrics">
-          <div class="metric"><b>30/30</b><span>路由准确</span></div>
-          <div class="metric"><b>100%</b><span>auto 精确率</span></div>
-          <div class="metric"><b>22</b><span>项测试</span></div>
-        </div>
-        <div class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>幂等</span><span>Dead-letter</span><span>人工复核</span></div>
-        <div class="links">
-          <a href="https://github.com/1ouxilisi/leadflow-ai-automation" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-          <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a>
-          <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/ablation.md" target="_blank" rel="noopener">消融对比 ↗</a>
-          <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/CASE_STUDY.md" target="_blank" rel="noopener">英文案例 ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media">
-        <span class="media-tag">VISION · 5/5 + 4/4</span>
-        <div class="diagram">
-          <div class="diagram-core"><b>FramePilot</b>MP4 → 视觉观察 → 引用回答</div>
-          <div class="diagram-line"></div>
-          <div class="diagram-tools">
-            <span>OpenCV 抽帧</span><span>Qwen3-VL</span><span>帧时间线</span><span>Dify DSL</span>
-          </div>
-          <div class="diagram-caption">图文 5/5 · 帧流 4/4 · OCR 基线 8/10 · 12 pytest</div>
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>15</b> 多模态 / 帧流 · CI 通过</div>
-        <h3>framepilot-vision-agent</h3>
-        <p class="project-sub">图文对话 + 视频帧流智能体 · Qwen3-VL + FastAPI + Streamlit</p>
-        <p class="project-desc">把 MP4 真实解码抽帧与图片问答放进同一个可复跑的小系统：按 10s 间隔抽帧后，每帧由 Qwen3-VL 抽成结构化观察（可见文字 / 商品 / 价格 / 优惠 / 风险），写入 SQLite 时间线；问答只能引用这些记录，并返回时间戳依据，记录里没有就明确说「未提及」。评测集已扩到 10 道图文题 + 8 道帧流题（新增 5 张样例卡）；真实视觉模型记录 5 道图文 5/5、MP4 抽 3 帧 + 4 道帧流题 4/4，OCR + 正则基线 8/10（原 5 题 4/5）；12 项 pytest；另附本地 Dify 1.16.1 + Ollama qwen3-vl:4b 实测通过的 Dify DSL 与扣子工作流清单、英文 README / 案例页。</p>
-        <div class="metrics">
-          <div class="metric"><b>5/5</b><span>图文问答</span></div>
-          <div class="metric"><b>4/4</b><span>帧流问答</span></div>
-          <div class="metric"><b>12</b><span>项测试</span></div>
-        </div>
-        <div class="tags"><span>Qwen3-VL</span><span>OpenCV</span><span>FastAPI</span><span>Streamlit</span><span>SQLite</span><span>Dify DSL</span><span>扣子工作流</span></div>
-        <div class="links">
-          <a href="https://github.com/1ouxilisi/framepilot-vision-agent" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-          <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a>
-          <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/ablation.md" target="_blank" rel="noopener">OCR 基线 ↗</a>
-          <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/README.en.md" target="_blank" rel="noopener">English README ↗</a>
-          <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/CASE_STUDY.md" target="_blank" rel="noopener">英文案例 ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media contain">
-        <span class="media-tag">REAL GPU · RTX 5060 LAPTOP</span>
-        <img src="assets/triton-gpu-bench.svg" alt="Triton 7 算子 RTX 5060 Laptop GPU 实测加速比条形图" />
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>16</b> AI 算子 / Triton · 真 GPU 实测</div>
-        <h3>triton-operator-portfolio</h3>
-        <p class="project-sub">7 个 LLM 高频 Triton 算子 · 数值对齐 + 真 GPU 性能基准 · Python</p>
-        <p class="project-desc">手写 RMSNorm、Softmax、RoPE、SwiGLU、Fused Add+RMSNorm、INT8 per-token Dequant、FlashAttention-2 前向（分块 online softmax，支持 causal / non-causal）。在 NVIDIA RTX 5060 Laptop GPU 8GB 上用 Triton 3.9 + PyTorch 2.11（CUDA 12.8）真实编译，21/21 数值对齐通过，fp32 最大绝对误差 ≤ 9.54e-7；调试并修复了 FlashAttention 的 TF32 精度漂移，改显式 IEEE 点积后误差从 1.8e-3 降到 ≤ 9.54e-7。性能对比 PyTorch eager：Fused Add+RMSNorm 最高 9.51×、RoPE 6.27×、INT8 反量化 6.24×、SwiGLU 5.46×、Softmax 5.00×、FlashAttention-2 1.77×（22.1 TFLOPS），有效带宽 251.9–268.6 GB/s；RMSNorm 8192×4096 的 0.86× 也如实保留。全部原始 JSON、复跑脚本与 4 页作品集 PDF 在仓库。</p>
-        <div class="metrics">
-          <div class="metric"><b>21/21</b><span>真 GPU 数值对齐</span></div>
-          <div class="metric"><b>9.51×</b><span>最高加速比</span></div>
-          <div class="metric"><b>268.6 GB/s</b><span>峰值有效带宽</span></div>
-        </div>
-        <div class="tags"><span>Triton</span><span>CUDA</span><span>PyTorch</span><span>FlashAttention</span><span>RoPE</span><span>INT8 反量化</span><span>GPU 基准</span></div>
-        <div class="links">
-          <a href="https://github.com/1ouxilisi/triton-operator-portfolio" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-          <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/docs/张鸿鑫_算子作品集_Triton_7算子_GPU实测_2026-12.pdf" target="_blank" rel="noopener">4 页作品集 PDF ↗</a>
-          <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/gpu_bench.json" target="_blank" rel="noopener">GPU 原始数据 ↗</a>
-          <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/correctness.json" target="_blank" rel="noopener">数值对齐结果 ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="project-media contain">
-        <span class="media-tag">TWO TRACKS · REAL WEIGHTS · CPU</span>
-        <img src="assets/powerline-dashboard.webp" alt="电力线路走廊外部隐患批处理巡检看板截图" />
-      </div>
-      <div class="project-body">
-        <div class="project-kicker"><b>17</b> 电力巡检 / 视觉检测 · 公开数据实测</div>
-        <h3>powerline-inspection</h3>
-        <p class="project-sub">电力线路无人机巡检 · 走廊外部隐患 + CPLID 绝缘子缺陷 · YOLO11n</p>
-        <p class="project-desc">两条线分开验证、指标不混用。轨道 A 复用航拍检测器检测进入走廊的车辆/行人/非机动车，按权重 × 置信度 × 邻近度给出 critical/warn/info；支持单图、走廊 manifest 批处理（含分辨率/模糊/曝光质量提示）、CSV/JSON/HTML 看板、多帧时序（IoU/中心距 track）、可选 GSD 米制缓冲（无 GSD 输出 null）。轨道 B 在公开 CPLID 数据集（600 正常 + 248 缺陷，678/170 分层）上微调 YOLO11n（640、CPU 4 核 6 轮约 14 分钟），验证集 mAP50 0.961、mAP50-95 0.709；运行点扫描推荐 conf=0.35：50 张缺陷图检出 48 张，defect 框 P 0.98 / R 0.96，全验证集 1 个 FP；同样支持目录批量巡检，完整 170 张验证集批量核对 48/50 缺陷图、120 张正常图 0 误报；两轨汇总为在线复核单（本地标记/导出 JSON）；另含本地 HTTP 服务（绝缘子/走廊双轨上传页 + 单图/ZIP 批量/共享复核台账；无鉴权）；轨道 B 静态 640 ONNX（10.1 MB），主机 CPU 59.5 ms/张（4 线程）；导出后全验证集 mAP50 0.962 / mAP50-95 0.706（PyTorch 0.961 / 0.709）；ONNX 批量巡检缺陷运行点也与 PyTorch 完全一致（48/50、0/120、49 框 = 48 TP + 1 FP）。这是主机 CPU 而非边缘设备实测；960 输入反而增误报已记录；基线剩 3 个失败样例（036/055 漏检、018 多框）；2×2 切片融合实验同验证集 50/50、0 FP，但 overlap 敏感、无独立测试集，仅作实验分支。边界：VisDrone 仅走廊代理，CPLID 缺陷含合成图像，权重与完整数据不入库，仅留 8 张演示标注图，按脚本复现。</p>
-        <div class="metrics">
-          <div class="metric"><b>0.961</b><span>CPLID mAP50</span></div>
-          <div class="metric"><b>48/50</b><span>缺陷图召回</span></div>
-          <div class="metric"><b>100</b><span>项测试</span></div>
-        </div>
-        <div class="tags"><span>YOLO11n</span><span>Ultralytics</span><span>OpenCV</span><span>CPLID</span><span>VisDrone</span><span>批量巡检</span><span>CPU 微调</span></div>
-        <div class="links">
-          <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/powerline-inspection-one-pager.pdf" target="_blank" rel="noopener">一页纸简介 PDF ↗</a>
-          <a href="https://1ouxilisi.github.io/powerline/sequence/" target="_blank" rel="noopener">多帧时序看板 ↗</a>
-          <a href="https://1ouxilisi.github.io/powerline/" target="_blank" rel="noopener">在线复核看板 ↗</a>
-          <a href="https://1ouxilisi.github.io/powerline/failures/" target="_blank" rel="noopener">已知失败样例 ↗</a>
-          <a href="https://github.com/1ouxilisi/powerline-inspection" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-          <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/CPLID_FINETUNE.md" target="_blank" rel="noopener">CPLID 微调记录 ↗</a>
-          <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_sweep.json" target="_blank" rel="noopener">运行点扫描数据 ↗</a>
-          <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_val_batch.json" target="_blank" rel="noopener">验证集批量核对 ↗</a>
-          <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_bench.json" target="_blank" rel="noopener">ONNX 主机 CPU 基准 ↗</a>
-          <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val.json" target="_blank" rel="noopener">ONNX 全验证集精度 ↗</a>
-          <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val_batch.json" target="_blank" rel="noopener">ONNX 批量运行点核对 ↗</a> &nbsp;·&nbsp; <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_ensemble_val.json" target="_blank" rel="noopener">切片融合实验与敏感性 ↗</a>
-          <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/README.md" target="_blank" rel="noopener">README ↗</a> &nbsp;·&nbsp; <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/API_SERVICE.md" target="_blank" rel="noopener">本地 HTTP 服务文档 ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <div class="evidence-strip">
-      <div class="evidence-item">
-        <div class="evidence-kicker">LIVE COMPLIANCE</div>
-        <h4><a href="https://github.com/1ouxilisi/livestream-compliance-guard" target="_blank" rel="noopener">livestream-compliance-guard ↗</a></h4>
-        <p>327 项 pytest（v0.19.12）、95 条规则层评测、561/561 门禁变形；规则硬底线 + LLM 语义层，附真实语料基线。<a href="https://github.com/1ouxilisi/livestream-compliance-guard/blob/main/reports/MUTATION_BENCHMARK.md" target="_blank" rel="noopener">变形报告 ↗</a></p>
-      </div>
-      <div class="evidence-item">
-        <div class="evidence-kicker">RETRIEVAL EVAL</div>
-        <h4><a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo" target="_blank" rel="noopener">rag-retrieval-benchmark-demo ↗</a></h4>
-        <p>30 题分题型检索评测：vector 单路 Recall@3 100%、MRR 0.950；BM25 掉到 90%；hybrid 把 3 次漏检救回 100%，但 MRR 0.928，配对 bootstrap 与 vector 无显著差异（p=0.68）。这批题上向量已够用，hybrid 不是必然更好。<a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo/blob/main/results/STATISTICAL_CI.md" target="_blank" rel="noopener">Bootstrap CI ↗</a></p>
-      </div>
-      <div class="evidence-item">
-        <div class="evidence-kicker">LLM SECURITY AUDIT</div>
-        <h4><a href="https://github.com/1ouxilisi/ai-security-agent-platform" target="_blank" rel="noopener">ai-security-agent-platform ↗</a></h4>
-        <p>OWASP LLM Top 10 扫描器的人工审计：25 条测试、13 条告警、3 条部分命中、10 条误报，critical 0。<a href="https://github.com/1ouxilisi/ai-security-agent-platform/blob/main/reports/MANUAL_AUDIT.md" target="_blank" rel="noopener">人工复核 ↗</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section also">
-    <div class="section-head">
-      <div>
-        <div class="section-label">03 / Also</div>
-        <h2>数据与内容侧</h2>
-      </div>
-      <p>同样是能打开、能操作的东西，作为主项目的补充。</p>
-    </div>
-    <div class="also-grid">
-      <div class="also-card">
-        <img src="assets/jade-dashboard.webp" alt="翡翠供应链管理看板" />
-        <div class="also-body">
-          <h3>翡翠供应链管理看板</h3>
-          <p>24 家商户的 CRM 看板：评级、粉丝量、品类、跟进状态、付费状态；支持 Excel 导入、备份、恢复和本地存储。配合《瑞丽翡翠供应链数据库.xlsx》使用，是直播商家线索管理的最小可用系统。</p>
-        </div>
-      </div>
-      <div class="also-list">
-        <div class="also-item">
-          <h4>瑞丽翡翠供应链数据库</h4>
-          <p>xlsx 数据底表：商户、账号、品类、粉丝量、联系方式与跟进记录，可直接导入看板。</p>
-        </div>
-        <div class="also-item">
-          <h4>AI 漫剧《深夜外卖员守则》制作包</h4>
-          <p>从题材、分集大纲到分镜描述和成片素材清单的完整制作文档，用于验证 AI 内容生产流程。</p>
-        </div>
-        <div class="also-item">
-          <h4>电气投标方案生成 · v3</h4>
-          <p>把电气投标文件的结构、技术响应和报价逻辑固化成模板与生成流程，输出可改的初版方案。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <div class="section-label">04 / Capabilities</div>
-        <h2>能接什么</h2>
-      </div>
-      <p>按项目拆模块，按里程碑交付；不做预训练，不做大集群运维。</p>
-    </div>
-    <div class="cap-grid">
-      <div class="cap">
-        <div class="num">A</div>
-        <h3>AI 应用 / Agent</h3>
-        <p>RAG 知识库、MCP 工具封装、Prompt / 评测、Qwen / Llama 接入、LoRA 微调、vLLM 部署。</p>
-      </div>
-      <div class="cap">
-        <div class="num">B</div>
-        <h3>全栈 / 桌面</h3>
-        <p>Vue3、Node / Express、MySQL / SQLite、Redis、Electron、单文件 HTML、管理后台与导出。</p>
-      </div>
-      <div class="cap">
-        <div class="num">C</div>
-        <h3>电气 / 能源</h3>
-        <p>城网规划、IEC 60909 短路、容载比 / N-1 校核、A2 图纸、投资估算、技术方案与投标文件。</p>
-      </div>
-      <div class="cap">
-        <div class="num">D</div>
-        <h3>产品化 / 交付</h3>
-        <p>需求拆解、定价与销售页、激活码授权、使用手册、客户交付包、部署教程与验收记录。</p>
-      </div>
-    </div>
-  </section>
-
-<section class="section skills" id="skills">
-    <div class="section-head">
-      <div>
-        <div class="section-label">05 / Skills</div>
-        <h2>技能 × 证据</h2>
-      </div>
-      <p>每条能力都对得上一个仓库和一组数字；没有证据的不写。</p>
-    </div>
-    <div class="skill-grid">
-      <div class="skill"><div class="num">01 / RETRIEVAL</div><h3>RAG 检索</h3><p>BM25 + bge-small-zh / bge-m3 + RRF 混合检索、Qdrant、两级拒答、引用支持检查</p><div class="ev">spruce-rag-qa · Recall@5 46/46 · MRR 0.989</div></div>
-      <div class="skill"><div class="num">02 / AGENT</div><h3>Agent 编排</h3><p>LangGraph 多工具、Human-in-the-loop 审批门、SQLite 断点续跑、只读 SQL</p><div class="ev">taskpilot-langgraph-agent · 30/30 · 漏放 0/6</div></div>
-      <div class="skill"><div class="num">03 / MCP</div><h3>MCP 工具封装</h3><p>MCP server + REST 双端、工具 schema 设计、确定性规则零 token 成本</p><div class="ev">livestream-compliance-guard · ev-diagnosis-mcp</div></div>
-      <div class="skill"><div class="num">04 / EVALUATION</div><h3>LLM 评测</h3><p>rubric、双 judge、CI 门禁、对抗集、Recall@K / MRR / bootstrap 置信区间</p><div class="ev">eval-kit · llm-security-bench · rag-retrieval-benchmark-demo</div></div>
-      <div class="skill"><div class="num">05 / SECURITY</div><h3>AI 安全</h3><p>Prompt Injection / OWASP LLM Top 10、APK / IPA 静态分析（119 规则）、Web / 云 / 链安全</p><div class="ev">llm-security-bench · rag-agent-redteam-lab · claude-code-read-lab · app-privacy-checker</div></div>
-      <div class="skill"><div class="num">06 / FINE-TUNING</div><h3>微调 / 本地推理</h3><p>QLoRA 微调、Ollama、ONNX、vLLM 部署</p><div class="ev">local-llm-case-studies · F1 0.079 → 0.660</div></div>
-      <div class="skill"><div class="num">07 / VISION</div><h3>多模态 / 视觉</h3><p>Qwen3-VL 图文问答、OpenCV 抽帧、YOLO11n 目标检测、ONNX</p><div class="ev">framepilot-vision-agent · powerline-inspection · mAP50 0.961</div></div>
-      <div class="skill"><div class="num">08 / FULL-STACK</div><h3>全栈落地</h3><p>FastAPI、React、Vue3、Node / Express、TypeScript、MySQL / SQLite / Redis、Streamlit、Gradio、Electron</p><div class="ev">knowledge-desk · rag-demo-api · demo-portfolio · CMMS_Import_Audit_Case</div></div>
-      <div class="skill"><div class="num">09 / ENGINEERING</div><h3>工程化</h3><p>pytest（327 / 337 / 973 项）、Docker、GitHub Actions CI、dbt / Dagster</p><div class="ev">livestream-compliance-guard · citygrid · app-privacy-checker</div></div>
-      <div class="skill"><div class="num">10 / KERNELS &amp; IC</div><h3>GPU 算子 / 数字 IC</h3><p>Triton、CUDA、PyTorch、OpenLane / OpenROAD、Verilog</p><div class="ev">triton-operator-portfolio · 21/21 · 9.51× · digital-backend-portfolio</div></div>
-      <div class="skill"><div class="num">11 / SIMULATION</div><h3>仿真 / 工业</h3><p>MuJoCo、PLC × SCARA（10 ms 扫描）、IEC 60909 短路、配电网规划</p><div class="ev">plc-robot-cell · auto-repair-mujoco · citygrid</div></div>
-    </div>
-  </section>
-
-  <section class="section how">
-    <div class="section-head">
-      <div>
-        <div class="section-label">06 / How I Work</div>
-        <h2>交付口径</h2>
-      </div>
-      <p>先把验收标准说清楚，再开始写；不用“差不多”结项。</p>
-    </div>
-    <div class="principles">
-      <div class="principle">
-        <b>01</b>
-        <h3>先定边界</h3>
-        <p>哪些做、哪些不做、什么算通过，开工前写进文档。能力边界不藏，避免过度承诺。</p>
-      </div>
-      <div class="principle">
-        <b>02</b>
-        <h3>三样交付</h3>
-        <p>可运行源码、部署与运维说明、跑通记录。测试、日志、截图和样例产物都留在项目里。</p>
-      </div>
-      <div class="principle">
-        <b>03</b>
-        <h3>按里程碑</h3>
-        <p>远程协作，按阶段验收和结算；沟通与收款留在平台内，不做私下转账。</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing">
-    <div>
-      <div class="section-label">07 / Contact</div>
-      <h2>如果你在找一个人，把规则、模型和交付接起来。</h2>
-      <p>可远程参与 AI 应用 / Agent、全栈与桌面、电气能源、技术产品类项目。先聊验收标准，再决定是否开始。</p>
-    </div>
-    <div class="closing-links">
-      <div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a></div>
-      <div>1401360873@qq.com</div>
-      <div><a href="services.html">服务与报价</a> · <a href="rag-eval-audit.html">RAG 交付验收与回归评测</a></div>
-      <div>云南 · 德宏</div>
-    </div>
-  </section>
-
-  <footer>
-    <span>张鸿鑫 · 欧西 / AI 应用与工程交付作品集</span>
-    <span>2026.12 · github.com/1ouxilisi</span>
-  </footer>
-
+<header class="hero">
+<div class="hero-top">
+<span>Portfolio / 2026.12</span>
+<span>Remote · China</span>
+</div>
+<h1>张鸿鑫 <em>欧西</em></h1>
+<p class="role">AI 应用工程 · LLM / RAG / Agent · 评测 · 全栈交付</p>
+<p class="lede">把 LLM / RAG / Agent 接进业务，做成能运行、能验收、能复跑的证据。</p>
+<div class="hero-bottom">
+<div class="stats"><div class="stat"><b>17</b><span>可核验项目</span></div><div class="stat"><b>30/30</b><span>Agent 任务</span></div><div class="stat"><b>46/46</b><span>RAG Recall@5</span></div><div class="stat"><b>0.850</b><span>Eval-kit 基线</span></div></div>
+<div class="contact">
+<div><a href="https://github.com/1ouxilisi" rel="noopener" target="_blank">github.com/1ouxilisi</a></div>
+<div>1401360873@qq.com</div>
+<div><a href="https://1ouxilisi.github.io/" rel="noopener" target="_blank">1ouxilisi.github.io</a></div>
+<div><a href="portfolio-2026-12.pdf">PDF 下载 / 打印版</a></div>
+<div><a href="portfolio-links.pdf">链接索引 PDF</a></div>
+<div><a href="portfolio-archive.html">作品集归档 / 全部版本</a></div>
+<div><a href="resume.pdf">简历 PDF</a></div>
+<div><a href="services.html">服务与报价</a> · <a href="rag-eval-audit.html">RAG 交付验收与回归评测</a></div>
+<div><a href="portfolio-en.html">English version ↗</a></div>
+<div>云南 · 德宏 / 远程</div>
+</div>
+</div>
+</header>
+<section class="section">
+<div class="profile">
+<div>
+<div class="section-label">01 / Profile</div>
+<h2>一个人，从规则到上线。</h2>
+<p>电气工程本科出身，6 年工程实践；近阶段集中在 LLM / RAG / Agent 的落地、评测与交付。习惯把模糊需求拆成可验收的模块：先定边界，再写代码，最后用测试、日志和真实运行记录证明它能工作。</p>
+<p>不编职位，不包装不存在的经历。这个作品集只收录三类东西：本地能跑的项目、公开可查的仓库、已经做成产品并配套销售与交付物的工作。</p>
+</div>
+<aside class="profile-side">
+<dl>
+<dt>学历</dt><dd>昆明理工大学津桥学院 · 电气工程及其自动化 · 本科</dd>
+<dt>方向</dt><dd>AI 应用 / Agent / RAG / 评测 · 全栈 · 电气能源</dd>
+<dt>交付</dt><dd>源码 + 部署说明 + 跑通记录</dd>
+<dt>方式</dt><dd>远程 · 按里程碑结算</dd>
+</dl>
+<p class="note">截图均来自本地实际运行；代码项目附 GitHub，产品项目可提供安装包或本地演示。</p>
+</aside>
+</div>
+<div class="toc"><div class="toc-item"><b>01</b><span>taskpilot-langgraph-agent</span><em>LangGraph 审批 Agent</em></div><div class="toc-item"><b>02</b><span>spruce-rag-qa</span><em>RAG 问答与拒答</em></div><div class="toc-item"><b>03</b><span>rag-demo-api</span><em>在线 RAG / 引用拒答</em></div><div class="toc-item"><b>04</b><span>agent-contract-fix</span><em>Agent 接口契约</em></div><div class="toc-item"><b>05</b><span>leadflow-ai-automation</span><em>线索抽取流水线</em></div><div class="toc-item"><b>06</b><span>framepilot-vision-agent</span><em>图文对话 / 帧流</em></div><div class="toc-item"><b>07</b><span>nev-fault-diagnosis</span><em>AI Agent / MCP</em></div><div class="toc-item"><b>08</b><span>terminal-bench-tinyinfer</span><em>Terminal 评测</em></div><div class="toc-item"><b>09</b><span>terminal-bench-torch</span><em>CPU-only PyTorch</em></div><div class="toc-item"><b>10</b><span>citygrid</span><em>城市电网规划</em></div><div class="toc-item"><b>11</b><span>app-privacy-checker</span><em>隐私合规自查</em></div><div class="toc-item"><b>12</b><span>闪电秒杀</span><em>全栈高并发</em></div><div class="toc-item"><b>13</b><span>triton-operator-portfolio</span><em>Triton 算子 / 真 GPU 实测</em></div><div class="toc-item"><b>14</b><span>powerline-inspection</span><em>电力巡检 / 绝缘子缺陷</em></div><div class="toc-item"><b>15</b><span>storyboard-toolkit + comfyui-storyboard</span><em>AI 创作工具</em></div><div class="toc-item"><b>16</b><span>翡翠 AI 话术工作台</span><em>产品化交付</em></div><div class="toc-item"><b>17</b><span>修机宝</span><em>桌面端 SaaS</em></div></div>
+</section>
+<section class="section work">
+<div class="section-head">
+<div>
+<div class="section-label">02 / Selected Work</div>
+<h2>可核验的项目</h2>
+</div>
+<p>先看 3 个核心 AI 项目：TaskPilot（人工审批 Agent）、Spruce RAG（引用与拒答）、rag-demo-api（在线可试）；下面是评测 / 安全证据，再往下是全栈、电气与产品化项目。所有项目保留边界和失败记录，不拿 100% 当卖点。</p>
+</div><div class="evidence-strip">
+<div class="evidence-item">
+<div class="evidence-kicker">LIVE COMPLIANCE</div>
+<h4><a href="https://github.com/1ouxilisi/livestream-compliance-guard" rel="noopener" target="_blank">livestream-compliance-guard ↗</a></h4>
+<p>327 项 pytest（v0.19.12）、95 条规则层评测、561/561 门禁变形；规则硬底线 + LLM 语义层，附真实语料基线。<a href="https://github.com/1ouxilisi/livestream-compliance-guard/blob/main/reports/MUTATION_BENCHMARK.md" rel="noopener" target="_blank">变形报告 ↗</a></p>
+</div>
+<div class="evidence-item">
+<div class="evidence-kicker">RETRIEVAL EVAL</div>
+<h4><a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo" rel="noopener" target="_blank">rag-retrieval-benchmark-demo ↗</a></h4>
+<p>30 题分题型检索评测：vector 单路 Recall@3 100%、MRR 0.950；BM25 掉到 90%；hybrid 把 3 次漏检救回 100%，但 MRR 0.928，配对 bootstrap 与 vector 无显著差异（p=0.68）。这批题上向量已够用，hybrid 不是必然更好。<a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo/blob/main/results/STATISTICAL_CI.md" rel="noopener" target="_blank">Bootstrap CI ↗</a></p>
+</div>
+<div class="evidence-item">
+<div class="evidence-kicker">LLM SECURITY AUDIT</div>
+<h4><a href="https://github.com/1ouxilisi/ai-security-agent-platform" rel="noopener" target="_blank">ai-security-agent-platform ↗</a></h4>
+<p>OWASP LLM Top 10 扫描器的人工审计：25 条测试、13 条告警、3 条部分命中、10 条误报，critical 0。<a href="https://github.com/1ouxilisi/ai-security-agent-platform/blob/main/reports/MANUAL_AUDIT.md" rel="noopener" target="_blank">人工复核 ↗</a></p>
+</div>
 </div>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<article class="project">
+<div class="project-media">
+<span class="media-tag">LANGGRAPH · APPROVAL GATE</span>
+<div class="diagram">
+<div class="diagram-core"><b>LangGraph Agent</b>工具调用 → 写操作 interrupt 人工审批</div>
+<div class="diagram-line"></div>
+<div class="diagram-tools">
+<span>search_docs</span><span>sql_query</span><span>send_email</span><span>审批中断/恢复</span>
+</div>
+<div class="diagram-caption">30 任务 · 30/30 成功 · 无门控 6/6 写操作未审批</div>
+</div>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>01</b> Agent / 人机审批 · CI 通过</div>
+<h3>taskpilot-langgraph-agent</h3>
+<p class="project-sub">多工具任务 Agent + 人工审批门 · LangGraph + SQLite</p>
+<p class="project-desc">一个把「查文档、查数据库、发邮件」串起来的任务 Agent：读操作用 <code>search_docs</code> / <code>sql_query</code>，写操作 <code>send_email</code> 先触发 <code>interrupt</code> 等人工批准；拒绝时把 rejected 结果写回消息并结束。状态可持久化，含 30 条任务的工具轨迹 / 审批门 / 答案评测（离线 30/30；真实 LLM 原 10 条 10/10）；安全门控消融：去掉审批门 6/6 写操作未经审批执行，拒绝路径 0/6 写操作且审批逻辑 30/30 正确。</p>
+<div class="metrics">
+<div class="metric"><b>30/30</b><span>任务成功</span></div>
+<div class="metric"><b>30/30</b><span>审批门正确</span></div>
+<div class="metric"><b>3</b><span>个工具</span></div>
+</div>
+<div class="tags"><span>LangGraph</span><span>Tool Calling</span><span>Human-in-the-loop</span><span>SQLite</span><span>FastAPI</span></div>
+<div class="links">
+<a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+<a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/eval_results.md" rel="noopener" target="_blank">评测结果 ↗</a>
+<a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/ablation.md" rel="noopener" target="_blank">消融对比 ↗</a>
+<a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/CASE_STUDY.md" rel="noopener" target="_blank">英文案例 ↗</a>
+</div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">RAG · 60 QUESTIONS</span>
+<div class="diagram">
+<div class="diagram-core"><b>HybridRetriever</b>BM25 + bge-small-zh → 回答带引用 / 敢拒答</div>
+<div class="diagram-line"></div>
+<div class="diagram-tools">
+<span>混合检索</span><span>相似度门槛</span><span>引用 [n]</span><span>LLM 裁判评测</span>
+</div>
+<div class="diagram-caption">60 题 · Recall@5 46/46 · MRR 0.989 · Hybrid RRF</div>
+</div>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>02</b> RAG / 评测 · CI 通过</div>
+<h3>spruce-rag-qa</h3>
+<p class="project-sub">带引用与拒答的知识库问答 · Python + FastAPI</p>
+<p class="project-desc">把「检索—作答—拒答」做成可评测的 RAG 管线：BM25 与 bge-small-zh 向量双路召回，距离门槛先拦截离题问题，回答必须带 <code>[n]</code> 引用；评测集 60 题（46 可答 + 14 不可答）同时测 Recall、MRR、Answer 与 Refusal；检索消融 BM25-only MRR 0.973 / Dense-only 0.964 / Hybrid RRF 0.989（Hit@1 45/46）。真实 LLM 30 题跑出 25/25 回答正确、5/5 拒答；13 项 pytest。</p>
+<div class="metrics">
+<div class="metric"><b>46/46</b><span>Recall@5</span></div>
+<div class="metric"><b>0.989</b><span>MRR@5</span></div>
+<div class="metric"><b>25/25</b><span>真实 LLM 答题</span></div>
+</div>
+<div class="tags"><span>Python</span><span>FastAPI</span><span>BM25</span><span>bge-small-zh</span><span>引用溯源</span><span>拒答门</span></div>
+<div class="links">
+<a href="https://github.com/1ouxilisi/spruce-rag-qa" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+<a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/eval_results.md" rel="noopener" target="_blank">评测结果 ↗</a>
+<a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/ablation.md" rel="noopener" target="_blank">消融对比 ↗</a>
+<a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/CASE_STUDY.md" rel="noopener" target="_blank">英文案例 ↗</a>
+</div>
+</div>
+</article><article class="project">
+<div class="project-media contain" style="background:#0f1115">
+<span class="media-tag">LIVE · <span id="rag-count">8000 PASSAGES</span></span>
+<img alt="rag-demo-api 问答页面：爬行垫问题已作答，带 [1] 引用与 1.07s 耗时" src="assets/rag-demo.webp"/>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>03</b> 检索增强 / 产品化</div>
+<h3>rag-demo-api</h3>
+<p class="project-sub">知识库问答内核 · 检索 + 出处 + 敢说不知道 · Python</p>
+<p class="project-desc">把「检索—作答—拒答」做成一套能换领域的内核：8000 段语料上 BM25 与 bge-m3（1024 维）双路召回融合，top-5 有 90% 落在金标段落；每条回答带 <code>[n]</code> 引用，能点回原文段落。超纲问题先用 BM25 / 向量初筛，再用 IDF 字面覆盖率补刀——向量相似度单独当门控几乎拦不住跨领域提问，实测 40 道最多拦 1 道，所以必须两道。生成走 OpenAI 兼容接口（本机 Qwen3-8B），全程无云 Key；换一份 <code>corpus.jsonl</code> 就是另一个领域，鉴权、限流、抽取式兜底已现成。</p>
+<div class="metrics">
+<div class="metric"><b>8000</b><span>段语料</span></div>
+<div class="metric"><b>82.5%</b><span>超纲拒答</span></div>
+<div class="metric"><b>1.1 s</b><span>单问延迟</span></div>
+</div>
+<div class="tags"><span>FastAPI</span><span>BM25</span><span>bge-m3</span><span>Qwen3-8B</span><span>Ollama</span><span>引用溯源</span></div>
+<div class="links"><a data-api="https://seo-around-steam-vernon.trycloudflare.com" href="https://1ouxilisi.github.io/go/rag/" id="rag-live" rel="noopener" target="_blank">在线试用 ↗</a> <a href="https://github.com/1ouxilisi/rag-demo-api" rel="noopener" target="_blank">GitHub 仓库 ↗</a> <span class="muted-link" id="rag-state">演示跑在本机，可能离线</span></div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">AGENT LOOP · 8 CASES</span>
+<div class="diagram">
+<div class="diagram-core"><b>query_order</b>返回体里没有“结束”这个字段</div>
+<div class="diagram-line"></div>
+<div class="diagram-tools">
+<span>status</span><span>terminal</span><span>contract_violation</span><span>tool_timeout</span>
+</div>
+<div class="diagram-caption">4 场景 × 2 个版本 · 坏版本烧完 8 轮 · 修好 2 轮结束</div>
+</div>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>04</b> Agent 调试 / 接口契约</div>
+<h3>agent-contract-fix</h3>
+<p class="project-sub">“模型反复调同一个工具”的根因定位 · 纯标准库</p>
+<p class="project-desc">客服 Agent 卡在同一个订单上：同样的参数查了 8 次然后超时，用户只看到转圈。表面像提示词问题，实际是 query_order 的返回体里没有任何字段能说明“这单已经办完了”，循环没有可判断的谓词，模型唯一能做的就是再调一次——所以“不要重复调用”这类提示补不进去。改的不是提示词，是契约：返回体加 status 与 terminal 两个必填字段，缺字段直接以 contract_violation 结束而不是重试，工具超时单独计数并各自设重试上限。8 个用例、4 个场景，每个场景同时跑坏版本与修好版本，坏版本的失败本身就是证据。</p>
+<div class="metrics">
+<div class="metric"><b>8</b><span>个用例</span></div>
+<div class="metric"><b>2</b><span>个版本对照</span></div>
+<div class="metric"><b>8 → 2</b><span>轮数收敛</span></div>
+</div>
+<div class="tags"><span>Python</span><span>Agent Loop</span><span>Tool Schema</span><span>回归测试</span><span>零依赖</span></div>
+<div class="links">
+<a href="https://github.com/1ouxilisi/agent-contract-fix" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+</div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">LEAD PIPELINE · IDEMPOTENT</span>
+<div class="diagram">
+<div class="diagram-core"><b>LeadFlow</b>邮件 → 线索 → 路由</div>
+<div class="diagram-line"></div>
+<div class="diagram-tools">
+<span>抽取</span><span>auto</span><span>复核</span><span>重放</span>
+</div>
+<div class="diagram-caption">30 封邮件 · 离线 30/30 · 关键词基线 83%</div>
+</div>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>05</b> 自动化 / 线索流水线 · CI 通过</div>
+<h3>leadflow-ai-automation</h3>
+<p class="project-sub">销售线索抽取与复核流水线 · Python + FastAPI + SQLite</p>
+<p class="project-desc">把收到的邮件变成结构化线索：抽取公司、联系人、预算、需求与 confidence，达到阈值自动进 CRM 并通知；低置信度转人工复核；空邮件或抽取失败落死信，可重复重放。按 message_id 幂等，重复邮件不会重复建线索。评测集 30 封（15 auto / 10 复核 / 5 死信）离线 30/30，幂等与死信重放均 PASS；路由消融：关键词基线 83%（auto 精确率 78%）、全自动 67%、出货 100%，阈值 0.50/0.70/0.85 → 87%/100%/83%；22 项 pytest。</p>
+<div class="metrics">
+<div class="metric"><b>30/30</b><span>路由准确</span></div>
+<div class="metric"><b>100%</b><span>auto 精确率</span></div>
+<div class="metric"><b>22</b><span>项测试</span></div>
+</div>
+<div class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>幂等</span><span>Dead-letter</span><span>人工复核</span></div>
+<div class="links">
+<a href="https://github.com/1ouxilisi/leadflow-ai-automation" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+<a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/eval_results.md" rel="noopener" target="_blank">评测结果 ↗</a>
+<a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/ablation.md" rel="noopener" target="_blank">消融对比 ↗</a>
+<a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/CASE_STUDY.md" rel="noopener" target="_blank">英文案例 ↗</a>
+</div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">VISION · 5/5 + 4/4</span>
+<div class="diagram">
+<div class="diagram-core"><b>FramePilot</b>MP4 → 视觉观察 → 引用回答</div>
+<div class="diagram-line"></div>
+<div class="diagram-tools">
+<span>OpenCV 抽帧</span><span>Qwen3-VL</span><span>帧时间线</span><span>Dify DSL</span>
+</div>
+<div class="diagram-caption">图文 5/5 · 帧流 4/4 · OCR 基线 8/10 · 12 pytest</div>
+</div>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>06</b> 多模态 / 帧流 · CI 通过</div>
+<h3>framepilot-vision-agent</h3>
+<p class="project-sub">图文对话 + 视频帧流智能体 · Qwen3-VL + FastAPI + Streamlit</p>
+<p class="project-desc">把 MP4 真实解码抽帧与图片问答放进同一个可复跑的小系统：按 10s 间隔抽帧后，每帧由 Qwen3-VL 抽成结构化观察（可见文字 / 商品 / 价格 / 优惠 / 风险），写入 SQLite 时间线；问答只能引用这些记录，并返回时间戳依据，记录里没有就明确说「未提及」。评测集已扩到 10 道图文题 + 8 道帧流题（新增 5 张样例卡）；真实视觉模型记录 5 道图文 5/5、MP4 抽 3 帧 + 4 道帧流题 4/4，OCR + 正则基线 8/10（原 5 题 4/5）；12 项 pytest；另附本地 Dify 1.16.1 + Ollama qwen3-vl:4b 实测通过的 Dify DSL 与扣子工作流清单、英文 README / 案例页。</p>
+<div class="metrics">
+<div class="metric"><b>5/5</b><span>图文问答</span></div>
+<div class="metric"><b>4/4</b><span>帧流问答</span></div>
+<div class="metric"><b>12</b><span>项测试</span></div>
+</div>
+<div class="tags"><span>Qwen3-VL</span><span>OpenCV</span><span>FastAPI</span><span>Streamlit</span><span>SQLite</span><span>Dify DSL</span><span>扣子工作流</span></div>
+<div class="links">
+<a href="https://github.com/1ouxilisi/framepilot-vision-agent" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+<a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/eval_results.md" rel="noopener" target="_blank">评测结果 ↗</a>
+<a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/ablation.md" rel="noopener" target="_blank">OCR 基线 ↗</a>
+<a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/README.en.md" rel="noopener" target="_blank">English README ↗</a>
+<a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/CASE_STUDY.md" rel="noopener" target="_blank">英文案例 ↗</a>
+</div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">MCP · 7 TOOLS</span>
+<div class="diagram">
+<div class="diagram-core"><b>MCP Server</b>故障诊断编排</div>
+<div class="diagram-line"></div>
+<div class="diagram-tools">
+<span>故障码读取</span><span>症状问诊</span><span>电池分析</span><span>电机分析</span>
+<span>充电系统</span><span>历史案例</span><span>维修建议</span><span>报告生成</span>
+</div>
+<div class="diagram-caption">7 tools · 1300+ records · 37 assertions</div>
+</div>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>07</b> AI Agent / 知识工程</div>
+<h3>nev-fault-diagnosis</h3>
+<p class="project-sub">新能源车故障诊断 MCP · 技能包</p>
+<p class="project-desc">把“症状 → 故障原因 → 维修建议”做成可挂载的智能体技能：7 个工具覆盖故障码、症状问诊、电池、电机、充电系统、历史案例和报告生成；1300+ 条诊断数据，37 条断言保证工具输出可校验。适合接入支持 MCP 的 Agent 平台，按次或按项目使用。</p>
+<div class="metrics">
+<div class="metric"><b>7</b><span>个工具</span></div>
+<div class="metric"><b>1300+</b><span>条诊断数据</span></div>
+<div class="metric"><b>37</b><span>条断言</span></div>
+</div>
+<div class="tags"><span>MCP</span><span>Agent Skill</span><span>Python</span><span>知识库</span><span>JSON Schema</span></div>
+<div class="links"><span class="muted-link">技能包可本地演示</span></div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">TERMINAL BENCH · 5 BUGS</span>
+<div class="diagram">
+<div class="diagram-core"><b>Terminal Coding Agent</b>可复现评测题</div>
+<div class="diagram-line"></div>
+<div class="diagram-tools">
+<span>Tokenizer</span><span>坏行清洗</span><span>Partial batch</span><span>Accuracy 分母</span><span>吞吐口径</span>
+</div>
+<div class="diagram-caption">10 可见 / 9 隐藏 · baseline 8 失败 · golden 1.0</div>
+</div>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>08</b> 评测工程 / Terminal Bench</div>
+<h3>terminal-bench-tinyinfer</h3>
+<p class="project-sub">CPU-only 推理管线评测任务包 · Python + Docker</p>
+<p class="project-desc">给终端 Coding Agent 设计的一道可复现评测题：带 5 类语义 bug 的 CPU-only 推理管线、Docker 环境、黄金解法、10 条可见测试、9 条隐藏测试和防作弊判卷器。判卷器会校验可见测试哈希，改测试直接 0 分；隐藏测试用不同数据覆盖空输入、全坏输入、无标签和 batch 不变性；baseline 8 条失败，golden 1.0。</p>
+<div class="metrics">
+<div class="metric"><b>5</b><span>类语义 bug</span></div>
+<div class="metric"><b>10 / 9</b><span>可见 / 隐藏测试</span></div>
+<div class="metric"><b>1.0</b><span>golden 分数</span></div>
+</div>
+<div class="tags"><span>Python</span><span>Docker</span><span>unittest</span><span>CLI</span><span>benchmark</span><span>grader</span><span>anti-cheat</span><span>CPU-only</span></div>
+<div class="links">
+<a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+<a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer/blob/main/README.md" rel="noopener" target="_blank">设计与指标 ↗</a>
+</div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">TERMINAL BENCH · PYTORCH</span>
+<div class="diagram">
+<div class="diagram-core"><b>CPU-only PyTorch</b>推理评测题</div>
+<div class="diagram-line"></div>
+<div class="diagram-tools">
+<span>checkpoint 加载</span><span>masked pooling</span><span>eval / no_grad</span><span>partial batch</span><span>token 统计</span>
+</div>
+<div class="diagram-caption">13 可见 / 10 隐藏 · baseline 10 失败 · 7.9 KB checkpoint</div>
+</div>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>09</b> 推理工程 / PyTorch</div>
+<h3>terminal-bench-torch</h3>
+<p class="project-sub">CPU-only PyTorch 推理评测任务包 · PyTorch + Docker</p>
+<p class="project-desc">给终端 AI Agent 设计的一道 CPU-only PyTorch 推理题：加载 7.9 KB checkpoint、masked mean pooling、确定性推理、partial batch、accuracy/token 统计；13 条可见测试、10 条隐藏测试和防作弊判卷器。baseline 10 条失败/报错，golden 1.0；2 CPU / 2 GB / 无 GPU / 无网络。</p>
+<div class="metrics">
+<div class="metric"><b>13 / 10</b><span>可见 / 隐藏测试</span></div>
+<div class="metric"><b>7.9 KB</b><span>checkpoint</span></div>
+<div class="metric"><b>10 → 0</b><span>baseline 失败</span></div>
+</div>
+<div class="tags"><span>PyTorch</span><span>CPU-only</span><span>Inference</span><span>Checkpoint</span><span>Masked Pooling</span><span>Determinism</span><span>Grader</span></div>
+<div class="links">
+<a href="https://github.com/1ouxilisi/terminal-bench-torch" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+<a href="https://github.com/1ouxilisi/terminal-bench-torch/blob/main/README.md" rel="noopener" target="_blank">设计与指标 ↗</a>
+</div>
+</div>
+</article><article class="project">
+<div class="project-media contain">
+<span class="media-tag">A2 DRAWING · GENERATED</span>
+<img alt="citygrid 生成的 220kV/110kV 电网地理接线图" src="assets/citygrid-drawing.webp"/>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>10</b> 电气工程 / 软件工程</div>
+<h3>citygrid</h3>
+<p class="project-sub">城市电网规划工具 · Python</p>
+<p class="project-desc">把城网规划规范写成可执行软件：20 条规则各带条文号（单算例适用 19 条），7 项交叉校核（容载比 / 短路 / N-1 / 通道 / 电压 / 无功 / 保护），4 个真实区域跑通。输入用地面积、负荷密度和主变配置，输出站数容量、10kV 回数、合规表、投资估算、A2 图纸与四份可签字交付物（体检报告 / 阈值确认单 / 校核说明 / 未达标说明）。IEC 60909 短路模块含变压器阻抗校正 K_T：Ik″=38.08kA、ip=73.0kA。另附 20 城公开数据合规基线与规则变更检测。</p>
+<div class="metrics">
+<div class="metric"><b>337</b><span>项自动化测试</span></div>
+<div class="metric"><b>20</b><span>条规范规则</span></div>
+<div class="metric"><b>49.5×</b><span>GPU 加速比</span></div>
+</div>
+<div class="tags"><span>Python</span><span>pytest</span><span>IEC 60909</span><span>Matplotlib</span><span>GPU</span><span>CI</span></div>
+<div class="links"><a href="https://github.com/1ouxilisi/citygrid" rel="noopener" target="_blank">GitHub 仓库 ↗</a> <a href="https://github.com/1ouxilisi/citygrid/blob/main/docs/one-pager-zh.md" rel="noopener" target="_blank">一页说明 ↗</a></div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">LOCAL RUN · 1400×688</span>
+<img alt="App 隐私合规检测工具的扫描入口页面" src="assets/privacy-checker.webp"/>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>11</b> 静态分析 / 合规工具</div>
+<h3>app-privacy-checker</h3>
+<p class="project-sub">App 隐私合规静态自查 · Python</p>
+<p class="project-desc">给一个 APK 或 IPA，输出一份每条结论都能定位到证据的报告：119 条规则、7 种格式（Word / PDF / HTML / Markdown / JSON / CSV / Excel）、973 项测试。最核心的处理是把“读不到”和“不存在”分开——App Store 分发的 IPA 带 FairPlay 加密（Mach-O 头 <code>LC_ENCRYPTION_INFO</code> 的 <code>cryptid = 1</code>，<code>__TEXT</code> 段是密文），直接 strings / grep 出来全是随机字节，所以字符串类规则一律标“需解密包”并降级结论，不报“缺失”。迭代 32 个版本，另含权限声明与运行时申请的权限级对齐、SDK 清单识别、重打包检测。</p>
+<div class="metrics">
+<div class="metric"><b>973</b><span>项测试</span></div>
+<div class="metric"><b>119</b><span>条检测规则</span></div>
+<div class="metric"><b>7</b><span>种报告格式</span></div>
+</div>
+<div class="tags"><span>Python</span><span>pytest</span><span>APK</span><span>IPA</span><span>Mach-O</span><span>静态分析</span></div>
+<div class="links"><a href="https://github.com/1ouxilisi/app-privacy-checker" rel="noopener" target="_blank">GitHub 仓库 ↗</a> <a href="samples/fdroid-report.html" rel="noopener" target="_blank">看一份真实报告 ↗</a></div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">LOCAL RUN · 1440×1000</span>
+<img alt="闪电秒杀前端商品列表页面" src="assets/seckill.webp"/>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>12</b> 全栈 / 高并发</div>
+<h3>闪电秒杀</h3>
+<p class="project-sub">电商限时秒杀系统 · Vue3 + Node.js</p>
+<p class="project-desc">前后端分离的秒杀闭环：商品列表、详情、倒计时、下单、结果页和后台管理。库存扣减用原子条件更新，防重复下单用唯一索引加事务；200 个不同用户抢 10 件库存，成功 10、剩余 0、无超卖；50 个同一用户并发，成功 1、重复 49、剩余 49。MySQL 为主路径，SQLite 兜底，Redis 可选。</p>
+<div class="metrics">
+<div class="metric"><b>11</b><span>项接口验证</span></div>
+<div class="metric"><b>200</b><span>并发实测</span></div>
+<div class="metric"><b>0</b><span>超卖</span></div>
+</div>
+<div class="tags"><span>Vue3</span><span>Express</span><span>MySQL</span><span>SQLite</span><span>Redis</span><span>Element Plus</span></div>
+<div class="links"><span class="muted-link">源码可本地演示</span></div>
+</div>
+</article><article class="project">
+<div class="project-media contain">
+<span class="media-tag">REAL GPU · RTX 5060 LAPTOP</span>
+<img alt="Triton 7 算子 RTX 5060 Laptop GPU 实测加速比条形图" src="assets/triton-gpu-bench.svg"/>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>13</b> AI 算子 / Triton · 真 GPU 实测</div>
+<h3>triton-operator-portfolio</h3>
+<p class="project-sub">7 个 LLM 高频 Triton 算子 · 数值对齐 + 真 GPU 性能基准 · Python</p>
+<p class="project-desc">手写 RMSNorm、Softmax、RoPE、SwiGLU、Fused Add+RMSNorm、INT8 per-token Dequant、FlashAttention-2 前向（分块 online softmax，支持 causal / non-causal）。在 NVIDIA RTX 5060 Laptop GPU 8GB 上用 Triton 3.9 + PyTorch 2.11（CUDA 12.8）真实编译，21/21 数值对齐通过，fp32 最大绝对误差 ≤ 9.54e-7；调试并修复了 FlashAttention 的 TF32 精度漂移，改显式 IEEE 点积后误差从 1.8e-3 降到 ≤ 9.54e-7。性能对比 PyTorch eager：Fused Add+RMSNorm 最高 9.51×、RoPE 6.27×、INT8 反量化 6.24×、SwiGLU 5.46×、Softmax 5.00×、FlashAttention-2 1.77×（22.1 TFLOPS），有效带宽 251.9–268.6 GB/s；RMSNorm 8192×4096 的 0.86× 也如实保留。全部原始 JSON、复跑脚本与 4 页作品集 PDF 在仓库。</p>
+<div class="metrics">
+<div class="metric"><b>21/21</b><span>真 GPU 数值对齐</span></div>
+<div class="metric"><b>9.51×</b><span>最高加速比</span></div>
+<div class="metric"><b>268.6 GB/s</b><span>峰值有效带宽</span></div>
+</div>
+<div class="tags"><span>Triton</span><span>CUDA</span><span>PyTorch</span><span>FlashAttention</span><span>RoPE</span><span>INT8 反量化</span><span>GPU 基准</span></div>
+<div class="links">
+<a href="https://github.com/1ouxilisi/triton-operator-portfolio" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+<a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/docs/张鸿鑫_算子作品集_Triton_7算子_GPU实测_2026-12.pdf" rel="noopener" target="_blank">4 页作品集 PDF ↗</a>
+<a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/gpu_bench.json" rel="noopener" target="_blank">GPU 原始数据 ↗</a>
+<a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/correctness.json" rel="noopener" target="_blank">数值对齐结果 ↗</a>
+</div>
+</div>
+</article><article class="project">
+<div class="project-media contain">
+<span class="media-tag">TWO TRACKS · REAL WEIGHTS · CPU</span>
+<img alt="电力线路走廊外部隐患批处理巡检看板截图" src="assets/powerline-dashboard.webp"/>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>14</b> 电力巡检 / 视觉检测 · 公开数据实测</div>
+<h3>powerline-inspection</h3>
+<p class="project-sub">电力线路无人机巡检 · 走廊外部隐患 + CPLID 绝缘子缺陷 · YOLO11n</p>
+<p class="project-desc">两条线分开验证、指标不混用。轨道 A 复用航拍检测器检测进入走廊的车辆/行人/非机动车，按权重 × 置信度 × 邻近度给出 critical/warn/info；支持单图、走廊 manifest 批处理（含分辨率/模糊/曝光质量提示）、CSV/JSON/HTML 看板、多帧时序（IoU/中心距 track）、可选 GSD 米制缓冲（无 GSD 输出 null）。轨道 B 在公开 CPLID 数据集（600 正常 + 248 缺陷，678/170 分层）上微调 YOLO11n（640、CPU 4 核 6 轮约 14 分钟），验证集 mAP50 0.961、mAP50-95 0.709；运行点扫描推荐 conf=0.35：50 张缺陷图检出 48 张，defect 框 P 0.98 / R 0.96，全验证集 1 个 FP；同样支持目录批量巡检，完整 170 张验证集批量核对 48/50 缺陷图、120 张正常图 0 误报；两轨汇总为在线复核单（本地标记/导出 JSON）；另含本地 HTTP 服务（绝缘子/走廊双轨上传页 + 单图/ZIP 批量/共享复核台账；无鉴权）；轨道 B 静态 640 ONNX（10.1 MB），主机 CPU 59.5 ms/张（4 线程）；导出后全验证集 mAP50 0.962 / mAP50-95 0.706（PyTorch 0.961 / 0.709）；ONNX 批量巡检缺陷运行点也与 PyTorch 完全一致（48/50、0/120、49 框 = 48 TP + 1 FP）。这是主机 CPU 而非边缘设备实测；960 输入反而增误报已记录；基线剩 3 个失败样例（036/055 漏检、018 多框）；2×2 切片融合实验同验证集 50/50、0 FP，但 overlap 敏感、无独立测试集，仅作实验分支。边界：VisDrone 仅走廊代理，CPLID 缺陷含合成图像，权重与完整数据不入库，仅留 8 张演示标注图，按脚本复现。</p>
+<div class="metrics">
+<div class="metric"><b>0.961</b><span>CPLID mAP50</span></div>
+<div class="metric"><b>48/50</b><span>缺陷图召回</span></div>
+<div class="metric"><b>100</b><span>项测试</span></div>
+</div>
+<div class="tags"><span>YOLO11n</span><span>Ultralytics</span><span>OpenCV</span><span>CPLID</span><span>VisDrone</span><span>批量巡检</span><span>CPU 微调</span></div>
+<div class="links">
+<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/powerline-inspection-one-pager.pdf" rel="noopener" target="_blank">一页纸简介 PDF ↗</a>
+<a href="https://1ouxilisi.github.io/powerline/sequence/" rel="noopener" target="_blank">多帧时序看板 ↗</a>
+<a href="https://1ouxilisi.github.io/powerline/" rel="noopener" target="_blank">在线复核看板 ↗</a>
+<a href="https://1ouxilisi.github.io/powerline/failures/" rel="noopener" target="_blank">已知失败样例 ↗</a>
+<a href="https://github.com/1ouxilisi/powerline-inspection" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/CPLID_FINETUNE.md" rel="noopener" target="_blank">CPLID 微调记录 ↗</a>
+<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_sweep.json" rel="noopener" target="_blank">运行点扫描数据 ↗</a>
+<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_val_batch.json" rel="noopener" target="_blank">验证集批量核对 ↗</a>
+<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_bench.json" rel="noopener" target="_blank">ONNX 主机 CPU 基准 ↗</a>
+<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val.json" rel="noopener" target="_blank">ONNX 全验证集精度 ↗</a>
+<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val_batch.json" rel="noopener" target="_blank">ONNX 批量运行点核对 ↗</a>  ·  <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_ensemble_val.json" rel="noopener" target="_blank">切片融合实验与敏感性 ↗</a>
+<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/README.md" rel="noopener" target="_blank">README ↗</a>  ·  <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/API_SERVICE.md" rel="noopener" target="_blank">本地 HTTP 服务文档 ↗</a>
+</div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">STORYBOARD · 12 SHOTS</span>
+<img alt="分镜工作台生成的 12 个镜头分镜表" src="assets/storyboard.webp"/>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>15</b> AI 创作 / 工具产品</div>
+<h3>storyboard-toolkit + comfyui-storyboard</h3>
+<p class="project-sub">小说 / 剧本一键转分镜 · 单文件 HTML + ComfyUI 节点</p>
+<p class="project-desc">把小说或剧本拆成可拍的镜头表：场次、景别、运镜、时长、画面描述、中文提示词和台词。单文件 HTML 离线运行，localStorage 存草稿，导出 CSV；另有 ComfyUI 自定义节点 StoryboardSplitter / StoryboardToCSV，纯 Python 标准库、无 torch 依赖，可在 ComfyUI Manager 搜到。Lite 免费、完整版 ¥29 买断。</p>
+<div class="metrics">
+<div class="metric"><b>2</b><span>个开源仓库</span></div>
+<div class="metric"><b>4</b><span>套风格模板</span></div>
+<div class="metric"><b>12</b><span>镜头示例</span></div>
+</div>
+<div class="tags"><span>单文件 HTML</span><span>ComfyUI</span><span>Python</span><span>CSV</span><span>本地优先</span></div>
+<div class="links">
+<a href="https://github.com/1ouxilisi/storyboard-toolkit" rel="noopener" target="_blank">storyboard-toolkit ↗</a>
+<a href="https://github.com/1ouxilisi/comfyui-storyboard" rel="noopener" target="_blank">comfyui-storyboard ↗</a>
+</div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">PRODUCT · v5.2</span>
+<img alt="翡翠 AI 话术工作台生成结果与合规自检" src="assets/jade.webp"/>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>16</b> 产品化 / AI 工作流</div>
+<h3>翡翠 AI 话术工作台</h3>
+<p class="project-sub">直播话术生成 + 合规审查 · 单文件 Web 应用</p>
+<p class="project-desc">面向翡翠直播商家的 AI 话术工具：按品类、种水、底色、工艺、瑕疵、售价生成整场话术，同时做 8 类合规审查（绝对化用语、虚假宣传、价格对比、虚假稀缺、逼单、场外引导、虚构人设、迷信功效），红黄标提示。接魔搭 Qwen3，没配 Key 也能用本地模板；带商家管理、数字证书、供应链看板、激活码与设备绑定、备份导出。配套销售页、报价单、30 条话术手册、部署教程和客户交付包。</p>
+<div class="metrics">
+<div class="metric"><b>8</b><span>类合规审查</span></div>
+<div class="metric"><b>Qwen3</b><span>模型接入</span></div>
+<div class="metric"><b>v5.2</b><span>已产品化</span></div>
+</div>
+<div class="tags"><span>单文件 HTML</span><span>Qwen3</span><span>localStorage</span><span>激活码</span><span>销售页</span><span>客户交付包</span></div>
+<div class="links"><span class="muted-link">可提供本地演示与客户交付包</span></div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">PRODUCT SITE · v1.5</span>
+<img alt="修机宝手机维修店管理系统产品官网" src="assets/xiujibao.webp"/>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>17</b> 桌面端 / 行业 SaaS</div>
+<h3>修机宝</h3>
+<p class="project-sub">手机维修店一站式管理系统 · Electron</p>
+<p class="project-desc">把维修店的一天搬进软件：工作台、工单管理（核心）、预约、客户、会员充值积分、库存。工单支持快速开单、技师分配、状态流转、取机验证和自动保修；桌面端带激活码授权，配套产品官网、v1.5 使用说明书、激活码生成器和桌面版安装包。从 v1.1 迭代到 v1.5，功能与文案都按门店实际流程改过。</p>
+<div class="metrics">
+<div class="metric"><b>7</b><span>大核心模块</span></div>
+<div class="metric"><b>Electron</b><span>桌面端</span></div>
+<div class="metric"><b>v1.5</b><span>当前版本</span></div>
+</div>
+<div class="tags"><span>Electron</span><span>JavaScript</span><span>桌面端</span><span>激活码</span><span>产品官网</span><span>使用手册</span></div>
+<div class="links"><span class="muted-link">可提供安装包与功能演示</span></div>
+</div>
+</article></section>
+<section class="section also">
+<div class="section-head">
+<div>
+<div class="section-label">03 / Also</div>
+<h2>数据与内容侧</h2>
+</div>
+<p>同样是能打开、能操作的东西，作为主项目的补充。</p>
+</div>
+<div class="also-grid">
+<div class="also-card">
+<img alt="翡翠供应链管理看板" src="assets/jade-dashboard.webp"/>
+<div class="also-body">
+<h3>翡翠供应链管理看板</h3>
+<p>24 家商户的 CRM 看板：评级、粉丝量、品类、跟进状态、付费状态；支持 Excel 导入、备份、恢复和本地存储。配合《瑞丽翡翠供应链数据库.xlsx》使用，是直播商家线索管理的最小可用系统。</p>
+</div>
+</div>
+<div class="also-list">
+<div class="also-item">
+<h4>瑞丽翡翠供应链数据库</h4>
+<p>xlsx 数据底表：商户、账号、品类、粉丝量、联系方式与跟进记录，可直接导入看板。</p>
+</div>
+<div class="also-item">
+<h4>AI 漫剧《深夜外卖员守则》制作包</h4>
+<p>从题材、分集大纲到分镜描述和成片素材清单的完整制作文档，用于验证 AI 内容生产流程。</p>
+</div>
+<div class="also-item">
+<h4>电气投标方案生成 · v3</h4>
+<p>把电气投标文件的结构、技术响应和报价逻辑固化成模板与生成流程，输出可改的初版方案。</p>
+</div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="section-head">
+<div>
+<div class="section-label">04 / Capabilities</div>
+<h2>能接什么</h2>
+</div>
+<p>按项目拆模块，按里程碑交付；不做预训练，不做大集群运维。</p>
+</div>
+<div class="cap-grid">
+<div class="cap">
+<div class="num">A</div>
+<h3>AI 应用 / Agent</h3>
+<p>RAG 知识库、MCP 工具封装、Prompt / 评测、Qwen / Llama 接入、LoRA 微调、vLLM 部署。</p>
+</div>
+<div class="cap">
+<div class="num">B</div>
+<h3>全栈 / 桌面</h3>
+<p>Vue3、Node / Express、MySQL / SQLite、Redis、Electron、单文件 HTML、管理后台与导出。</p>
+</div>
+<div class="cap">
+<div class="num">C</div>
+<h3>电气 / 能源</h3>
+<p>城网规划、IEC 60909 短路、容载比 / N-1 校核、A2 图纸、投资估算、技术方案与投标文件。</p>
+</div>
+<div class="cap">
+<div class="num">D</div>
+<h3>产品化 / 交付</h3>
+<p>需求拆解、定价与销售页、激活码授权、使用手册、客户交付包、部署教程与验收记录。</p>
+</div>
+</div>
+</section>
+<section class="section skills" id="skills">
+<div class="section-head">
+<div>
+<div class="section-label">05 / Skills</div>
+<h2>技能 × 证据</h2>
+</div>
+<p>每条能力都对得上一个仓库和一组数字；没有证据的不写。</p>
+</div>
+<div class="skill-grid">
+<div class="skill"><div class="num">01 / RETRIEVAL</div><h3>RAG 检索</h3><p>BM25 + bge-small-zh / bge-m3 + RRF 混合检索、Qdrant、两级拒答、引用支持检查</p><div class="ev">spruce-rag-qa · Recall@5 46/46 · MRR 0.989</div></div>
+<div class="skill"><div class="num">02 / AGENT</div><h3>Agent 编排</h3><p>LangGraph 多工具、Human-in-the-loop 审批门、SQLite 断点续跑、只读 SQL</p><div class="ev">taskpilot-langgraph-agent · 30/30 · 漏放 0/6</div></div>
+<div class="skill"><div class="num">03 / MCP</div><h3>MCP 工具封装</h3><p>MCP server + REST 双端、工具 schema 设计、确定性规则零 token 成本</p><div class="ev">livestream-compliance-guard · ev-diagnosis-mcp</div></div>
+<div class="skill"><div class="num">04 / EVALUATION</div><h3>LLM 评测</h3><p>rubric、双 judge、CI 门禁、对抗集、Recall@K / MRR / bootstrap 置信区间</p><div class="ev">eval-kit · llm-security-bench · rag-retrieval-benchmark-demo</div></div>
+<div class="skill"><div class="num">05 / SECURITY</div><h3>AI 安全</h3><p>Prompt Injection / OWASP LLM Top 10、APK / IPA 静态分析（119 规则）、Web / 云 / 链安全</p><div class="ev">llm-security-bench · rag-agent-redteam-lab · claude-code-read-lab · app-privacy-checker</div></div>
+<div class="skill"><div class="num">06 / FINE-TUNING</div><h3>微调 / 本地推理</h3><p>QLoRA 微调、Ollama、ONNX、vLLM 部署</p><div class="ev">local-llm-case-studies · F1 0.079 → 0.660</div></div>
+<div class="skill"><div class="num">07 / VISION</div><h3>多模态 / 视觉</h3><p>Qwen3-VL 图文问答、OpenCV 抽帧、YOLO11n 目标检测、ONNX</p><div class="ev">framepilot-vision-agent · powerline-inspection · mAP50 0.961</div></div>
+<div class="skill"><div class="num">08 / FULL-STACK</div><h3>全栈落地</h3><p>FastAPI、React、Vue3、Node / Express、TypeScript、MySQL / SQLite / Redis、Streamlit、Gradio、Electron</p><div class="ev">knowledge-desk · rag-demo-api · demo-portfolio · CMMS_Import_Audit_Case</div></div>
+<div class="skill"><div class="num">09 / ENGINEERING</div><h3>工程化</h3><p>pytest（327 / 337 / 973 项）、Docker、GitHub Actions CI、dbt / Dagster</p><div class="ev">livestream-compliance-guard · citygrid · app-privacy-checker</div></div>
+<div class="skill"><div class="num">10 / KERNELS &amp; IC</div><h3>GPU 算子 / 数字 IC</h3><p>Triton、CUDA、PyTorch、OpenLane / OpenROAD、Verilog</p><div class="ev">triton-operator-portfolio · 21/21 · 9.51× · digital-backend-portfolio</div></div>
+<div class="skill"><div class="num">11 / SIMULATION</div><h3>仿真 / 工业</h3><p>MuJoCo、PLC × SCARA（10 ms 扫描）、IEC 60909 短路、配电网规划</p><div class="ev">plc-robot-cell · auto-repair-mujoco · citygrid</div></div>
+</div>
+</section>
+<section class="section how">
+<div class="section-head">
+<div>
+<div class="section-label">06 / How I Work</div>
+<h2>交付口径</h2>
+</div>
+<p>先把验收标准说清楚，再开始写；不用“差不多”结项。</p>
+</div>
+<div class="principles">
+<div class="principle">
+<b>01</b>
+<h3>先定边界</h3>
+<p>哪些做、哪些不做、什么算通过，开工前写进文档。能力边界不藏，避免过度承诺。</p>
+</div>
+<div class="principle">
+<b>02</b>
+<h3>三样交付</h3>
+<p>可运行源码、部署与运维说明、跑通记录。测试、日志、截图和样例产物都留在项目里。</p>
+</div>
+<div class="principle">
+<b>03</b>
+<h3>按里程碑</h3>
+<p>远程协作，按阶段验收和结算；沟通与收款留在平台内，不做私下转账。</p>
+</div>
+</div>
+</section>
+<section class="closing">
+<div>
+<div class="section-label">07 / Contact</div>
+<h2>如果你在找一个人，把规则、模型和交付接起来。</h2>
+<p>可远程参与 AI 应用 / Agent、全栈与桌面、电气能源、技术产品类项目。先聊验收标准，再决定是否开始。</p>
+</div>
+<div class="closing-links">
+<div><a href="https://github.com/1ouxilisi" rel="noopener" target="_blank">github.com/1ouxilisi</a></div>
+<div>1401360873@qq.com</div>
+<div><a href="services.html">服务与报价</a> · <a href="rag-eval-audit.html">RAG 交付验收与回归评测</a></div>
+<div>云南 · 德宏</div>
+</div>
+</section>
+<footer>
+<span>张鸿鑫 · 欧西 / AI 应用与工程交付作品集</span>
+<span>2026.12 · github.com/1ouxilisi</span>
+</footer>
+</div>
 <script>
 // 用 demo 自己的 /stats 证明它是活的：地址变了 publish-url 会改 data-api，这里只读它，不写死。
 // 「在线试用」的 href 指向固定跳转页 /go/rag/（PDF 里印的也是它），隧道换地址不会失效。

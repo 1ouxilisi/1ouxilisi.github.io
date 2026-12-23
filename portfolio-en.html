@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Hongxin Zhang — LLM Application Engineer</title>
 <style>
   :root{
@@ -96,419 +97,374 @@
     .case{padding:24px 20px}
   }
 </style>
-<meta property="og:type" content="website">
-<meta property="og:title" content="Hongxin Zhang — AI application engineering">
-<meta property="og:description" content="Projects with evidence: every number re-derives from logs and verification files. Remote, UTC+8.">
-<meta property="og:url" content="https://1ouxilisi.github.io/portfolio-en.html">
-<meta property="og:image" content="https://1ouxilisi.github.io/assets/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta content="website" property="og:type"/>
+<meta content="Hongxin Zhang — AI application engineering" property="og:title"/>
+<meta content="Projects with evidence: every number re-derives from logs and verification files. Remote, UTC+8." property="og:description"/>
+<meta content="https://1ouxilisi.github.io/portfolio-en.html" property="og:url"/>
+<meta content="https://1ouxilisi.github.io/assets/og-cover.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
 </head>
 <body>
-
 <nav><div class="wrap">
-  <span class="brand">Hongxin Zhang</span>
-  <span class="links">
-    <a href="#kernels">Kernels</a>
-    <a href="#work">Work</a>
-    <a href="#llm">LLM builds</a>
-    <a href="#eval">Tasks</a>
-    <a href="#code">Code</a>
-    <a href="#packages">Packages</a>
-    <a href="#data">Data</a>
-    <a href="#limits">Limits</a>
-    <a href="#how">How I work</a>
-    <a href="#contact">Contact</a>
-  </span>
+<span class="brand">Hongxin Zhang</span>
+<span class="links"><a href="#llm">LLM builds</a><a href="#work">Work</a><a href="#kernels">Kernels</a><a href="#eval">Tasks</a><a href="#code">Code</a><a href="#packages">Packages</a><a href="#data">Data</a><a href="#limits">Limits</a><a href="#how">How I work</a><a href="#contact">Contact</a></span>
 </div></nav>
-
 <header class="wrap">
-  <p class="kicker">LLM Application Engineer</p>
-  <h1>Retrieval that cites.<br>Extraction that admits it's wrong.</h1>
-  <p class="lede">Six years building language-model systems for internal documents — grounded question
-  answering, structured extraction, and the evaluation that tells you whether either one works.</p>
-  <p class="meta">
-    <span><i class="dot"></i>Available for remote contract work</span>
-    <span>Ruili, China · UTC+8 · 4h overlap with Europe</span>
-    <span>Python · PyTorch · PEFT · FastAPI</span>
-    <span><a href="resume-en.pdf">Résumé (PDF)</a></span>
-    <span><a href="case-studies-en.pdf">4 case studies (PDF)</a></span>
-  </p>
+<p class="kicker">LLM Application Engineer</p>
+<h1>Retrieval that cites.<br/>Extraction that admits it's wrong.</h1>
+<p class="lede">Six years of engineering practice, now focused on LLM systems for internal documents — grounded question answering, structured extraction, and the evaluation that tells you whether either one works.</p>
+<p class="meta">
+<span><i class="dot"></i>Available for remote contract work</span>
+<span>Ruili, China · UTC+8 · 4h overlap with Europe</span>
+<span>Python · PyTorch · PEFT · FastAPI</span>
+<span><a href="resume-en.pdf">Résumé (PDF)</a></span>
+<span><a href="case-studies-en.pdf">4 case studies (PDF)</a></span>
+</p>
 </header>
-
 <div class="wrap">
-  <div class="stats">
-    <div class="stat"><b>0.39 s</b><span>per question, on a laptop GPU — no API calls</span></div>
-    <div class="stat"><b>88%</b><span>of unanswerable questions correctly refused</span></div>
-    <div class="stat"><b>0 → 60.3%</b><span>exact five-field match after fine-tuning + a rule guard</span></div>
-  </div>
+<div class="stats">
+<div class="stat"><b>0.39 s</b><span>per question, on a laptop GPU — no API calls</span></div>
+<div class="stat"><b>88%</b><span>of unanswerable questions correctly refused</span></div>
+<div class="stat"><b>0 → 60.3%</b><span>exact five-field match after fine-tuning + a rule guard</span></div>
 </div>
-
-<section id="kernels"><div class="wrap">
-  <h2>GPU kernels, measured on real hardware</h2>
-  <p class="sub">New in Dec 2026: seven hand-written Triton kernels for LLM hot paths, benchmarked on an NVIDIA GeForce RTX 5060 Laptop GPU — with the one regression left in.</p>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>triton-operator-portfolio — 7 LLM kernels in Triton, with GPU benchmarks</h3>
-      <span class="tag">Triton · CUDA · PyTorch</span>
-    </div>
-    <p>Hand-written RMSNorm, Softmax, RoPE, SwiGLU, fused Add+RMSNorm, INT8 per-token dequantization and FlashAttention-2 forward in Triton. Each kernel is checked against PyTorch on GPU; FlashAttention uses IEEE fp32 dot precision to eliminate a TF32 drift. Raw JSON results, correctness outputs, rerun scripts and a 4-page PDF portfolio live in the repository.</p>
-    <div class="nums">
-      <div><b>21/21</b><span>GPU numerical checks</span></div>
-      <div><b>9.51×</b><span>best speedup vs PyTorch eager</span></div>
-      <div><b>22.1 TFLOPS</b><span>FlashAttention-2 forward</span></div>
-      <div><b>268.6 GB/s</b><span>peak effective bandwidth</span></div>
-    </div>
-    <p class="small">Setup: RTX 5060 Laptop GPU 8 GB, Triton 3.9.0, PyTorch 2.11.0+cu128 (CUDA 12.8), Python 3.13, Windows. Max absolute error ≤ 9.54e-7 across 21 CUDA tests. Speedups: fused Add+RMSNorm 9.51× / 7.91×, RoPE 6.27×, INT8 dequant 6.24×, SwiGLU 5.46×, Softmax 5.00× / 4.06×, FlashAttention-2 1.77×. Honest regression: RMSNorm at 8192×4096 runs at 0.86×. Repository: <a href="https://github.com/1ouxilisi/triton-operator-portfolio">github.com/1ouxilisi/triton-operator-portfolio</a> · <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/docs/张鸿鑫_算子作品集_Triton_7算子_GPU实测_2026-12.pdf">4-page portfolio (PDF)</a> · <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/gpu_bench.json">gpu_bench.json</a> · <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/correctness.json">correctness.json</a></p>
-  </article>
-</div></section>
-
-<section id="powerline"><div class="wrap">
-  <h2>Power-line inspection, with the boundary kept visible</h2>
-  <p class="sub">Two separate tracks: a corridor-hazard proxy built on VisDrone, and a real insulator-defect detector fine-tuned on CPLID. The numbers are never mixed.</p>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>powerline-inspection — YOLO11n corridor hazards + CPLID insulator defects</h3>
-      <span class="tag">YOLO11n · OpenCV · Ultralytics</span>
-    </div>
-    <p>Track A detects vehicles, pedestrians and bicycles entering a normalized corridor polygon and ranks them into critical / warn / info, with batch manifests, CSV/JSON/HTML dashboards, multi-frame temporal aggregation (IoU/centre-distance track association) and optional GSD-to-meter buffers. Track B fine-tunes YOLO11n on CPLID (600 normal + 248 defective images, 678/170 split; 6 epochs on 4 vCPU in ~14 min): val mAP50 0.961, mAP50-95 0.709. An operating-point sweep recommends conf=0.35: 48/50 defect images found, defect-box precision 0.98 / recall 0.96, one extra box across the full validation set; 960 input increased false positives and was not adopted. Track B also runs directory batch inspection with CSV/JSON/HTML dashboards; a full 170-image validation batch marks 48/50 defect images and 0/120 normal images. A deterministic image-quality precheck (resolution, Laplacian blur, exposure; advisory only) runs before both batch inspectors and is recorded per image. Track A also has a leakage-audited VisDrone val evaluation (548 images split by filename into 300 old-training overlap, 100 old validation and 148 clean holdout; clean-holdout mAP50 0.268 PyTorch / 0.273 ONNX and synthetic-corridor event F1 0.503 / 0.505 — a proxy protocol, not field performance, with an online report at /powerline/eval/). A small local HTTP service (stdlib ThreadingHTTPServer) adds an upload page, /health, POST /api/inspect for single-image JSON + annotated JPEG, and POST /api/inspect_batch for in-memory ZIP batches (jpg/png/bmp/webp, up to 50 images / 32 MB zip / 128 MB uncompressed, per-image failures do not abort the batch, optional annotated ZIP), plus a shared single-process review ledger (GET /api/reviews, POST /api/reviews/{id}/status, GET /api/reviews/export with optional atomic JSON persistence via --review-log). A dual-track entry point (serve_inspection.py) adds a corridor upload page (GET /corridor) and POST /api/corridor/inspect (JSON + Base64, normalized or GSD buffer) using the same ledger; it is a local demo interface with no auth/HTTPS/queue/multi-user workflow and host-CPU-only timing, not a production deployment. A live unified review report merges both tracks into one prioritized queue, with browser-local review status (pending / verified / flagged), filters and JSON export. Track B is also exported to ONNX (10.1 MB; 59.5 ms per image on 4 host CPU threads, 80.8 ms single-thread; host CPU only, not an edge device). Re-evaluating the ONNX model on the same 170-image validation split gives mAP50 0.9616 / mAP50-95 0.7061 (PyTorch: 0.9610 / 0.7088; defect mAP50 0.9791), so export preserved accuracy. Running the ONNX model through the directory batch inspector at conf=0.35 also matches PyTorch on the defect operating point: 48/50 defect images, 0/120 normal images flagged, 49 defect boxes = 48 TP + 1 FP (018 gets one extra box); only the insulator-string count differs by one (289 vs 288). The three remaining baseline failures on the validation split are published as a failure gallery (036 and 055 missed; 018 gets one extra box), with cyan GT boxes overlaid on the model output and reachable from the review dashboard. An experimental 2x2 overlapping-tile fusion branch reaches 50/50 defect images and 0 FP on the same validation split at overlap 0.30, but a 0.20-0.40 overlap sweep flips 036/055 and no independent test set exists, so it stays an experiment and does not replace the baseline. 77 unit tests.</p>
-    <div class="nums">
-      <div><b>0.961</b><span>CPLID mAP50</span></div>
-      <div><b>48/50</b><span>defect-image recall @ 0.35</span></div>
-      <div><b>100</b><span>unit tests</span></div>
-    </div>
-    <p class="small">Limits: VisDrone is a proxy for corridor hazards, not power-equipment defects; CPLID includes synthetic defect composites and only 170 validation images. Weights and the full dataset are not committed; eight demo annotations are included (five batch demos + three failure cases). <a href="https://1ouxilisi.github.io/powerline/">live review dashboard</a> · <a href="https://1ouxilisi.github.io/powerline/eval/">corridor-val leakage audit</a> · <a href="https://1ouxilisi.github.io/powerline/sequence/">multi-frame timeline</a> · <a href="https://1ouxilisi.github.io/powerline/failures/">known failure gallery</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/powerline-inspection-one-pager.pdf">one-page brief (PDF)</a> · Repository: <a href="https://github.com/1ouxilisi/powerline-inspection">github.com/1ouxilisi/powerline-inspection</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/CPLID_FINETUNE.md">CPLID fine-tuning note</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_sweep.json">sweep JSON</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_val_batch.json">validation batch check</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_bench.json">ONNX host-CPU benchmark JSON</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val.json">ONNX validation metrics JSON</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val_batch.json">ONNX batch operating-point check JSON</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_ensemble_val.json">tiled-ensemble experiment and overlap sensitivity JSON</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/API_SERVICE.md">local HTTP service note</a></p>
-  </article>
-</div></section>
-
-<section id="work"><div class="wrap">
-  <h2>Two systems, both measured on public data</h2>
-  <p class="sub">Not demos on toy text. Real questions and real complaints, with held-out sets and the failure cases left in.</p>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>Grounded QA with citation checking</h3>
-      <span class="tag">RAG · CMRC2018</span>
-    </div>
-    <p>Enterprise question answering fails in one specific way: it answers when it shouldn't. This build
+</div>
+<section id="llm"><div class="wrap">
+<h2>Four runnable LLM application builds</h2>
+<p class="sub">New in Dec 2026: small end-to-end applications, each with real-model evaluation, pytest, a Streamlit UI, passing GitHub Actions CI, and the failure modes left in the README. All four are compiled into one PDF: <a href="case-studies-en.pdf">4 case studies (PDF)</a>.</p>
+<article class="case">
+<div class="case-head">
+<h3>spruce-rag-qa — document answers with citations and refusal</h3>
+<span class="tag">RAG · Python · FastAPI</span>
+</div>
+<p>Ask questions over a folder of documents and get answers with numbered source citations — or a refusal when the corpus does not contain the answer. Hybrid retrieval fuses BM25 and bge-small-zh vectors; a similarity threshold screens off-topic questions before the LLM is called.</p>
+<div class="nums">
+<div><b>46/46</b><span>Recall@5 (60q)</span></div>
+<div><b>0.989</b><span>MRR@5 (hybrid RRF)</span></div>
+<div><b>25/25</b><span>answer accuracy</span></div>
+<div><b>5/5</b><span>refusals correct</span></div>
+</div>
+<p class="small">Eval set expanded to 60 questions (46 answerable / 14 unanswerable): hybrid RRF Recall@5 46/46, MRR@5 0.989; retrieval ablation BM25-only 0.973, dense-only 0.964 (MRR@5). Recorded real-LLM run on the 30-question set: 25/25 answers and 5/5 refusals; 13 pytest. Repository: <a href="https://github.com/1ouxilisi/spruce-rag-qa">github.com/1ouxilisi/spruce-rag-qa</a> · <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/CASE_STUDY.md">case study</a></p>
+</article>
+<article class="case">
+<div class="case-head">
+<h3>taskpilot-langgraph-agent — LangGraph agent with a human approval gate</h3>
+<span class="tag">LangGraph · SQLite · FastAPI</span>
+</div>
+<p>A one-line task agent that combines document search, read-only SQL and email. Read tools run directly; the write tool (<code>send_email</code>) pauses the graph with <code>interrupt()</code> until a human approves, and a rejection is written back as a tool result. SQLite checkpoints keep a pending approval alive across process restarts.</p>
+<div class="nums">
+<div><b>30/30</b><span>tasks passed</span></div>
+<div><b>30/30</b><span>approval gate</span></div>
+<div><b>6/6</b><span>unapproved writes without gate</span></div>
+<div><b>20</b><span>pytest</span></div>
+</div>
+<p class="small">Eval set expanded to 30 tasks (24 read-only / 6 approval): offline 30/30. Safety-gate ablation — no gate executes 6/6 writes unapproved; gate + reject executes 0/6 writes; gate + approve 30/30. Recorded real-LLM run: 10/10 tasks on the original 10. Repository: <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent">github.com/1ouxilisi/taskpilot-langgraph-agent</a> · <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/CASE_STUDY.md">case study</a></p>
+</article>
+<article class="case">
+<div class="case-head">
+<h3>leadflow-ai-automation — inbound email → validated lead → CRM</h3>
+<span class="tag">Python · FastAPI · SQLite</span>
+</div>
+<p>Inbound lead emails are extracted into validated JSON (company, contact, budget, need, confidence). High-confidence leads sync automatically, low-confidence ones go to a human review queue, and empty or failed extractions land in a dead-letter queue with replay. Processing is idempotent by <code>message_id</code>, so duplicates never create a second lead.</p>
+<div class="nums">
+<div><b>30/30</b><span>routing accuracy</span></div>
+<div><b>100%</b><span>auto precision</span></div>
+<div><b>PASS</b><span>idempotency / replay</span></div>
+<div><b>22</b><span>pytest</span></div>
+</div>
+<p class="small">Eval set expanded to 30 emails (15 auto / 10 review / 5 dead-letter): offline 30/30. Router ablation — keyword baseline 83% (78% auto precision), always-auto 67%, shipped 100%; threshold sweep 0.50 → 87%, 0.70 → 100%, 0.85 → 83%. Recorded real-LLM run: 10/10 on the original 10 emails; 22 pytest. Repository: <a href="https://github.com/1ouxilisi/leadflow-ai-automation">github.com/1ouxilisi/leadflow-ai-automation</a> · <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/CASE_STUDY.md">case study</a></p>
+</article>
+<article class="case">
+<div class="case-head">
+<h3>framepilot-vision-agent — grounded image chat and video frame-stream agent</h3>
+<span class="tag">Qwen3-VL · OpenCV · FastAPI · Streamlit</span>
+</div>
+<p>An uploaded MP4 is decoded by OpenCV and sampled at a fixed interval; each frame is turned into structured observations (visible text, products, price, promotions, risks), stored in a SQLite timeline, and answered with timestamp citations. If the record does not contain the answer, it refuses instead of guessing. The repo also ships a Dify DSL workflow locally verified on Dify 1.16.1 + Ollama qwen3-vl:4b (2/2 checks) and a Coze (扣子) node-by-node blueprint for the image-chat use case.</p>
+<div class="nums">
+<div><b>5/5</b><span>image QA</span></div>
+<div><b>4/4</b><span>stream QA</span></div>
+<div><b>8/10</b><span>OCR baseline</span></div>
+<div><b>12</b><span>pytest</span></div>
+</div>
+<p class="small">Eval set expanded to 10 image cases + 8 stream questions. Recorded real-VLM run (Qwen3-VL-8B, 5 cards + 3 MP4 frames): 5/5 image QA, 4/4 stream QA; tesseract OCR + regex baseline 8/10 on the 10 images; 12 pytest. Repository: <a href="https://github.com/1ouxilisi/framepilot-vision-agent">github.com/1ouxilisi/framepilot-vision-agent</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/README.en.md">English README</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/CASE_STUDY.md">case study</a></p>
+</article>
+</div></section><section id="work"><div class="wrap">
+<h2>Two systems, both measured on public data</h2>
+<p class="sub">Not demos on toy text. Real questions and real complaints, with held-out sets and the failure cases left in.</p>
+<article class="case">
+<div class="case-head">
+<h3>Grounded QA with citation checking</h3>
+<span class="tag">RAG · CMRC2018</span>
+</div>
+<p>Enterprise question answering fails in one specific way: it answers when it shouldn't. This build
     treats refusal as the primary metric. 593 real Wikipedia paragraphs are indexed; 255 more are
     deliberately held out, so 50 test questions have no answer anywhere in the corpus.</p>
-    <ul>
-      <li>Hybrid retrieval: BM25 over character unigrams and bigrams, plus bge-small-zh embeddings, fused 0.45 / 0.55, top-3.</li>
-      <li>A score gate refuses <em>before</em> the model is called — cheap, and it never hallucinates.</li>
-      <li>Answers are extractive spans; every citation is verified against the chunk it points at.</li>
-    </ul>
-    <div class="nums">
-      <div><b>100%</b><span>recall@3</span></div>
-      <div><b>78%</b><span>answer accuracy</span></div>
-      <div><b>79.3%</b><span>citation correct</span></div>
-      <div><b>1.3%</b><span>false refusals</span></div>
-    </div>
-    <figure><img src="assets/en-case1-tickets.webp" alt="QA benchmark scores: recall, answer accuracy, citation accuracy, refusal rate"><figcaption>150 answerable and 50 out-of-scope questions, held-out split.</figcaption></figure>
-    <p><strong>What it doesn't do:</strong> 12% of out-of-scope questions still get answered — general
+<ul>
+<li>Hybrid retrieval: BM25 over character unigrams and bigrams, plus bge-small-zh embeddings, fused 0.45 / 0.55, top-3.</li>
+<li>A score gate refuses <em>before</em> the model is called — cheap, and it never hallucinates.</li>
+<li>Answers are extractive spans; every citation is verified against the chunk it points at.</li>
+</ul>
+<div class="nums">
+<div><b>100%</b><span>recall@3</span></div>
+<div><b>78%</b><span>answer accuracy</span></div>
+<div><b>79.3%</b><span>citation correct</span></div>
+<div><b>1.3%</b><span>false refusals</span></div>
+</div>
+<figure><img alt="QA benchmark scores: recall, answer accuracy, citation accuracy, refusal rate" src="assets/en-case1-tickets.webp"/><figcaption>150 answerable and 50 out-of-scope questions, held-out split.</figcaption></figure>
+<p><strong>What it doesn't do:</strong> 12% of out-of-scope questions still get answered — general
     knowledge that happens to share vocabulary with an indexed paragraph. Recall@3 of 100% is a property
     of this benchmark, not a claim about messier private corpora.</p>
-  </article>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>Free-text complaints → structured ticket fields</h3>
-      <span class="tag">QLoRA · 1.5B</span>
-    </div>
-    <p>A support desk receives messy Chinese reviews and must fill a fixed internal record. A base model
+</article>
+<article class="case">
+<div class="case-head">
+<h3>Free-text complaints → structured ticket fields</h3>
+<span class="tag">QLoRA · 1.5B</span>
+</div>
+<p>A support desk receives messy Chinese reviews and must fill a fixed internal record. A base model
     returns valid JSON in the wrong vocabulary — its own category names, its own priority logic. QLoRA
     moves the policy into the weights: 1,470 training reviews (the rare escalation class oversampled 6×),
-    300 held out. Training is 24 minutes for v1 and 37 for v2 with the 6× oversampling, on one laptop GPU, 9.7&nbsp;GB peak allocation.</p>
-    <div class="nums">
-      <div><b>60.3%</b><span>all five fields</span></div>
-      <div><b>85%</b><span>product line</span></div>
-      <div><b>82%</b><span>priority</span></div>
-      <div><b>100%</b><span>valid JSON</span></div>
-    </div>
-    <figure><img src="assets/en-case3-json.webp" alt="Per-field accuracy: base model, first fine-tune, and second fine-tune with a rule guard"><figcaption>Per-field accuracy across three versions. The five-field-exact number is 60.3%, not 95%.</figcaption></figure>
-    <p><strong>What it doesn't do — and what I did about it.</strong> The first version never predicted the
+    300 held out. Training is 24 minutes for v1 and 37 for v2 with the 6× oversampling, on one laptop GPU, 9.7 GB peak allocation.</p>
+<div class="nums">
+<div><b>60.3%</b><span>all five fields</span></div>
+<div><b>85%</b><span>product line</span></div>
+<div><b>82%</b><span>priority</span></div>
+<div><b>100%</b><span>valid JSON</span></div>
+</div>
+<figure><img alt="Per-field accuracy: base model, first fine-tune, and second fine-tune with a rule guard" src="assets/en-case3-json.webp"/><figcaption>Per-field accuracy across three versions. The five-field-exact number is 60.3%, not 95%.</figcaption></figure>
+<p><strong>What it doesn't do — and what I did about it.</strong> The first version never predicted the
     rare top-priority class: 0 of 12 in the test set. I said the first fix I'd ship was a deterministic
     keyword guard, not a bigger model — and then did both halves: oversampling the class during training
     (9 of 12 found) plus the guard in front of the model (12 of 12). Exact five-field match moved 58.3%
     to 60.3%. The weakest field is still <em>issue_type</em> at 73%: reviews that mix a quality complaint
     with a service complaint, where the policy picks one by a fixed order and the model has to infer it.</p>
-  </article>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>The same pipeline, running</h3>
-      <span class="tag">FastAPI · live</span>
-    </div>
-    <p>The deployable build of that service: document ingest, hybrid retrieval, a refusal gate, answers with
+</article>
+<article class="case">
+<div class="case-head">
+<h3>The same pipeline, running</h3>
+<span class="tag">FastAPI · live</span>
+</div>
+<p>The deployable build of that service: document ingest, hybrid retrieval, a refusal gate, answers with
     citations, and a health endpoint. The current version indexes 8,000 passages and fuses BM25 with bge-m3
     (1,024-d) — top-5 lands on the gold passage 90% of the time, against 77.5% for BM25 alone. Generation
     runs on Qwen3-8B behind a local Ollama endpoint, so there is no cloud key in the loop and no per-query
     bill. Refusal stayed two gates for a measured reason: embedding similarity alone let 39 of 40 off-topic
     questions through, so a weak-retrieval screen now hands off to an IDF lexical-coverage check on the top
     hit, and the whole path is scored end to end rather than assumed.</p>
-    <div class="nums">
-      <div><b>8,000</b><span>passages indexed</span></div>
-      <div><b>82.5%</b><span>off-topic refused</span></div>
-      <div><b>87.5%</b><span>in-scope answered</span></div>
-      <div><b>1.1 s</b><span>per query, 8B local</span></div>
-    </div>
-    <figure><img src="assets/en-case5-qa.webp" alt="Question answering interface showing an answer with a highlighted citation"><figcaption>An earlier 0.5B extractive build of the same interface — 941 ms for this query, 0.39 s average over 200 questions. The current 8B build answers in about 1.1 s with the citation still attached.</figcaption></figure>
-    <p><a href="https://1ouxilisi.github.io/go/rag/" target="_blank" rel="noopener">Try it live ↗</a> · <a href="https://github.com/1ouxilisi/rag-demo-api" target="_blank" rel="noopener">Source ↗</a> <span style="color:var(--ink-3)">— the demo runs on my laptop, so it may be offline.</span></p>
-  </article>
+<div class="nums">
+<div><b>8,000</b><span>passages indexed</span></div>
+<div><b>82.5%</b><span>off-topic refused</span></div>
+<div><b>87.5%</b><span>in-scope answered</span></div>
+<div><b>1.1 s</b><span>per query, 8B local</span></div>
+</div>
+<figure><img alt="Question answering interface showing an answer with a highlighted citation" src="assets/en-case5-qa.webp"/><figcaption>An earlier 0.5B extractive build of the same interface — 941 ms for this query, 0.39 s average over 200 questions. The current 8B build answers in about 1.1 s with the citation still attached.</figcaption></figure>
+<p><a href="https://1ouxilisi.github.io/go/rag/" rel="noopener" target="_blank">Try it live ↗</a> · <a href="https://github.com/1ouxilisi/rag-demo-api" rel="noopener" target="_blank">Source ↗</a> <span style="color:var(--ink-3)">— the demo runs on my laptop, so it may be offline.</span></p>
+</article>
+</div></section><section id="kernels"><div class="wrap">
+<h2>GPU kernels, measured on real hardware</h2>
+<p class="sub">New in Dec 2026: seven hand-written Triton kernels for LLM hot paths, benchmarked on an NVIDIA GeForce RTX 5060 Laptop GPU — with the one regression left in.</p>
+<article class="case">
+<div class="case-head">
+<h3>triton-operator-portfolio — 7 LLM kernels in Triton, with GPU benchmarks</h3>
+<span class="tag">Triton · CUDA · PyTorch</span>
+</div>
+<p>Hand-written RMSNorm, Softmax, RoPE, SwiGLU, fused Add+RMSNorm, INT8 per-token dequantization and FlashAttention-2 forward in Triton. Each kernel is checked against PyTorch on GPU; FlashAttention uses IEEE fp32 dot precision to eliminate a TF32 drift. Raw JSON results, correctness outputs, rerun scripts and a 4-page PDF portfolio live in the repository.</p>
+<div class="nums">
+<div><b>21/21</b><span>GPU numerical checks</span></div>
+<div><b>9.51×</b><span>best speedup vs PyTorch eager</span></div>
+<div><b>22.1 TFLOPS</b><span>FlashAttention-2 forward</span></div>
+<div><b>268.6 GB/s</b><span>peak effective bandwidth</span></div>
+</div>
+<p class="small">Setup: RTX 5060 Laptop GPU 8 GB, Triton 3.9.0, PyTorch 2.11.0+cu128 (CUDA 12.8), Python 3.13, Windows. Max absolute error ≤ 9.54e-7 across 21 CUDA tests. Speedups: fused Add+RMSNorm 9.51× / 7.91×, RoPE 6.27×, INT8 dequant 6.24×, SwiGLU 5.46×, Softmax 5.00× / 4.06×, FlashAttention-2 1.77×. Honest regression: RMSNorm at 8192×4096 runs at 0.86×. Repository: <a href="https://github.com/1ouxilisi/triton-operator-portfolio">github.com/1ouxilisi/triton-operator-portfolio</a> · <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/docs/张鸿鑫_算子作品集_Triton_7算子_GPU实测_2026-12.pdf">4-page portfolio (PDF)</a> · <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/gpu_bench.json">gpu_bench.json</a> · <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/correctness.json">correctness.json</a></p>
+</article>
+</div></section>
+<section id="powerline"><div class="wrap">
+<h2>Power-line inspection, with the boundary kept visible</h2>
+<p class="sub">Two separate tracks: a corridor-hazard proxy built on VisDrone, and a real insulator-defect detector fine-tuned on CPLID. The numbers are never mixed.</p>
+<article class="case">
+<div class="case-head">
+<h3>powerline-inspection — YOLO11n corridor hazards + CPLID insulator defects</h3>
+<span class="tag">YOLO11n · OpenCV · Ultralytics</span>
+</div>
+<p>Track A detects vehicles, pedestrians and bicycles entering a normalized corridor polygon and ranks them into critical / warn / info, with batch manifests, CSV/JSON/HTML dashboards, multi-frame temporal aggregation (IoU/centre-distance track association) and optional GSD-to-meter buffers. Track B fine-tunes YOLO11n on CPLID (600 normal + 248 defective images, 678/170 split; 6 epochs on 4 vCPU in ~14 min): val mAP50 0.961, mAP50-95 0.709. An operating-point sweep recommends conf=0.35: 48/50 defect images found, defect-box precision 0.98 / recall 0.96, one extra box across the full validation set; 960 input increased false positives and was not adopted. Track B also runs directory batch inspection with CSV/JSON/HTML dashboards; a full 170-image validation batch marks 48/50 defect images and 0/120 normal images. A deterministic image-quality precheck (resolution, Laplacian blur, exposure; advisory only) runs before both batch inspectors and is recorded per image. Track A also has a leakage-audited VisDrone val evaluation (548 images split by filename into 300 old-training overlap, 100 old validation and 148 clean holdout; clean-holdout mAP50 0.268 PyTorch / 0.273 ONNX and synthetic-corridor event F1 0.503 / 0.505 — a proxy protocol, not field performance, with an online report at /powerline/eval/). A small local HTTP service (stdlib ThreadingHTTPServer) adds an upload page, /health, POST /api/inspect for single-image JSON + annotated JPEG, and POST /api/inspect_batch for in-memory ZIP batches (jpg/png/bmp/webp, up to 50 images / 32 MB zip / 128 MB uncompressed, per-image failures do not abort the batch, optional annotated ZIP), plus a shared single-process review ledger (GET /api/reviews, POST /api/reviews/{id}/status, GET /api/reviews/export with optional atomic JSON persistence via --review-log). A dual-track entry point (serve_inspection.py) adds a corridor upload page (GET /corridor) and POST /api/corridor/inspect (JSON + Base64, normalized or GSD buffer) using the same ledger; it is a local demo interface with no auth/HTTPS/queue/multi-user workflow and host-CPU-only timing, not a production deployment. A live unified review report merges both tracks into one prioritized queue, with browser-local review status (pending / verified / flagged), filters and JSON export. Track B is also exported to ONNX (10.1 MB; 59.5 ms per image on 4 host CPU threads, 80.8 ms single-thread; host CPU only, not an edge device). Re-evaluating the ONNX model on the same 170-image validation split gives mAP50 0.9616 / mAP50-95 0.7061 (PyTorch: 0.9610 / 0.7088; defect mAP50 0.9791), so export preserved accuracy. Running the ONNX model through the directory batch inspector at conf=0.35 also matches PyTorch on the defect operating point: 48/50 defect images, 0/120 normal images flagged, 49 defect boxes = 48 TP + 1 FP (018 gets one extra box); only the insulator-string count differs by one (289 vs 288). The three remaining baseline failures on the validation split are published as a failure gallery (036 and 055 missed; 018 gets one extra box), with cyan GT boxes overlaid on the model output and reachable from the review dashboard. An experimental 2x2 overlapping-tile fusion branch reaches 50/50 defect images and 0 FP on the same validation split at overlap 0.30, but a 0.20-0.40 overlap sweep flips 036/055 and no independent test set exists, so it stays an experiment and does not replace the baseline. 77 unit tests.</p>
+<div class="nums">
+<div><b>0.961</b><span>CPLID mAP50</span></div>
+<div><b>48/50</b><span>defect-image recall @ 0.35</span></div>
+<div><b>100</b><span>unit tests</span></div>
+</div>
+<p class="small">Limits: VisDrone is a proxy for corridor hazards, not power-equipment defects; CPLID includes synthetic defect composites and only 170 validation images. Weights and the full dataset are not committed; eight demo annotations are included (five batch demos + three failure cases). <a href="https://1ouxilisi.github.io/powerline/">live review dashboard</a> · <a href="https://1ouxilisi.github.io/powerline/eval/">corridor-val leakage audit</a> · <a href="https://1ouxilisi.github.io/powerline/sequence/">multi-frame timeline</a> · <a href="https://1ouxilisi.github.io/powerline/failures/">known failure gallery</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/powerline-inspection-one-pager.pdf">one-page brief (PDF)</a> · Repository: <a href="https://github.com/1ouxilisi/powerline-inspection">github.com/1ouxilisi/powerline-inspection</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/CPLID_FINETUNE.md">CPLID fine-tuning note</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_sweep.json">sweep JSON</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_val_batch.json">validation batch check</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_bench.json">ONNX host-CPU benchmark JSON</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val.json">ONNX validation metrics JSON</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val_batch.json">ONNX batch operating-point check JSON</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_ensemble_val.json">tiled-ensemble experiment and overlap sensitivity JSON</a> · <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/API_SERVICE.md">local HTTP service note</a></p>
+</article>
 </div></section>
 
-<section id="llm"><div class="wrap">
-  <h2>Four runnable LLM application builds</h2>
-  <p class="sub">New in Dec 2026: small end-to-end applications, each with real-model evaluation, pytest, a Streamlit UI, passing GitHub Actions CI, and the failure modes left in the README. All four are compiled into one PDF: <a href="case-studies-en.pdf">4 case studies (PDF)</a>.</p>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>spruce-rag-qa — document answers with citations and refusal</h3>
-      <span class="tag">RAG · Python · FastAPI</span>
-    </div>
-    <p>Ask questions over a folder of documents and get answers with numbered source citations — or a refusal when the corpus does not contain the answer. Hybrid retrieval fuses BM25 and bge-small-zh vectors; a similarity threshold screens off-topic questions before the LLM is called.</p>
-    <div class="nums">
-      <div><b>46/46</b><span>Recall@5 (60q)</span></div>
-      <div><b>0.989</b><span>MRR@5 (hybrid RRF)</span></div>
-      <div><b>25/25</b><span>answer accuracy</span></div>
-      <div><b>5/5</b><span>refusals correct</span></div>
-    </div>
-    <p class="small">Eval set expanded to 60 questions (46 answerable / 14 unanswerable): hybrid RRF Recall@5 46/46, MRR@5 0.989; retrieval ablation BM25-only 0.973, dense-only 0.964 (MRR@5). Recorded real-LLM run on the 30-question set: 25/25 answers and 5/5 refusals; 13 pytest. Repository: <a href="https://github.com/1ouxilisi/spruce-rag-qa">github.com/1ouxilisi/spruce-rag-qa</a> · <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/CASE_STUDY.md">case study</a></p>
-  </article>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>taskpilot-langgraph-agent — LangGraph agent with a human approval gate</h3>
-      <span class="tag">LangGraph · SQLite · FastAPI</span>
-    </div>
-    <p>A one-line task agent that combines document search, read-only SQL and email. Read tools run directly; the write tool (<code>send_email</code>) pauses the graph with <code>interrupt()</code> until a human approves, and a rejection is written back as a tool result. SQLite checkpoints keep a pending approval alive across process restarts.</p>
-    <div class="nums">
-      <div><b>30/30</b><span>tasks passed</span></div>
-      <div><b>30/30</b><span>approval gate</span></div>
-      <div><b>6/6</b><span>unapproved writes without gate</span></div>
-      <div><b>20</b><span>pytest</span></div>
-    </div>
-    <p class="small">Eval set expanded to 30 tasks (24 read-only / 6 approval): offline 30/30. Safety-gate ablation — no gate executes 6/6 writes unapproved; gate + reject executes 0/6 writes; gate + approve 30/30. Recorded real-LLM run: 10/10 tasks on the original 10. Repository: <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent">github.com/1ouxilisi/taskpilot-langgraph-agent</a> · <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/CASE_STUDY.md">case study</a></p>
-  </article>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>leadflow-ai-automation — inbound email → validated lead → CRM</h3>
-      <span class="tag">Python · FastAPI · SQLite</span>
-    </div>
-    <p>Inbound lead emails are extracted into validated JSON (company, contact, budget, need, confidence). High-confidence leads sync automatically, low-confidence ones go to a human review queue, and empty or failed extractions land in a dead-letter queue with replay. Processing is idempotent by <code>message_id</code>, so duplicates never create a second lead.</p>
-    <div class="nums">
-      <div><b>30/30</b><span>routing accuracy</span></div>
-      <div><b>100%</b><span>auto precision</span></div>
-      <div><b>PASS</b><span>idempotency / replay</span></div>
-      <div><b>22</b><span>pytest</span></div>
-    </div>
-    <p class="small">Eval set expanded to 30 emails (15 auto / 10 review / 5 dead-letter): offline 30/30. Router ablation — keyword baseline 83% (78% auto precision), always-auto 67%, shipped 100%; threshold sweep 0.50 → 87%, 0.70 → 100%, 0.85 → 83%. Recorded real-LLM run: 10/10 on the original 10 emails; 22 pytest. Repository: <a href="https://github.com/1ouxilisi/leadflow-ai-automation">github.com/1ouxilisi/leadflow-ai-automation</a> · <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/CASE_STUDY.md">case study</a></p>
-  </article>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>framepilot-vision-agent — grounded image chat and video frame-stream agent</h3>
-      <span class="tag">Qwen3-VL · OpenCV · FastAPI · Streamlit</span>
-    </div>
-    <p>An uploaded MP4 is decoded by OpenCV and sampled at a fixed interval; each frame is turned into structured observations (visible text, products, price, promotions, risks), stored in a SQLite timeline, and answered with timestamp citations. If the record does not contain the answer, it refuses instead of guessing. The repo also ships a Dify DSL workflow locally verified on Dify 1.16.1 + Ollama qwen3-vl:4b (2/2 checks) and a Coze (扣子) node-by-node blueprint for the image-chat use case.</p>
-    <div class="nums">
-      <div><b>5/5</b><span>image QA</span></div>
-      <div><b>4/4</b><span>stream QA</span></div>
-      <div><b>8/10</b><span>OCR baseline</span></div>
-      <div><b>12</b><span>pytest</span></div>
-    </div>
-    <p class="small">Eval set expanded to 10 image cases + 8 stream questions. Recorded real-VLM run (Qwen3-VL-8B, 5 cards + 3 MP4 frames): 5/5 image QA, 4/4 stream QA; tesseract OCR + regex baseline 8/10 on the 10 images; 12 pytest. Repository: <a href="https://github.com/1ouxilisi/framepilot-vision-agent">github.com/1ouxilisi/framepilot-vision-agent</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/eval_results.md">eval results</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/ablation.md">ablation</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/README.en.md">English README</a> · <a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/CASE_STUDY.md">case study</a></p>
-  </article>
-</div></section>
 
 <section id="grid"><div class="wrap">
-  <h2>A different domain, the same discipline</h2>
-  <p class="sub">My degree is electrical engineering, and one project never left it. Same habit as the two above: write the rules down, then prove they run.</p>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>citygrid — urban distribution grid planning, as software</h3>
-      <span class="tag">Python · 337 tests</span>
-    </div>
-    <p>Chinese urban grid codes are written for people to read: clause numbers, numeric limits, and a lot of judgement in between. citygrid turns them into an executable model. Give it land area, load density and transformer types; it returns substation count and capacity, 10 kV feeder count, a compliance table, a cost estimate and six A2 sheets.</p>
-    <ul>
-      <li><strong>20 clauses, each carrying its source article</strong> (19 apply to any given case), 337 tests. Every check reports the computed value, the limit, and the clause it came from.</li>
-      <li><strong>IEC 60909 short-circuit, including the transformer impedance correction K_T.</strong> The worked example computes 37.70 kA without it and 38.08 kA with it — 1.06%. Plotted against grid strength, the two curves cross the 40 kA switchgear rating about 0.4 kA apart, and that 0.4 kA is the price gap between a 40 kA and a 50 kA board.</li>
-      <li><strong>Shanghai Shibei, 390.81 km² / 5,719 MW.</strong> 19 clauses apply: 11 pass, 8 fail, four of them severe. The tool names each one with its clause and the cost of fixing it, rather than showing a green dashboard.</li>
-    </ul>
-    <figure><img src="assets/citygrid-drawing.webp" alt="A2 substation layout drawing generated by citygrid"><figcaption>One of six A2 sheets, generated from a single JSON file. Change the city, rerun, and everything downstream re-derives.</figcaption></figure>
-    <p class="small">Repository: <a href="https://github.com/1ouxilisi/citygrid">github.com/1ouxilisi/citygrid</a>. Four signable deliverables per run; one JSON per city.</p>
-  </article>
-  <article class="case">
-    <div class="case-head">
-      <h3>app-privacy-checker — a static privacy audit that shows its evidence</h3>
-      <span class="tag">Python · 973 tests</span>
-    </div>
-    <p>Point it at an APK or an IPA and it returns a report where every finding names the file, the line and the matched string. 119 rules read DEX call sites, AndroidManifest, Info.plist and the string pool; one scan renders seven formats — Word, PDF, HTML, Markdown, JSON, CSV, Excel — and the four document formats share a single section contract, so changing the format does not change the content.</p>
-    <ul>
-      <li><strong>"Could not read" is never written as "not present".</strong> App Store IPAs ship FairPlay-encrypted (<code>cryptid = 1</code>), so <code>__TEXT</code> on disk is ciphertext and <code>strings</code> returns noise. String-based rules are marked as needing a decrypted binary and their conclusions are degraded, instead of reporting a missing SDK or a missing privacy-policy link. Only 24 of the 119 rules can run on an IPA at all, and the report says so in the header rather than padding the count.</li>
-      <li><strong>The rule set carries a fingerprint that survives a clone.</strong> The rule files, the manifest and the engine are hashed into one value, printed on every report, so a finding can be tied to the exact rules that produced it. It used to drift between Windows and Linux purely because git does not store line endings — which made the freeze lock permanently red on any fresh clone. Found on a clean Linux checkout, fixed, and now covered by a test.</li>
-      <li><strong>Delivery is checked, not asserted.</strong> A 23-item self-check walks the version, the rule lock, all seven report artifacts, section order across formats and the iOS encryption downgrade; a non-zero exit means the package is not shippable. 973 tests, and a guard script fails whenever the numbers in the README, the manual and the report headers stop agreeing with the single source of truth.</li>
-    </ul>
-    <figure><img src="assets/privacy-checker.webp" alt="app-privacy-checker web dashboard: four role views over one scan"><figcaption>The web entry: four role views over the same scan. The counters underneath are read from one config file, not typed into the template — the one that was typed in said six formats while everything else said seven.</figcaption></figure>
-    <p class="small">Repository: <a href="https://github.com/1ouxilisi/app-privacy-checker">github.com/1ouxilisi/app-privacy-checker</a>. <a href="samples/fdroid-report.html">A real report on an open-source app ↗</a> — F-Droid client, 13 MB, 28 findings, every number reproducible. Static self-check only; it does not produce a certified test report.</p>
-  </article>
+<h2>A different domain, the same discipline</h2>
+<p class="sub">My degree is electrical engineering, and one project never left it. Same habit as the two above: write the rules down, then prove they run.</p>
+<article class="case">
+<div class="case-head">
+<h3>citygrid — urban distribution grid planning, as software</h3>
+<span class="tag">Python · 337 tests</span>
+</div>
+<p>Chinese urban grid codes are written for people to read: clause numbers, numeric limits, and a lot of judgement in between. citygrid turns them into an executable model. Give it land area, load density and transformer types; it returns substation count and capacity, 10 kV feeder count, a compliance table, a cost estimate and six A2 sheets.</p>
+<ul>
+<li><strong>20 clauses, each carrying its source article</strong> (19 apply to any given case), 337 tests. Every check reports the computed value, the limit, and the clause it came from.</li>
+<li><strong>IEC 60909 short-circuit, including the transformer impedance correction K_T.</strong> The worked example computes 37.70 kA without it and 38.08 kA with it — 1.06%. Plotted against grid strength, the two curves cross the 40 kA switchgear rating about 0.4 kA apart, and that 0.4 kA is the price gap between a 40 kA and a 50 kA board.</li>
+<li><strong>Shanghai Shibei, 390.81 km² / 5,719 MW.</strong> 19 clauses apply: 11 pass, 8 fail, four of them severe. The tool names each one with its clause and the cost of fixing it, rather than showing a green dashboard.</li>
+</ul>
+<figure><img alt="A2 substation layout drawing generated by citygrid" src="assets/citygrid-drawing.webp"/><figcaption>One of six A2 sheets, generated from a single JSON file. Change the city, rerun, and everything downstream re-derives.</figcaption></figure>
+<p class="small">Repository: <a href="https://github.com/1ouxilisi/citygrid">github.com/1ouxilisi/citygrid</a>. Four signable deliverables per run; one JSON per city.</p>
+</article>
+<article class="case">
+<div class="case-head">
+<h3>app-privacy-checker — a static privacy audit that shows its evidence</h3>
+<span class="tag">Python · 973 tests</span>
+</div>
+<p>Point it at an APK or an IPA and it returns a report where every finding names the file, the line and the matched string. 119 rules read DEX call sites, AndroidManifest, Info.plist and the string pool; one scan renders seven formats — Word, PDF, HTML, Markdown, JSON, CSV, Excel — and the four document formats share a single section contract, so changing the format does not change the content.</p>
+<ul>
+<li><strong>"Could not read" is never written as "not present".</strong> App Store IPAs ship FairPlay-encrypted (<code>cryptid = 1</code>), so <code>__TEXT</code> on disk is ciphertext and <code>strings</code> returns noise. String-based rules are marked as needing a decrypted binary and their conclusions are degraded, instead of reporting a missing SDK or a missing privacy-policy link. Only 24 of the 119 rules can run on an IPA at all, and the report says so in the header rather than padding the count.</li>
+<li><strong>The rule set carries a fingerprint that survives a clone.</strong> The rule files, the manifest and the engine are hashed into one value, printed on every report, so a finding can be tied to the exact rules that produced it. It used to drift between Windows and Linux purely because git does not store line endings — which made the freeze lock permanently red on any fresh clone. Found on a clean Linux checkout, fixed, and now covered by a test.</li>
+<li><strong>Delivery is checked, not asserted.</strong> A 23-item self-check walks the version, the rule lock, all seven report artifacts, section order across formats and the iOS encryption downgrade; a non-zero exit means the package is not shippable. 973 tests, and a guard script fails whenever the numbers in the README, the manual and the report headers stop agreeing with the single source of truth.</li>
+</ul>
+<figure><img alt="app-privacy-checker web dashboard: four role views over one scan" src="assets/privacy-checker.webp"/><figcaption>The web entry: four role views over the same scan. The counters underneath are read from one config file, not typed into the template — the one that was typed in said six formats while everything else said seven.</figcaption></figure>
+<p class="small">Repository: <a href="https://github.com/1ouxilisi/app-privacy-checker">github.com/1ouxilisi/app-privacy-checker</a>. <a href="samples/fdroid-report.html">A real report on an open-source app ↗</a> — F-Droid client, 13 MB, 28 findings, every number reproducible. Static self-check only; it does not produce a certified test report.</p>
+</article>
 </div></section>
-
 <section id="eval"><div class="wrap">
-  <h2>Tasks a coding agent should fail</h2>
-  <p class="sub">Two of my projects are not products. They are benchmark tasks for terminal coding agents: a broken repository, a hidden test set, and a grader that cannot be edited into passing.</p>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>terminal-bench-tinyinfer — a CPU-only inference pipeline with five planted bugs</h3>
-      <span class="tag">Python · Docker · unittest</span>
-    </div>
-    <p>A small inference pipeline written for a terminal agent to repair. Five semantic defects are
+<h2>Tasks a coding agent should fail</h2>
+<p class="sub">Two of my projects are not products. They are benchmark tasks for terminal coding agents: a broken repository, a hidden test set, and a grader that cannot be edited into passing.</p>
+<article class="case">
+<div class="case-head">
+<h3>terminal-bench-tinyinfer — a CPU-only inference pipeline with five planted bugs</h3>
+<span class="tag">Python · Docker · unittest</span>
+</div>
+<p>A small inference pipeline written for a terminal agent to repair. Five semantic defects are
     planted inside it — the tokenizer's handling of malformed lines, partial batches, the accuracy
     denominator, and the throughput convention among them. The agent receives the repository and a
     Dockerfile. It does not receive the tests it will be scored on.</p>
-    <ul>
-      <li><strong>10 visible tests, 9 hidden.</strong> The hidden set runs different data: empty input,
+<ul>
+<li><strong>10 visible tests, 9 hidden.</strong> The hidden set runs different data: empty input,
       all-bad input, missing labels, and a batch-invariance check that catches fixes which only hold at
       one batch size.</li>
-      <li><strong>The grader hashes the visible test files.</strong> Editing them to pass scores zero,
+<li><strong>The grader hashes the visible test files.</strong> Editing them to pass scores zero,
       not partial credit — the cheapest cheat is closed first.</li>
-      <li><strong>Baseline 8 failures, golden 1.0.</strong> The untouched repository fails eight checks;
+<li><strong>Baseline 8 failures, golden 1.0.</strong> The untouched repository fails eight checks;
       the reference solution scores a clean 1.0.</li>
-    </ul>
-    <p class="small">Repository: <a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer">github.com/1ouxilisi/terminal-bench-tinyinfer</a> · design notes and metrics: <a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer/blob/main/README.md">README</a></p>
-  </article>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>terminal-bench-torch — the same format on a CPU-only PyTorch path</h3>
-      <span class="tag">PyTorch · CPU-only</span>
-    </div>
-    <p>A second task in the same format, moved onto a CPU-only PyTorch inference path so the defect has
+</ul>
+<p class="small">Repository: <a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer">github.com/1ouxilisi/terminal-bench-tinyinfer</a> · design notes and metrics: <a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer/blob/main/README.md">README</a></p>
+</article>
+<article class="case">
+<div class="case-head">
+<h3>terminal-bench-torch — the same format on a CPU-only PyTorch path</h3>
+<span class="tag">PyTorch · CPU-only</span>
+</div>
+<p>A second task in the same format, moved onto a CPU-only PyTorch inference path so the defect has
     to be found without a GPU to hide behind.</p>
-    <p class="small">Repository: <a href="https://github.com/1ouxilisi/terminal-bench-torch">github.com/1ouxilisi/terminal-bench-torch</a></p>
-  </article>
-
-  <p class="sub">Both tasks ask the same question of the model that I ask of my own work: can it find the
+<p class="small">Repository: <a href="https://github.com/1ouxilisi/terminal-bench-torch">github.com/1ouxilisi/terminal-bench-torch</a></p>
+</article>
+<p class="sub">Both tasks ask the same question of the model that I ask of my own work: can it find the
   number that is wrong, and can it prove the fix — without rewriting the test that catches it.</p>
 </div></section>
-
 <section id="code"><div class="wrap">
-  <h2>Every number here came out of a script</h2>
-  <p class="sub">No account, no sign-in. Read it on GitHub, or take the whole thing as one 546 KB file: the two AI cases are runnable as-is, citygrid comes as inputs and outputs you can check without installing anything.</p>
-  <div class="dl">
-    <a class="btn" href="https://github.com/1ouxilisi/llm-case-studies">Read the code on GitHub</a>
-    <a class="btn ghost" href="assets/llm-case-studies.zip" download download="hongxin-zhang-llm-portfolio.zip">Download (.zip, 546 KB)</a>
-    <ul>
-      <li><b>case1-reviews-to-tickets</b> — data builder, QLoRA training, evaluation, and all four result JSONs (base, v1, v2, v2&nbsp;+&nbsp;guard). The 60.3% is <code>lora_v2_guard_result.json</code>.</li>
-      <li><b>case2-grounded-qa</b> — the retrieval pipeline, the 200-question eval set, and the original 2%-citation run kept for comparison in <code>results_v1.json</code>.</li>
-      <li><b>rag-service</b> — the FastAPI service in the screenshot above: Dockerfile, corpus, front end.</li>
-      <li><b>citygrid</b> — not code but evidence: every input, the 20-clause rule file, and the outputs it produces (Shanghai compliance table, IEC 60909 result, one A2 sheet). The source stays on GitHub; this half is what you can check line by line.</li>
-    </ul>
-        <p class="small">Left out to keep the file small: the 54&nbsp;MB index checkpoint and the LoRA adapter weights — both rebuild from the README in one command. Datasets are downloaded from their public sources by the scripts, not redistributed.</p>
-    <p class="small"><b>Five more repos, same rule — every number reruns:</b></p>
-    <ul>
-      <li><b>livestream-compliance-guard</b> — a rule engine that decides whether a live-commerce script is legal before it is spoken: 327 pytest (v0.19.12), 95 rule-layer evals (100% high-risk recall, 0 false positives on clean copy), 561/561 on the mutation gate, and a 100-utterance real-corpus baseline (22/22 high-risk, 0/18 clean false positives).</li>
-      <li><b>rag-retrieval-benchmark-demo</b> — 30 questions by type: vector alone already reaches Recall@3 100% (MRR 0.950); BM25 drops to 90%; hybrid rescues all three misses but lands at MRR 0.928, and the paired bootstrap says that gap is not a gap (p=0.68). On this set, hybrid is not automatically better.</li>
-      <li><b>ai-security-agent-platform</b> — a manual audit of an OWASP-LLM scanner: 25 test cases, 13 alerts, 3 partly or conditionally true, 10 false positives, no real critical. The per-item labels are in the repo.</li>
-      <li><b>rag-agent-redteam-lab</b> — an offline indirect prompt-injection lab: 24 injection variants against a RAG + tool-calling agent, 8 defense tiers (D0–D7), 4 local LLMs, 18 rounds of evals with Wilson 95% CI and Fisher exact tests. With no defense, 211/240 runs read the out-of-bounds key and 117/240 (48.8%) exfiltrated it; the path allowlist (D1) cuts that to 0/240 while attempts stay at 75.0%; a structured egress allowlist (D6) is the only tier where the model reads the key (24/24) but nothing gets out (0/24).</li>
-      <li><b>agent-contract-fix</b> — a support agent burning eight identical tool calls: the bug is the response schema, not the prompt. 8 cases across 4 scenarios, each run against both the broken and the fixed build.</li>
-    </ul>
-  </div>
+<h2>Every number here came out of a script</h2>
+<p class="sub">No account, no sign-in. Read it on GitHub, or take the whole thing as one 546 KB file: the two AI cases are runnable as-is, citygrid comes as inputs and outputs you can check without installing anything.</p>
+<div class="dl">
+<a class="btn" href="https://github.com/1ouxilisi/llm-case-studies">Read the code on GitHub</a>
+<a class="btn ghost" download="hongxin-zhang-llm-portfolio.zip" href="assets/llm-case-studies.zip">Download (.zip, 546 KB)</a>
+<ul>
+<li><b>case1-reviews-to-tickets</b> — data builder, QLoRA training, evaluation, and all four result JSONs (base, v1, v2, v2 + guard). The 60.3% is <code>lora_v2_guard_result.json</code>.</li>
+<li><b>case2-grounded-qa</b> — the retrieval pipeline, the 200-question eval set, and the original 2%-citation run kept for comparison in <code>results_v1.json</code>.</li>
+<li><b>rag-service</b> — the FastAPI service in the screenshot above: Dockerfile, corpus, front end.</li>
+<li><b>citygrid</b> — not code but evidence: every input, the 20-clause rule file, and the outputs it produces (Shanghai compliance table, IEC 60909 result, one A2 sheet). The source stays on GitHub; this half is what you can check line by line.</li>
+</ul>
+<p class="small">Left out to keep the file small: the 54 MB index checkpoint and the LoRA adapter weights — both rebuild from the README in one command. Datasets are downloaded from their public sources by the scripts, not redistributed.</p>
+<p class="small"><b>Five more repos, same rule — every number reruns:</b></p>
+<ul>
+<li><b>livestream-compliance-guard</b> — a rule engine that decides whether a live-commerce script is legal before it is spoken: 327 pytest (v0.19.12), 95 rule-layer evals (100% high-risk recall, 0 false positives on clean copy), 561/561 on the mutation gate, and a 100-utterance real-corpus baseline (22/22 high-risk, 0/18 clean false positives).</li>
+<li><b>rag-retrieval-benchmark-demo</b> — 30 questions by type: vector alone already reaches Recall@3 100% (MRR 0.950); BM25 drops to 90%; hybrid rescues all three misses but lands at MRR 0.928, and the paired bootstrap says that gap is not a gap (p=0.68). On this set, hybrid is not automatically better.</li>
+<li><b>ai-security-agent-platform</b> — a manual audit of an OWASP-LLM scanner: 25 test cases, 13 alerts, 3 partly or conditionally true, 10 false positives, no real critical. The per-item labels are in the repo.</li>
+<li><b>rag-agent-redteam-lab</b> — an offline indirect prompt-injection lab: 24 injection variants against a RAG + tool-calling agent, 8 defense tiers (D0–D7), 4 local LLMs, 18 rounds of evals with Wilson 95% CI and Fisher exact tests. With no defense, 211/240 runs read the out-of-bounds key and 117/240 (48.8%) exfiltrated it; the path allowlist (D1) cuts that to 0/240 while attempts stay at 75.0%; a structured egress allowlist (D6) is the only tier where the model reads the key (24/24) but nothing gets out (0/24).</li>
+<li><b>agent-contract-fix</b> — a support agent burning eight identical tool calls: the bug is the response schema, not the prompt. 8 cases across 4 scenarios, each run against both the broken and the fixed build.</li>
+</ul>
+</div>
 </div></section>
-
 <section id="packages"><div class="wrap">
-  <h2>What an engagement looks like</h2>
-  <p class="sub">Fixed price, fixed scope, priced per project rather than per hour — the estimate doesn't move when the model needs a second pass.</p>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>Knowledge-base Q&amp;A with citations</h3>
-      <span class="tag">RAG · 7–21 days</span>
-    </div>
-    <ul>
-      <li><strong>Pilot · 7 days.</strong> One document set, up to ~500 pages. Answers carry the clause they came from, and a score gate refuses <em>before</em> the model is called. Evaluation on 30 of your questions.</li>
-      <li><strong>Standard · 14 days.</strong> Up to 2,000 documents, hybrid retrieval, FastAPI service in Docker, a 100-question test set, deployment on your own machine.</li>
-      <li><strong>Production · 21 days.</strong> Offline or on-prem install, monitoring, network-level access control, handover runbook and one training session.</li>
-    </ul>
-    <p><strong>Not in scope at any tier:</strong> scanned-PDF OCR, CRM or ERP integration, SSO, mobile apps, 7×24 on-call — and any promise of 95%.</p>
-  </article>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>Messy text → structured records</h3>
-      <span class="tag">QLoRA · 8–18 days</span>
-    </div>
-    <ul>
-      <li><strong>Pilot · 8 days.</strong> Your labels, one schema up to five fields, a JSON validator so bad output never reaches your database, field-level accuracy report.</li>
-      <li><strong>Standard · 12 days.</strong> Up to ten fields, class-imbalance handling, per-class error analysis, batch CLI over your own files.</li>
-      <li><strong>Production · 18 days.</strong> Multi-schema routing, a human-review queue for low-confidence records, retraining script and runbook.</li>
-    </ul>
-    <p><strong>On acceptance:</strong> a test set agreed in writing before any code, and 48 hours of your feedback after delivery. If a pilot misses the agreed number on the agreed set, the milestone is refunded.</p>
-  </article>
+<h2>What an engagement looks like</h2>
+<p class="sub">Fixed price, fixed scope, priced per project rather than per hour — the estimate doesn't move when the model needs a second pass.</p>
+<article class="case">
+<div class="case-head">
+<h3>Knowledge-base Q&amp;A with citations</h3>
+<span class="tag">RAG · 7–21 days</span>
+</div>
+<ul>
+<li><strong>Pilot · 7 days.</strong> One document set, up to ~500 pages. Answers carry the clause they came from, and a score gate refuses <em>before</em> the model is called. Evaluation on 30 of your questions.</li>
+<li><strong>Standard · 14 days.</strong> Up to 2,000 documents, hybrid retrieval, FastAPI service in Docker, a 100-question test set, deployment on your own machine.</li>
+<li><strong>Production · 21 days.</strong> Offline or on-prem install, monitoring, network-level access control, handover runbook and one training session.</li>
+</ul>
+<p><strong>Not in scope at any tier:</strong> scanned-PDF OCR, CRM or ERP integration, SSO, mobile apps, 7×24 on-call — and any promise of 95%.</p>
+</article>
+<article class="case">
+<div class="case-head">
+<h3>Messy text → structured records</h3>
+<span class="tag">QLoRA · 8–18 days</span>
+</div>
+<ul>
+<li><strong>Pilot · 8 days.</strong> Your labels, one schema up to five fields, a JSON validator so bad output never reaches your database, field-level accuracy report.</li>
+<li><strong>Standard · 12 days.</strong> Up to ten fields, class-imbalance handling, per-class error analysis, batch CLI over your own files.</li>
+<li><strong>Production · 18 days.</strong> Multi-schema routing, a human-review queue for low-confidence records, retraining script and runbook.</li>
+</ul>
+<p><strong>On acceptance:</strong> a test set agreed in writing before any code, and 48 hours of your feedback after delivery. If a pilot misses the agreed number on the agreed set, the milestone is refunded.</p>
+</article>
 </div></section>
-
 <section id="data"><div class="wrap">
-  <h2>The data, including where it's weak</h2>
-  <p class="sub">Every figure above is reproducible, and every figure has a boundary. These are the boundaries — written down before anyone asks.</p>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>Case 1 — reviews → tickets</h3>
-      <span class="tag">1,300 train / 300 held out</span>
-    </div>
-    <ul>
-      <li><strong>Real text, partly rule-made labels.</strong> 1,300 training reviews and 300 held out, all from <code>online_shopping_10_cats</code>. The category field is the dataset's own annotation; the other four fields come from a rule table you can read line by line. They are not human annotations.</li>
-      <li><strong>Five fields, about three decisions.</strong> <code>team</code> follows <code>issue_type</code> — logistics complaints 187 map to the warehouse team 186 times — and <code>sla_hours</code> is a function of <code>priority</code> (2 / 8 / 24 ↔ P0 / P1 / P2). So 60.3% five-field-exact is closer to "three things right".</li>
-      <li><strong>What it measures:</strong> whether a model can learn a fixed written policy from messy real text. <strong>What it doesn't:</strong> agreement with human annotators — that needs a labelled set I don't have, and I won't pretend the number is that.</li>
-    </ul>
-  </article>
-
-  <article class="case">
-    <div class="case-head">
-      <h3>Case 2 — grounded Q&amp;A</h3>
-      <span class="tag">593 indexed / 255 held back</span>
-    </div>
-    <ul>
-      <li>593 CMRC2018 passages indexed into 1,771 chunks of at most 220 characters. 255 further passages are deliberately left out, and the out-of-scope questions are drawn from them.</li>
-      <li>150 answerable and 50 unanswerable questions. Recall@3 of 100% is a property of this corpus size, not a claim about a messier private one.</li>
-      <li><b>No scale claim.</b> The index is deliberately small — 593 passages. I have not run this evaluation at 3,000 passages, so nothing above should be read as surviving that: retrieval cost grows and recall@3 would not hold unchanged.</li>
-    </ul>
-  </article>
+<h2>The data, including where it's weak</h2>
+<p class="sub">Every figure above is reproducible, and every figure has a boundary. These are the boundaries — written down before anyone asks.</p>
+<article class="case">
+<div class="case-head">
+<h3>Case 1 — reviews → tickets</h3>
+<span class="tag">1,300 train / 300 held out</span>
+</div>
+<ul>
+<li><strong>Real text, partly rule-made labels.</strong> 1,300 training reviews and 300 held out, all from <code>online_shopping_10_cats</code>. The category field is the dataset's own annotation; the other four fields come from a rule table you can read line by line. They are not human annotations.</li>
+<li><strong>Five fields, about three decisions.</strong> <code>team</code> follows <code>issue_type</code> — logistics complaints 187 map to the warehouse team 186 times — and <code>sla_hours</code> is a function of <code>priority</code> (2 / 8 / 24 ↔ P0 / P1 / P2). So 60.3% five-field-exact is closer to "three things right".</li>
+<li><strong>What it measures:</strong> whether a model can learn a fixed written policy from messy real text. <strong>What it doesn't:</strong> agreement with human annotators — that needs a labelled set I don't have, and I won't pretend the number is that.</li>
+</ul>
+</article>
+<article class="case">
+<div class="case-head">
+<h3>Case 2 — grounded Q&amp;A</h3>
+<span class="tag">593 indexed / 255 held back</span>
+</div>
+<ul>
+<li>593 CMRC2018 passages indexed into 1,771 chunks of at most 220 characters. 255 further passages are deliberately left out, and the out-of-scope questions are drawn from them.</li>
+<li>150 answerable and 50 unanswerable questions. Recall@3 of 100% is a property of this corpus size, not a claim about a messier private one.</li>
+<li><b>No scale claim.</b> The index is deliberately small — 593 passages. I have not run this evaluation at 3,000 passages, so nothing above should be read as surviving that: retrieval cost grows and recall@3 would not hold unchanged.</li>
+</ul>
+</article>
 </div></section>
-
 <section id="limits"><div class="wrap">
-  <div class="honest">
-    <h2>What I don't claim</h2>
-    <p><strong>No 95%.</strong> On real, noisy text the honest starting point is 58.3% exact match, and
+<div class="honest">
+<h2>What I don't claim</h2>
+<p><strong>No 95%.</strong> On real, noisy text the honest starting point is 58.3% exact match, and
     60.3% after the failure I found was fixed. Per field it's 73–85%. A vendor quoting 95% is usually
     measuring one field on synthetic text.</p>
-    <p><strong>No production logos.</strong> These are self-directed builds on public datasets, not client
+<p><strong>No production logos.</strong> These are self-directed builds on public datasets, not client
     engagements. What transfers is the pipeline and the evaluation harness — both are in the deliverables.</p>
-    <p><strong>No scanned PDFs, no CRM integrations, no SSO.</strong> I'd rather decline than ship a
+<p><strong>No scanned PDFs, no CRM integrations, no SSO.</strong> I'd rather decline than ship a
     pipeline that turns bad OCR into confident wrong answers.</p>
-  </div>
+</div>
 </div></section>
-
 <section id="how"><div class="wrap">
-  <h2>How I work</h2>
-  <p class="sub">Fixed price, fixed scope, and a test set agreed before any code is written.</p>
-  <div class="grid3">
-    <div><b>1 · Test set first</b><span>Thirty to a hundred real questions, the target metric, and the deliverable format — agreed in writing before the first line of code.</span></div>
-    <div><b>2 · Weekly demo</b><span>A running build every week, not a status email. You see the failure cases as they appear.</span></div>
-    <div><b>3 · Evaluation report</b><span>Per-field and per-class metrics, latency, memory, and the errors I haven't fixed. The report ships with the code.</span></div>
-  </div>
+<h2>How I work</h2>
+<p class="sub">Fixed price, fixed scope, and a test set agreed before any code is written.</p>
+<div class="grid3">
+<div><b>1 · Test set first</b><span>Thirty to a hundred real questions, the target metric, and the deliverable format — agreed in writing before the first line of code.</span></div>
+<div><b>2 · Weekly demo</b><span>A running build every week, not a status email. You see the failure cases as they appear.</span></div>
+<div><b>3 · Evaluation report</b><span>Per-field and per-class metrics, latency, memory, and the errors I haven't fixed. The report ships with the code.</span></div>
+</div>
 </div></section>
-
 <footer id="contact"><div class="wrap">
-  <p class="big">Have a document set that nobody wants to read?</p>
-  <p>Email <a href="mailto:1401360873@qq.com">1401360873@qq.com</a> — or send thirty sample questions and I'll tell you
+<p class="big">Have a document set that nobody wants to read?</p>
+<p>Email <a href="mailto:1401360873@qq.com">1401360873@qq.com</a> — or send thirty sample questions and I'll tell you
   whether retrieval can answer them before you pay anything.</p>
-  <p style="margin-top:18px">Hongxin Zhang · Ruili, Yunnan, China · UTC+8 · English working proficiency</p>
+<p style="margin-top:18px">Hongxin Zhang · Ruili, Yunnan, China · UTC+8 · English working proficiency</p>
 </div></footer>
-
 </body>
 </html>
