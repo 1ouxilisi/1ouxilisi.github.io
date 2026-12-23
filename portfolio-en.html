@@ -108,6 +108,7 @@
 <nav><div class="wrap">
   <span class="brand">Hongxin Zhang</span>
   <span class="links">
+    <a href="#kernels">Kernels</a>
     <a href="#work">Work</a>
     <a href="#llm">LLM builds</a>
     <a href="#eval">Tasks</a>
@@ -141,6 +142,26 @@
     <div class="stat"><b>0 → 60.3%</b><span>exact five-field match after fine-tuning + a rule guard</span></div>
   </div>
 </div>
+
+<section id="kernels"><div class="wrap">
+  <h2>GPU kernels, measured on real hardware</h2>
+  <p class="sub">New in Dec 2026: seven hand-written Triton kernels for LLM hot paths, benchmarked on an NVIDIA GeForce RTX 5060 Laptop GPU — with the one regression left in.</p>
+
+  <article class="case">
+    <div class="case-head">
+      <h3>triton-operator-portfolio — 7 LLM kernels in Triton, with GPU benchmarks</h3>
+      <span class="tag">Triton · CUDA · PyTorch</span>
+    </div>
+    <p>Hand-written RMSNorm, Softmax, RoPE, SwiGLU, fused Add+RMSNorm, INT8 per-token dequantization and FlashAttention-2 forward in Triton. Each kernel is checked against PyTorch on GPU; FlashAttention uses IEEE fp32 dot precision to eliminate a TF32 drift. Raw JSON results, correctness outputs, rerun scripts and a 4-page PDF portfolio live in the repository.</p>
+    <div class="nums">
+      <div><b>21/21</b><span>GPU numerical checks</span></div>
+      <div><b>9.51×</b><span>best speedup vs PyTorch eager</span></div>
+      <div><b>22.1 TFLOPS</b><span>FlashAttention-2 forward</span></div>
+      <div><b>268.6 GB/s</b><span>peak effective bandwidth</span></div>
+    </div>
+    <p class="small">Setup: RTX 5060 Laptop GPU 8 GB, Triton 3.9.0, PyTorch 2.11.0+cu128 (CUDA 12.8), Python 3.13, Windows. Max absolute error ≤ 9.54e-7 across 21 CUDA tests. Speedups: fused Add+RMSNorm 9.51× / 7.91×, RoPE 6.27×, INT8 dequant 6.24×, SwiGLU 5.46×, Softmax 5.00× / 4.06×, FlashAttention-2 1.77×. Honest regression: RMSNorm at 8192×4096 runs at 0.86×. Repository: <a href="https://github.com/1ouxilisi/triton-operator-portfolio">github.com/1ouxilisi/triton-operator-portfolio</a> · <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/docs/张鸿鑫_算子作品集_Triton_7算子_GPU实测_2026-12.pdf">4-page portfolio (PDF)</a> · <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/gpu_bench.json">gpu_bench.json</a> · <a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/correctness.json">correctness.json</a></p>
+  </article>
+</div></section>
 
 <section id="work"><div class="wrap">
   <h2>Two systems, both measured on public data</h2>
