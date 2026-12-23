@@ -74,7 +74,7 @@
 
 <h2>LLM 应用作品 LLM APPLICATIONS · 2026.12</h2>
 <ul>
-  <li><b>spruce-rag-qa · RAG 文档问答</b>（FastAPI / Streamlit）— BM25 + bge-small-zh + RRF 混合检索与拒答门禁；60 题评测 Recall@5 46/46、MRR@5 0.989（BM25-only 0.973、Dense-only 0.964）；真实 LLM 30 题 Answer 25/25、拒答 5/5；13 项测试。github.com/1ouxilisi/spruce-rag-qa</li>
+  <li><b>spruce-rag-qa · RAG 文档问答</b>（FastAPI / Streamlit）— Qdrant + BM25 + bge-small-zh + RRF 混合检索与拒答门禁；60 题评测 Recall@5 46/46、MRR@5 0.989（BM25-only 0.973、Dense-only 0.964）；真实 LLM 30 题 Answer 25/25、拒答 5/5；13 项测试。github.com/1ouxilisi/spruce-rag-qa</li>
   <li><b>taskpilot-langgraph-agent · 多工具 Agent</b>（LangGraph）— 文档检索 / 只读 SQL / 邮件，<code>interrupt()</code> 人工审批与 SQLite 断点；30 条任务评测 30/30；门控消融：无门控 6/6 写操作未经审批执行、拒绝路径 0/6 写操作；真实 LLM 10/10。github.com/1ouxilisi/taskpilot-langgraph-agent</li>
   <li><b>leadflow-ai-automation · 线索自动化</b>（FastAPI / SQLite）— 邮件抽取、置信度路由、人工复核、死信重放与幂等；30 封邮件评测 30/30 路由、幂等与重放 PASS；路由消融：关键词基线 83% vs 出货 100%；真实 LLM 10/10。github.com/1ouxilisi/leadflow-ai-automation</li>
   <li><b>framepilot-vision-agent · 图文 / 视频帧流智能体</b>（Qwen3-VL / OpenCV / FastAPI）— MP4 抽帧 + SQLite 时间线；VLM 已记录图文 5/5、帧流 4/4；评测集扩到 10 图文 + 8 帧流题，OCR 基线 8/10；英文 README 与案例页。github.com/1ouxilisi/framepilot-vision-agent</li>
@@ -95,8 +95,9 @@
 
 <h2>技能与资质 SKILLS</h2>
 <dl class="kv">
-  <dt>工具技能</dt><dd>Python / Triton / CUDA / PyTorch / FastAPI / Docker / Linux / pytest / Git / matplotlib / openpyxl</dd>
-  <dt>专业方向</dt><dd>LLM 应用开发、RAG 检索增强、Agent / MCP 工具编排、GPU 算子优化、评测集与 Rubric 设计、内容安全审核；电力系统规划与 IEC 60909 短路计算</dd>
+  <dt>工具技能</dt><dd>Python / PyTorch / Triton / CUDA / FastAPI / Docker / Linux / GitHub Actions CI / pytest / Git；React / Vue3 / TypeScript / Node.js / MySQL / SQLite / Redis / Streamlit / Gradio</dd>
+  <dt>LLM 应用</dt><dd>RAG（BM25 + bge-m3 + RRF / Qdrant）、LangGraph / LangChain、MCP、QLoRA 微调、Ollama / ONNX、Qwen3-VL / YOLO11n / OpenCV</dd>
+  <dt>评测与安全</dt><dd>Rubric / 双 judge / CI 门禁、OWASP LLM Top 10、Prompt Injection / 越狱、APK/IPA 静态分析（119 规则）；Triton 算子、OpenLane / OpenROAD / Verilog、MuJoCo、IEC 60909</dd>
   <dt>工程习惯</dt><dd>接口与流程文档化、回归用例先行、指标可复现（召回率 / 误报率 / P50 延迟）</dd>
   <dt>资质主页</dt><dd>学信网在线验证报告已通过平台初步审核（2026.12）· github.com/1ouxilisi</dd>
 </dl>
