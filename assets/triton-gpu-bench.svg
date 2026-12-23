@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 845" width="1200" height="845">
+  <rect width="1200" height="845" fill="#f7f4ed"/>
+  <text x="48" y="66" font-family="SFMono-Regular,Consolas,monospace" font-size="26" letter-spacing="2" fill="#a9542f">REAL GPU BENCHMARK · 2026-12-22</text>
+  <text x="48" y="120" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="42" font-weight="700" fill="#12161c">Triton 算子 · RTX 5060 Laptop GPU</text>
+  <text x="48" y="160" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" fill="#626a76">fp16 · 对比 PyTorch eager · 21/21 数值对齐通过 · 每组均为本机实测</text>
+  <g font-family="SFMono-Regular,Consolas,monospace" font-size="23" fill="#12161c">
+    <line x1="380" y1="190" x2="380" y2="700" stroke="#c9c2b4" stroke-width="2"/>
+    <line x1="451.5" y1="190" x2="451.5" y2="700" stroke="#9aa0aa" stroke-width="2" stroke-dasharray="8 8"/>
+    <text x="455" y="184" font-size="17" fill="#626a76">1.0×</text>
+    <text x="46" y="233">Fused Add+RMSNorm</text>
+    <rect x="380" y="207" width="680" height="36" rx="5" fill="#2457d6"/>
+    <text x="1072" y="233" fill="#2457d6" font-weight="700">9.51×</text>
+    <text x="46" y="301">RoPE</text>
+    <rect x="380" y="275" width="448" height="36" rx="5" fill="#2457d6"/>
+    <text x="840" y="301" fill="#2457d6">6.27×</text>
+    <text x="46" y="369">INT8 → FP16 Dequant</text>
+    <rect x="380" y="343" width="446" height="36" rx="5" fill="#2457d6"/>
+    <text x="838" y="369" fill="#2457d6">6.24×</text>
+    <text x="46" y="437">SwiGLU</text>
+    <rect x="380" y="411" width="390" height="36" rx="5" fill="#2457d6"/>
+    <text x="782" y="437" fill="#2457d6">5.46×</text>
+    <text x="46" y="505">Softmax</text>
+    <rect x="380" y="479" width="357" height="36" rx="5" fill="#2457d6"/>
+    <text x="749" y="505" fill="#2457d6">5.00×</text>
+    <text x="46" y="573">FlashAttention-2 fwd</text>
+    <rect x="380" y="547" width="126" height="36" rx="5" fill="#a9542f"/>
+    <text x="518" y="573" fill="#a9542f">1.77×</text>
+    <text x="46" y="641">RMSNorm (4096²)</text>
+    <rect x="380" y="615" width="75" height="36" rx="5" fill="#a9542f"/>
+    <text x="467" y="641" fill="#a9542f">1.05×</text>
+  </g>
+  <line x1="48" y1="706" x2="1152" y2="706" stroke="#d9d3c7" stroke-width="2"/>
+  <text x="48" y="748" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="21" fill="#626a76">有效带宽 251.9–268.6 GB/s · FlashAttention 22.1 TFLOPS · 21/21 测试最大绝对误差 ≤ 9.54e-7</text>
+  <text x="48" y="784" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="21" fill="#a9542f">如实保留未胜出项：RMSNorm 8192×4096 = 0.86×（手写 kernel 略慢于 PyTorch）</text>
+  <text x="48" y="822" font-family="SFMono-Regular,Consolas,monospace" font-size="17" fill="#8a8f98">github.com/1ouxilisi/triton-operator-portfolio · results/gpu_bench.json</text>
+</svg>
