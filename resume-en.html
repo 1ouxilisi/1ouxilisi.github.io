@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Hongxin Zhang · Resume</title>
 <style>
-  @page { size: A4; margin: 11mm 15mm 8mm 15mm; }
+  @page { size: A4; margin: 9mm 15mm 7mm 15mm; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body { font-family: "Noto Serif CJK SC", Georgia, "Times New Roman", serif;
-         font-size: 8.9pt; line-height: 1.30; color: #1a1a1a; }
+         font-size: 8.6pt; line-height: 1.26; color: #1a1a1a; }
   h1 { font-size: 18pt; margin: 0 0 1.4mm; font-weight: 700; letter-spacing: -.005em; }
   h1 small { font-size: 9.2pt; font-weight: 400; color: #444; margin-left: 3mm; font-family: sans-serif; }
   .target { font-family: sans-serif; font-size: 9.4pt; margin-bottom: 1.2mm; }
   .contact { font-family: sans-serif; font-size: 8.4pt; color: #444;
-             border-bottom: .5pt solid #222; padding-bottom: 2mm; margin-bottom: 3mm; }
+             border-bottom: .5pt solid #222; padding-bottom: 1.4mm; margin-bottom: 2.2mm; }
   .contact span { margin-right: 4.5mm; }
   h2 { font-family: sans-serif; font-size: 7.4pt; letter-spacing: .16em; color: #8a3a12; font-weight: 700;
-       margin: 2.2mm 0 1.1mm; padding-top: 1.0mm; border-top: .5pt solid #bbb; }
+       margin: 1.6mm 0 0.8mm; padding-top: 0.6mm; border-top: .5pt solid #bbb; }
   p { margin: 0 0 1mm; }
   ul { margin: 0; padding-left: 4.4mm; }
-  li { margin: 0 0 .65mm; }
-  .item { margin-bottom: 1.7mm; }
+  li { margin: 0 0 .4mm; }
+  .item { margin-bottom: 1.1mm; }
   .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .item-title { font-weight: 700; font-size: 9.9pt; font-family: sans-serif; }
   .item-meta { font-family: sans-serif; font-size: 8.2pt; color: #555; white-space: nowrap; }
@@ -25,7 +25,7 @@
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
   .row .left { font-weight: 700; font-family: sans-serif; }
   .row .right { font-family: sans-serif; font-size: 8.4pt; color: #555; white-space: nowrap; }
-  .kv { display: grid; grid-template-columns: 24mm 1fr; gap: .6mm 2mm; font-size: 8.9pt; }
+  .kv { display: grid; grid-template-columns: 24mm 1fr; gap: .35mm 2mm; font-size: 8.6pt; }
   .kv dt { font-family: sans-serif; color: #555; }
   .kv dd { margin: 0; }
   b { font-weight: 650; }
@@ -39,13 +39,13 @@
 </head><body>
 
 <h1>Hongxin Zhang <small>Ouxi</small></h1>
-<div class="target">AI Application Engineer · Agent Development — remote, full-time / project-based</div>
+<div class="target">AI Application Engineer · Agent Development · GPU Kernels — remote, full-time / project-based</div>
 <div class="contact">
   <span>1401360873@qq.com</span><span>WeChat: ouxijunshen</span><span>github.com/1ouxilisi</span><span>1ouxilisi.github.io</span><span>Ruili, Yunnan, China · UTC+8</span>
 </div>
 
 <h2>PROFILE</h2>
-<p>Six years building model-backed systems end to end — requirements, architecture, implementation, evaluation, deployment. Domains: live-commerce compliance, automotive aftermarket, jade retail, industrial documents. I report recall, false-positive rate and P50 latency rather than feature lists. Two non-AI tracks: an SHA-256 accelerator taken from RTL to GDSII on sky130A, and citygrid, an urban grid planner that turns Chinese grid codes into executable checks. Remote only, 35 h/week.</p>
+<p>Six years building model-backed systems end to end — requirements, architecture, implementation, evaluation, deployment. Domains: live-commerce compliance, automotive aftermarket, jade retail, industrial documents. I report recall, false-positive rate and P50 latency rather than feature lists. Also: seven Triton LLM kernels measured on a real GPU (21/21 checks, best 9.51×), an SHA-256 accelerator from RTL to GDSII on sky130A, and citygrid, an urban grid planner. Remote only, 35 h/week.</p>
 
 <h2>SELECTED WORK</h2>
 
@@ -79,6 +79,7 @@
   <li><b>taskpilot-langgraph-agent — multi-tool agent with approval gate</b> (LangGraph) — document search / read-only SQL / email with interrupt() approval and SQLite checkpoint resume; 30-task eval 30/30; gate ablation: no gate runs 6/6 writes unapproved, gate + reject runs 0/6 writes; real-LLM 10/10. github.com/1ouxilisi/taskpilot-langgraph-agent</li>
   <li><b>leadflow-ai-automation — inbound lead pipeline</b> (FastAPI / SQLite) — extraction, confidence routing, human review, dead-letter replay and idempotency; 30-email eval 30/30 routing, idempotency and replay PASS; router ablation: keyword baseline 83% vs shipped 100%; real-LLM 10/10. github.com/1ouxilisi/leadflow-ai-automation</li>
   <li><b>framepilot-vision-agent — image + frame-stream agent</b> (Qwen3-VL / OpenCV / FastAPI) — MP4 sampling + SQLite timeline; VLM 5/5 image, 4/4 stream (recorded); eval set expanded to 10 images + 8 stream questions; OCR baseline 8/10; English README + case study. github.com/1ouxilisi/framepilot-vision-agent</li>
+  <li><b>triton-operator-portfolio — 7 LLM kernels in Triton</b> (Triton / CUDA / PyTorch) — RTX 5060 Laptop GPU: 21/21 checks pass (max abs error ≤ 9.54e-7), best 9.51× vs PyTorch eager, FlashAttention-2 22.1 TFLOPS; RMSNorm at 8192×4096 (0.86×) kept in the report. github.com/1ouxilisi/triton-operator-portfolio</li>
 </ul>
 
 <h2>EXPERIENCE</h2>
@@ -95,8 +96,8 @@
 
 <h2>SKILLS</h2>
 <dl class="kv">
-  <dt>Stack</dt><dd>Python, SQL, Bash; JavaScript enough to ship a front end; FastAPI, Docker, Linux, pytest, Git</dd>
-  <dt>Focus</dt><dd>LLM applications, retrieval (RAG), agent / MCP tool orchestration, eval-set and rubric design, content-safety review; power-system planning and IEC 60909 short-circuit calculation</dd>
+  <dt>Stack</dt><dd>Python, Triton, CUDA, PyTorch, SQL, Bash; FastAPI, Docker, Linux, pytest, Git</dd>
+  <dt>Focus</dt><dd>LLM applications, retrieval (RAG), agent / MCP orchestration, GPU kernel optimisation, eval-set and rubric design, content-safety review; power-system planning and IEC 60909</dd>
 </dl>
 <p class="note">Latency figures are in-process measurements on one laptop, for comparison only — not a production SLA.</p>
 
