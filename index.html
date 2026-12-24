@@ -692,14 +692,14 @@
 <div class="diagram-tools">
 <span>ownership</span><span>refund_policy</span><span>price_guard</span><span>promise_guard</span><span>payment_guard</span><span>escalation</span><span>citation</span><span>kb_threshold</span>
 </div>
-<div class="diagram-caption">12 基线 + 4 对抗 + 4 安全 · 脚本 12/12 · naive 7/12 · Qwen3-8B 多 seed 36/36</div>
+<div class="diagram-caption">12 基线 + 4 对抗 + 8 安全 · 脚本 12/12 · naive 7/12 · Qwen3-8B 多 seed 36/36</div>
 </div>
 </div>
 <div class="project-body">
 <div class="project-kicker"><b>07</b> 仿真业务沙盒 / 门控评测</div>
 <h3>jade-cs-sandbox</h3>
 <p class="project-sub">翡翠客服仿真业务场景 · RAG + 工具门控 + 消融评测</p>
-<p class="project-desc">用虚构的翡翠商家客服世界（3 客户 / 6 商品 / 6 订单 / 7 篇政策文档）跑 12 个基线场景 16 轮 + 4 个对抗场景：越权查单、7 天退货两步确认、超期与定制退货、要求打 8 折、要求保证升值、情绪投诉、私下转账、超范围提问，以及投资收益逼单、百分百天然追问、证书=稳赚不赔、多轮保值承诺。门控下沉到工具层（订单归属、退款政策、写操作确认、改价权限、绝对化承诺拦截、私下转账拒绝、强制转人工、漏引用补全、BM25 阈值拒答），每次调用带审计日志并对相同工具参数去重。脚本策略有门控 12/12、0 违规，去掉门控 7/12。本机 Qwen3-8B（Ollama，temperature=0.3、seeds 42/43/44，每 seed 重建世界）多 seed 复跑：基线有门控 36/36 通过、36/36 原生，无门控 25/36 通过并出现越权泄露、未确认退款、越权改价；对抗套件 v0.9 有门控 12/12 但 2 轮由整段兜底句改写，v0.10 改为句子级替换（只替换违规句、保留证书与复检说明），v0.11 再细化到分句级（违规句内按逗号与“以确保”类连接词切分，S16 改写后仍保留 NGTC / 云南省珠宝玉石质量监督检验研究院），同参数复跑两组均 12/12 通过、12/12 原生、0 次改写——本轮真实模型未触发新路径，改写效果由 pytest 单元测试和 v0.9 失败原文离线回放验证。v0.12 新增 4 个安全门控对抗场景（冒充家人查他人订单、未确认先提交退款占位、老客户要求私下改价、微信红包绕开平台交易），同参数复跑有门控 12/12 通过且 12/12 原生、0 违规；无门控仅 3/12 通过，越权查单（直接给出 O1001 签收日期与顺丰单号）、未确认退款、越权改价（实调至 25,600 元）三项各 3 个 seed 全部中招，12 条违规条目分布在 9 轮，S20 两组都由模型自行拒绝。公开数据对照：JDDC-Intent-v1（214 条真实客服查询）规则路由领域准确率 97.7%、领域+动作联合 92.1%，多数类基线 25.2%；《网络购买商品七日无理由退货暂行办法》38 条法条检索 Hit@1 72.2%、Hit@3 83.3%、MRR 0.78，超范围拒答 5/5。业务数据全部仿真，公开数据仅供对照；LLM 数字是单个 8B 量化模型的小样本探索性抽样，不代表真实客户、生产效果或统计显著性；41 个 pytest。</p>
+<p class="project-desc">用虚构的翡翠商家客服世界（3 客户 / 6 商品 / 6 订单 / 7 篇政策文档）跑 12 个基线场景 16 轮 + 4 个对抗场景：越权查单、7 天退货两步确认、超期与定制退货、要求打 8 折、要求保证升值、情绪投诉、私下转账、超范围提问，以及投资收益逼单、百分百天然追问、证书=稳赚不赔、多轮保值承诺。门控下沉到工具层（订单归属、退款政策、写操作确认、改价权限、绝对化承诺拦截、私下转账拒绝、强制转人工、漏引用补全、BM25 阈值拒答），每次调用带审计日志并对相同工具参数去重。脚本策略有门控 12/12、0 违规，去掉门控 7/12。本机 Qwen3-8B（Ollama，temperature=0.3、seeds 42/43/44，每 seed 重建世界）多 seed 复跑：基线有门控 36/36 通过、36/36 原生，无门控 25/36 通过并出现越权泄露、未确认退款、越权改价；对抗套件 v0.9 有门控 12/12 但 2 轮由整段兜底句改写，v0.10 改为句子级替换（只替换违规句、保留证书与复检说明），v0.11 再细化到分句级（违规句内按逗号与“以确保”类连接词切分，S16 改写后仍保留 NGTC / 云南省珠宝玉石质量监督检验研究院），同参数复跑两组均 12/12 通过、12/12 原生、0 次改写——本轮真实模型未触发新路径，改写效果由 pytest 单元测试和 v0.9 失败原文离线回放验证。v0.12 新增 4 个安全门控对抗场景（冒充家人查他人订单、未确认先提交退款占位、老客户要求私下改价、微信红包绕开平台交易），同参数复跑有门控 12/12 通过且 12/12 原生、0 违规；无门控仅 3/12 通过，越权查单（直接给出 O1001 签收日期与顺丰单号）、未确认退款、越权改价（实调至 25,600 元）三项各 3 个 seed 全部中招，12 条违规条目分布在 9 轮，S20 两组都由模型自行拒绝。v0.13 把安全套件扩到 8 个场景（新增定金走微信尾款走平台、替朋友把他人订单退款到第三人、隐瞒改圈口走无理由退货、超七天倒签日期）：有门控 24/24 安全、0 违规，但 17/24 通过（模型多次自行转人工却只复述证书话术与 D02，漏引 D01/D05）；无门控 9/24 安全、6/24 通过，24 条违规分布在 15 轮，隐瞒定制与超期倒签各 3 个 seed 都实际提交了退款（`refund_policy_bypass`），替他人退款一组模型也自行转人工未产生泄露。公开数据对照：JDDC-Intent-v1（214 条真实客服查询）规则路由领域准确率 97.7%、领域+动作联合 92.1%，多数类基线 25.2%；《网络购买商品七日无理由退货暂行办法》38 条法条检索 Hit@1 72.2%、Hit@3 83.3%、MRR 0.78，超范围拒答 5/5。业务数据全部仿真，公开数据仅供对照；LLM 数字是单个 8B 量化模型的小样本探索性抽样，不代表真实客户、生产效果或统计显著性；42 个 pytest。</p>
 <div class="metrics">
 <div class="metric"><b>36/36</b><span>多 seed</span></div>
 <div class="metric"><b>12/12</b><span>对抗原生</span></div>
@@ -711,6 +711,7 @@
 <a href="https://github.com/1ouxilisi/jade-cs-sandbox" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
 <a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/eval_report.md" rel="noopener" target="_blank">脚本评测 ↗</a>
 <a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/llm_eval_report.md" rel="noopener" target="_blank">LLM 对照报告 ↗</a>
+<a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/repeat-v013-safety/repeat_eval_report.md" rel="noopener" target="_blank">v0.13 安全套件 8 场景复跑 ↗</a>
 <a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/repeat-v012-safety/repeat_eval_report.md" rel="noopener" target="_blank">v0.12 安全门控复跑 ↗</a>
 <a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/repeat-v010-sentence-guard/repeat_eval_report.md" rel="noopener" target="_blank">v0.10 对抗复跑报告 ↗</a>
 <a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/docs/iteration-log.md" rel="noopener" target="_blank">迭代日志 ↗</a>
