@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG 答得看起来对，为什么验收还是过不了？· 张鸿鑫</title>
+<meta name="description" content="跑完 60 道题后，我发现 RAG 评测最容易漏掉的 4 件事：小语料 Recall@5 饱和、拒答要拆两类、LLM judge 需人工抽查、检索确定性与生成方差。">
+<style>
+  :root{
+    --ink:#17140f;
+    --muted:#6f675b;
+    --faint:#9a9184;
+    --line:#e4dfd4;
+    --bg:#fcfbf8;
+    --paper:#efece5;
+    --accent:#a63d1f;
+    --accent-soft:#f4e7e1;
+    --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,serif;
+    --sans:"Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0;background:var(--paper)}
+  body{font-family:var(--sans);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(166,61,31,.35)}
+  a:hover{color:var(--accent)}
+  .page{width:880px;max-width:calc(100% - 32px);margin:32px auto;background:var(--bg);padding:42px 68px 46px;
+        box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 48px rgba(40,32,20,.10)}
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .brand{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.05em;white-space:nowrap}
+  .brand .alias{color:var(--faint);font-weight:400;font-size:14px;letter-spacing:.02em}
+  .nav{font-size:12px;color:var(--muted);text-align:right;line-height:1.9}
+  .nav a{border-bottom:0;margin-left:14px}
+  .eyebrow{margin-top:30px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  h1{font-family:var(--serif);font-size:43px;line-height:1.22;margin:10px 0 0;max-width:740px;font-weight:600;letter-spacing:.01em}
+  .meta{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--faint)}
+  .prose{margin-top:10px;font-size:15.5px;line-height:2;color:#352f27}
+  .prose p{margin:17px 0}
+  .prose blockquote{margin:24px 0 24px;padding:2px 0 2px 18px;border-left:3px solid var(--accent);
+                    font-family:var(--serif);font-size:21px;line-height:1.8;color:#3d372e}
+  .prose blockquote p{margin:0}
+  .prose h2{margin:38px 0 12px;font-family:var(--serif);font-size:25px;line-height:1.45;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:7px}
+  .prose h3{margin:28px 0 8px;font-family:var(--serif);font-size:19px}
+  .prose ul,.prose ol{margin:12px 0 18px;padding-left:25px}
+  .prose li{margin:7px 0}
+  .prose strong{font-weight:600;color:#17140f}
+  .prose code{font-family:var(--mono);font-size:.88em;background:#f1ede4;padding:2px 5px;border-radius:2px}
+  .prose table{width:100%;border-collapse:collapse;margin:18px 0 20px;font-size:13px;line-height:1.7}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+  .prose th{background:#f3efe7;font-weight:600}
+  .prose tr:nth-child(even) td{background:#fbf9f4}
+  .prose a{color:var(--accent);overflow-wrap:anywhere}
+  .cta{margin-top:38px;background:#17140f;color:#f7f3ea;padding:26px 28px;display:flex;justify-content:space-between;gap:24px;align-items:center}
+  .cta h2{margin:0;font-family:var(--serif);font-size:22px;color:#fff;font-weight:600}
+  .cta p{margin:7px 0 0;font-size:13px;line-height:1.85;color:#c8c0b3;max-width:560px}
+  .cta .links{text-align:right;font-size:12px;line-height:2.05;color:#d7d0c4;white-space:nowrap}
+  .cta .links a{color:#f7f3ea;border-color:rgba(255,255,255,.35)}
+  footer{margin-top:32px;border-top:1.5px solid var(--ink);padding-top:15px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+  footer .f-l{font-family:var(--serif);font-size:13.5px;letter-spacing:.04em}
+  footer .f-r{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+  @media screen and (max-width:760px){
+    html,body{background:var(--bg)}
+    .page{width:auto;max-width:none;margin:0;padding:26px 22px 32px;box-shadow:none}
+    .topbar{flex-direction:column;gap:8px}
+    .nav{text-align:left}
+    .nav a{margin:0 12px 0 0}
+    h1{font-size:32px;line-height:1.28}
+    .prose{font-size:15px;line-height:1.95}
+    .prose blockquote{font-size:18px}
+    .prose h2{font-size:22px}
+    .prose table{font-size:12px;display:block;overflow-x:auto}
+    .cta{flex-direction:column;align-items:flex-start}
+    .cta .links{text-align:left;white-space:normal}
+    footer{flex-direction:column;gap:6px;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <div class="brand">张鸿鑫 <span class="alias">/ Hongxin Zhang</span></div>
+    <div class="nav">
+      <a href="./services.html">服务与报价</a>
+      <a href="./rag-eval-audit.html">RAG 评测试点</a>
+      <a href="https://github.com/1ouxilisi">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="eyebrow">Tech Note · RAG Evaluation · 2026.12</div>
+  <h1>RAG 答得看起来对，为什么验收还是过不了？</h1>
+  <div class="meta">张鸿鑫 · 独立 AI 工程师 · 项目 spruce-rag-qa</div>
+
+  <article class="prose">
+<blockquote>
+<p>跑完 60 道题后，我发现评测最容易漏掉的 4 件事</p>
+</blockquote>
+<p>很多 RAG 项目演示时都很顺：上传文档、提问、模型给出带引用的回答。但一到客户验收或版本复盘，问题就来了：</p>
+<ul>
+<li>客户问“为什么上周能搜到的条款，这周搜不到了？”</li>
+<li>资料里明明没有答案，模型还是编了一段；</li>
+<li>改了 rerank 或 prompt 之后，看起来更顺，但不知道有没有变差；</li>
+<li>报告里只有“效果不错”，没有能复跑的指标。</li>
+</ul>
+<p>我把自己公开项目 <code>spruce-rag-qa</code> 的 60 题评测跑完后，发现评测本身有 4 个很容易被忽略的点。它们比“再换一个更大的模型”更值得先处理。</p>
+<h2>1. 小语料上，Recall@5 很容易饱和</h2>
+<p>项目语料是 11 篇单 chunk 文档。检索消融结果如下：</p>
+<table>
+<thead>
+<tr>
+<th>Retriever</th>
+<th>Recall@5</th>
+<th>MRR@5</th>
+<th>Hit@1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BM25 only</td>
+<td>46/46 = 100%</td>
+<td>0.973</td>
+<td>44/46 = 95.7%</td>
+</tr>
+<tr>
+<td>Dense only（bge-small-zh-v1.5）</td>
+<td>46/46 = 100%</td>
+<td>0.964</td>
+<td>43/46 = 93.5%</td>
+</tr>
+<tr>
+<td>Hybrid RRF</td>
+<td>46/46 = 100%</td>
+<td>0.989</td>
+<td>45/46 = 97.8%</td>
+</tr>
+</tbody>
+</table>
+<p>如果只看 Recall@5，三种方案全都是 100%，仿佛没有差别。但看 Hit@1 和 MRR@5，Hybrid RRF 才是更好的：正确文档更靠前。</p>
+<p>所以评测集不是“题越多越好”，而是要看语料规模和指标是否匹配。语料小的时候，<strong>Hit@1 / MRR@5 往往比 Recall@5 更能区分方案</strong>；语料变大后，再重点看 Recall@5 是否掉。</p>
+<h2>2. 拒答不是一句 prompt，要拆成两类问题测</h2>
+<p>60 题里包含 46 道可答题和 14 道不可答题。一个很反直觉的结果是：</p>
+<ul>
+<li>只靠 dense similarity threshold，14 道不可答题里正确拒答 <strong>0/14</strong>；</li>
+<li>因为这 14 题都和语料主题很接近，不是“明显跑题”的问题；</li>
+<li>真正让它们拒答的是 LLM prompt 里的“资料中未提及”约束；</li>
+<li>而 threshold 更擅长拦住明显离题的问题：在合成测试里拦住了 10/12 道 off-topic 探针。</li>
+</ul>
+<p>这意味着，“拒答准确率”不能只用一个总分糊过去。至少要拆成：</p>
+<ol>
+<li><strong>明显跑题</strong>：可以用相似度阈值或规则直接拦；</li>
+<li><strong>主题接近但资料里没写</strong>：需要看 prompt、上下文约束和模型是否愿意说“不知道”。</li>
+</ol>
+<p>前者是工程阈值，后者是行为约束，测试方法和修复手段都不一样。</p>
+<h2>3. LLM judge 会误判，必须人工抽查</h2>
+<p>30 题完整 run 里有一道题：标准答案是“标准产品，并且尚未上传任何客户数据”，模型回答“尚未上传任何客户数据”。最初 LLM judge 判了错，因为回答少了“标准产品”这个限定；人工复核后认为核心事实一致，允许不矛盾的补充，于是修正了 judge 口径。</p>
+<p>这不是说 LLM judge 不能用，而是它不能直接当最终真理。比较稳的做法是：</p>
+<ul>
+<li>先定义清楚“核心事实一致即可”还是“必须逐字匹配”；</li>
+<li>对判错的题做人工抽查；</li>
+<li>把 judge 口径写进报告；</li>
+<li>每次改 judge prompt 后，固定用一组样本重跑。</li>
+</ul>
+<h2>4. 检索是确定性的，生成不是</h2>
+<p>在重复运行中，检索侧 Recall@5 保持 25/25，MRR@5 稳定在 0.980；LLM 答案侧存在轻微的 run-to-run 方差。这带来一个很实用的报告原则：</p>
+<ul>
+<li>检索指标和答案生成指标分开汇报；</li>
+<li>回归门禁优先卡确定性的检索指标；</li>
+<li>生成侧指标允许小波动，但要记录波动范围；</li>
+<li>不要拿一次运行的结果，宣布一个微小提升就是“优化成功”。</li>
+</ul>
+<h2>我的最小评测流程</h2>
+<p>不需要一开始就搭大平台，先做这 5 步：</p>
+<ol>
+<li>准备 20–30 道真实问题，其中至少 20% 是“资料里没有答案”的不可答题；</li>
+<li>为每道可答题标一个 gold doc，为不可答题标 <code>answerable=false</code>；</li>
+<li>导出当前系统的 <code>retrieved_doc_ids</code> 和 <code>answer</code>；</li>
+<li>用纯 Python 脚本计算 Recall@5、MRR@5、拒答准确率；</li>
+<li>每次只改一个变量（chunk / embedding / rerank / prompt），改完用同一套题复跑。</li>
+</ol>
+<p>公开代码和样例结果都在这里：</p>
+<ul>
+<li>项目：<a href="https://github.com/1ouxilisi/spruce-rag-qa" target="_blank" rel="noopener">https://github.com/1ouxilisi/spruce-rag-qa</a></li>
+<li>样例报告（虚构公司“云杉数据”，不是真实客户数据）：<a href="https://1ouxilisi.github.io/rag-eval-sample-report.html" target="_blank" rel="noopener">https://1ouxilisi.github.io/rag-eval-sample-report.html</a></li>
+</ul>
+<p>如果你正在做企业知识库、客服 FAQ 或文档问答，也欢迎直接发我 3 个真实问题，我可以先帮你看看值不值得做一次完整的评测。</p>
+  </article>
+
+  <div class="cta">
+    <div>
+      <h2>正在做 RAG / 企业知识库？</h2>
+      <p>如果你正在做企业知识库、客服 FAQ 或文档问答，可以先发我 3 个真实问题，看看值不值得做一次完整的验收评测。</p>
+    </div>
+    <div class="links">
+      <div><a href="./rag-eval-audit.html">RAG 交付验收与回归评测 →</a></div>
+      <div><a href="./rag-eval-sample-report.html">样例诊断报告 →</a></div>
+      <div><a href="https://github.com/1ouxilisi/spruce-rag-qa">spruce-rag-qa ↗</a></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-l">张鸿鑫 · 独立 AI 工程师 · 只接全远程</div>
+    <div class="f-r">RAG Evaluation · Field Note · 2026.12</div>
+  </footer>
+</div>
+</body>
+</html>
