@@ -1,0 +1,24 @@
+name: apply-portfolio-en-fix-20261225
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-portfolio-en-fix-20261225.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and commit portfolio-en.html
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/y6QULFXUbT" -o portfolio-en.html
+          grep -q 'llmsec' portfolio-en.html
+          test "$(wc -c < portfolio-en.html)" = "52941"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio-en.html
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "portfolio-en: add llmsec to B-line same-line list" && git push; fi
