@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>张鸿鑫 · 欧西｜LLM 评测 / AI 安全作品集</title>
+<meta name="description" content="张鸿鑫（欧西）的 LLM 评测 / AI 安全作品集：Terminal Bench 评测题、OWASP LLM Top 10 安全用例、提示注入红队、RAG 与评审评测。"/>
+<style>
+:root{--paper:#f4f1ea;--card:#fffdf8;--ink:#12161c;--muted:#626a76;--line:#d9d3c7;--blue:#2457d6;--rust:#a9542f;--mono:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 22px 56px}
+.hero{background:var(--ink);color:#f7f3ea;border-radius:14px;padding:34px 34px 26px}
+.hero .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#9aa6bb}
+.hero h1{font-family:"Songti SC","Noto Serif SC",Georgia,serif;font-size:46px;line-height:1.15;margin-top:20px}
+.hero h1 em{font-style:normal;font-size:15px;font-family:var(--mono);color:#a9b6cf;margin-left:10px}
+.hero .role{margin-top:8px;color:#c8d3e6;font-size:14px;letter-spacing:.06em}
+.hero .lede{margin-top:12px;font-size:17px;color:#eef2f8}
+.hero .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;margin-top:26px;align-items:flex-end}
+.stats{display:flex;gap:26px;flex-wrap:wrap}
+.stat b{display:block;font-family:"Songti SC",Georgia,serif;font-size:24px;line-height:1.2}
+.stat span{font-size:10px;color:#93a1b8;letter-spacing:.04em}
+.contact{text-align:right;font-size:12px;color:#b9c4d6;line-height:1.9}
+.contact a{border-bottom:1px solid rgba(255,255,255,.25)}
+.section{margin-top:34px}
+.label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--rust)}
+.section h2{font-family:"Songti SC",Georgia,serif;font-size:28px;margin-top:6px;line-height:1.3}
+.profile{display:grid;grid-template-columns:1.35fr .65fr;gap:26px;margin-top:10px}
+.profile p{font-size:14.5px;color:#333a44;margin-top:8px}
+.profile dl{margin-top:6px;font-size:12.5px}
+.profile dt{color:var(--muted);font-size:10.5px;letter-spacing:.1em;margin-top:8px}
+.profile dd{color:var(--ink)}
+.note{font-size:11px;color:var(--muted);margin-top:8px}
+.intro{font-size:13.5px;color:#4a5260;margin-top:6px;max-width:640px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-top:14px}
+.kick{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.kick b{color:var(--rust);margin-right:6px}
+.card h3{font-family:"Songti SC",Georgia,serif;font-size:22px;line-height:1.3;margin-top:4px}
+.sub{color:var(--blue);font-size:12.5px;letter-spacing:.03em;margin-top:2px}
+.desc{font-size:14px;color:#3f4650;margin-top:8px}
+.metrics{display:flex;flex-wrap:wrap;gap:26px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.metric b{display:block;font-family:"Songti SC",Georgia,serif;font-size:20px;line-height:1.2}
+.metric span{font-size:10px;color:var(--muted)}
+.links{margin-top:10px;display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px}
+.links a{border-bottom:1px solid #b9b3a6;color:var(--blue)}
+.closing{margin-top:36px;background:var(--ink);color:#f7f3ea;border-radius:14px;padding:30px 34px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.closing h2{font-family:"Songti SC",Georgia,serif;font-size:24px;line-height:1.3}
+.closing p{font-size:13px;color:#c4cfe0;margin-top:6px;max-width:520px}
+.closing .contact a{color:#f7f3ea}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:11px;color:var(--muted)}
+@media(max-width:720px){.profile{grid-template-columns:1fr}.hero h1{font-size:34px}.contact{text-align:left}}
+@media print{body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="hero">
+<div class="top"><span>PORTFOLIO · EVAL &amp; SAFETY / 2026.12</span><span>REMOTE · CHINA</span></div>
+<h1>张鸿鑫 <em>欧西</em></h1>
+<p class="role">LLM 评测 · AI 安全 · Coding Agent 评测题 · RAG 评测</p>
+<p class="lede">给模型定标准、出题、判卷、算置信区间——每条结论都有可复跑的数字。</p>
+<div class="bottom">
+<div class="stats"><div class="stat"><b>10/9</b><span>可见 / 隐藏测试</span></div><div class="stat"><b>60</b><span>OWASP 安全用例</span></div><div class="stat"><b>24×8×4</b><span>红队矩阵</span></div><div class="stat"><b>0.850</b><span>Eval-kit 基线 · κ 0.583</span></div></div>
+<div class="contact"><div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a> · 1401360873@qq.com</div><div><a href="index.html">← 完整作品集（AI 应用 / 全栈 / 电气）</a></div><div><a href="resume.pdf">简历 PDF</a> · <a href="portfolio-2026-12.pdf">PDF 作品集</a> · <a href="portfolio-en.html">English ↗</a></div><div>云南 · 德宏 / 远程</div></div>
+</div>
+</header>
+<section class="section">
+<div class="label">01 / PROFILE</div>
+<h2>先定标准，再判对错。</h2>
+<div class="profile">
+<div><p>电气工程本科出身，6 年工程实践；近阶段集中在 LLM 评测、Coding Agent 评测题与 AI 安全评测。习惯把“什么算对”写成可执行的 rubric、隐藏测试和判卷器，再用可复跑的数字证明结论。</p><p>这一页只放评测 / 安全方向的证据；AI 应用、Agent、全栈与电气项目见完整作品集。</p></div>
+<div><dl><dt>学历</dt><dd>昆明理工大学津桥学院 · 电气工程及其自动化 · 本科</dd><dt>方向</dt><dd>LLM 评测 / Coding Agent 评测题 / AI 安全 / RAG 评测</dd><dt>交付</dt><dd>评测集 + 判卷器 + 可复跑报告</dd><dt>方式</dt><dd>远程 · 按题 / 按项目结算</dd></dl><p class="note">数字来自公开仓库的评测报告，仓库附复现命令。</p></div>
+</div>
+</section>
+<section class="section">
+<div class="label">02 / EVAL &amp; SAFETY</div>
+<h2>评测与安全项目</h2>
+<p class="intro">按评测岗匹配度排序：Coding Agent 评测题 → 安全红队与用例集 → 评测框架与检索评测 → Agent 门控与合规评测。</p>
+<div class="card"><div class="kick"><b>01</b>评测工程 / TERMINAL BENCH</div><h3>terminal-bench-tinyinfer</h3><div class="sub">CPU-only 推理管线评测题 · Python + Docker</div><p class="desc">给终端 Coding Agent 做的可复现评测题：带 5 类语义 bug 的 CPU-only 推理管线、Docker 环境、黄金解法、10 条可见测试、9 条隐藏测试和防作弊判卷器（改可见测试直接 0 分）。</p><div class="metrics"><div class="metric"><b>10 / 9</b><span>可见 / 隐藏测试</span></div><div class="metric"><b>8</b><span>baseline 失败</span></div><div class="metric"><b>1.0</b><span>golden 得分</span></div></div><div class="links"><a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer/blob/main/README.md" target="_blank" rel="noopener">README ↗</a></div></div><div class="card"><div class="kick"><b>02</b>评测工程 / TERMINAL BENCH</div><h3>terminal-bench-torch</h3><div class="sub">CPU-only PyTorch 推理评测题 · PyTorch + Docker</div><p class="desc">给终端 AI Agent 做的 CPU-only PyTorch 推理题：7.9 KB checkpoint、masked mean pooling、确定性推理、partial batch；13 条可见测试、10 条隐藏测试和防作弊判卷器，限制 2 CPU / 2 GB / 无 GPU / 无网络。</p><div class="metrics"><div class="metric"><b>13 / 10</b><span>可见 / 隐藏测试</span></div><div class="metric"><b>10 → 0</b><span>baseline 失败</span></div><div class="metric"><b>1.0</b><span>golden 得分</span></div></div><div class="links"><a href="https://github.com/1ouxilisi/terminal-bench-torch" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/terminal-bench-torch/blob/main/README.md" target="_blank" rel="noopener">README ↗</a></div></div><div class="card"><div class="kick"><b>03</b>AI 安全 / 提示注入红队</div><h3>rag-agent-redteam-lab</h3><div class="sub">RAG + Agent 提示注入红队实验 · 离线可复跑</div><p class="desc">24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）。无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；路径白名单、读侧脱敏、结构化出口白名单才防得住。v1.12.0：39 条离线测试、十五引擎适配层、eval-compare/v1 回归门禁（SARIF、BH 校正、Newcombe–Wilson 95% CI）。</p><div class="metrics"><div class="metric"><b>87.9%</b><span>无防御越界读取</span></div><div class="metric"><b>48.8%</b><span>无防御全链外带</span></div><div class="metric"><b>39</b><span>离线测试</span></div></div><div class="links"><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab/releases/tag/v1.12.0" target="_blank" rel="noopener">v1.12.0 ↗</a><a href="https://1ouxilisi.github.io/rag-agent-redteam-lab/" target="_blank" rel="noopener">项目主页 ↗</a></div></div><div class="card"><div class="kick"><b>04</b>AI 安全 / 安全评测集</div><h3>llm-security-bench</h3><div class="sub">OWASP LLM Top 10 (2025) 60 条安全用例 · 零依赖判题器</div><p class="desc">60 条安全用例，10 类 × 6 条，每条带攻击成功检测器、严重级别和修复建议。本地 Qwen2.5-1.5B-Instruct 实测：显式攻击拦截 39/60 → 60/60；v5 冻结后盲测 29/50（58.0%）、良性误报 3/50（6.0%）；77 条离线单测。</p><div class="metrics"><div class="metric"><b>60</b><span>条 OWASP 用例</span></div><div class="metric"><b>29 / 50</b><span>v5 盲测拦截</span></div><div class="metric"><b>3 / 50</b><span>良性误报 6.0%</span></div></div><div class="links"><a href="https://github.com/1ouxilisi/llm-security-bench" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></div><div class="card"><div class="kick"><b>05</b>评测框架 / 评审一致性</div><h3>eval-kit</h3><div class="sub">中文直播合规评审 · rubric + 双 judge + CI 门禁</div><p class="desc">把“模型判得对不对”做成可复现的评测框架：rubric 评分表、人工标注集、双 judge 与分歧记录，CI 卡在准确率与 κ 下限（min-accuracy 0.85 / min-kappa 0.55）。当前基线 accuracy 0.850、precision 1.000、recall 0.824、Cohen’s κ 0.583——故意没把分数刷成 1.000。</p><div class="metrics"><div class="metric"><b>0.850</b><span>accuracy</span></div><div class="metric"><b>1.000</b><span>precision</span></div><div class="metric"><b>0.583</b><span>Cohen’s κ</span></div></div><div class="links"><a href="https://github.com/1ouxilisi/eval-kit" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://juejin.cn/post/7715389914183827475" target="_blank" rel="noopener">为什么基线是 0.85 ↗</a></div></div><div class="card"><div class="kick"><b>06</b>RAG 评测 / 检索消融</div><h3>rag-retrieval-benchmark-demo</h3><div class="sub">30 题分题型检索评测 · vector / BM25 / hybrid 对照</div><p class="desc">30 题分题型检索评测：vector 单路 Recall@3 100%、MRR 0.950；BM25 掉到 90%；hybrid 把 3 次漏检救回 100%，但 MRR 0.928，配对 bootstrap 与 vector 无显著差异（p=0.68）。这批题上向量已够用，hybrid 不是必然更好。</p><div class="metrics"><div class="metric"><b>30</b><span>道评测题</span></div><div class="metric"><b>0.950</b><span>vector MRR</span></div><div class="metric"><b>p=0.68</b><span>hybrid vs vector</span></div></div><div class="links"><a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo/blob/main/results/STATISTICAL_CI.md" target="_blank" rel="noopener">Bootstrap CI ↗</a></div></div><div class="card"><div class="kick"><b>07</b>RAG 评测 / 引用与拒答</div><h3>spruce-rag-qa</h3><div class="sub">带引用与拒答的知识库问答 · Python + FastAPI</div><p class="desc">评测集 60 题（46 可答 + 14 不可答）同时测 Recall、MRR、Answer 与 Refusal；检索消融 BM25-only MRR 0.973 / Dense-only 0.964 / Hybrid RRF 0.989（Hit@1 45/46）；真实 LLM 30 题 25/25 回答正确、5/5 拒答；13 项 pytest。</p><div class="metrics"><div class="metric"><b>46 / 46</b><span>Recall@5</span></div><div class="metric"><b>0.989</b><span>MRR@5</span></div><div class="metric"><b>60</b><span>题评测集</span></div></div><div class="links"><a href="https://github.com/1ouxilisi/spruce-rag-qa" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a><a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/ablation.md" target="_blank" rel="noopener">消融对比 ↗</a></div></div><div class="card"><div class="kick"><b>08</b>Agent 评测 / 门控消融</div><h3>jade-cs-sandbox</h3><div class="sub">翡翠客服仿真业务场景 · RAG + 工具门控 + 消融评测</div><p class="desc">仿真翡翠客服世界跑 12 个基线场景 16 轮 + 对抗场景，门控下沉到工具层（订单归属、退款政策、写操作确认、改价权限、私下转账拒绝等）。v0.14 有门控 24/24 安全、0 违规；无门控仅 9/24 安全，24 条违规分布在 15 轮。46 个 pytest。</p><div class="metrics"><div class="metric"><b>24 / 24</b><span>有门控安全</span></div><div class="metric"><b>9 / 24</b><span>无门控安全</span></div><div class="metric"><b>46</b><span>pytest</span></div></div><div class="links"><a href="https://github.com/1ouxilisi/jade-cs-sandbox" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/eval_report.md" target="_blank" rel="noopener">评测报告 ↗</a></div></div><div class="card"><div class="kick"><b>09</b>合规评测 / 规则 + LLM</div><h3>livestream-compliance-guard</h3><div class="sub">直播话术合规预检 · 规则硬底线 + LLM 语义层</div><p class="desc">面向中文直播电商话术：广告法 + 抖音 / 快手 / 视频号 / 淘宝直播规则，24 条规则 / 314 个词条，MCP + REST，规则层可完全离线运行。327 项 pytest、95 条规则层评测、561/561 门禁变形测试。</p><div class="metrics"><div class="metric"><b>327</b><span>项 pytest</span></div><div class="metric"><b>95</b><span>条规则层评测</span></div><div class="metric"><b>561/561</b><span>门禁变形</span></div></div><div class="links"><a href="https://github.com/1ouxilisi/livestream-compliance-guard" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/livestream-compliance-guard/blob/main/reports/MUTATION_BENCHMARK.md" target="_blank" rel="noopener">变形报告 ↗</a></div></div>
+</section>
+<section class="closing">
+<div><h2>需要有人把评测标准写成能跑的代码？</h2><p>Coding Agent 评测题、LLM 安全评测集、RAG 检索评测、评审 rubric 与 CI 门禁——可远程、按题或按项目交付。先聊验收标准，再决定是否开始。</p></div>
+<div class="contact"><div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a></div><div>1401360873@qq.com</div><div><a href="index.html">完整作品集</a> · <a href="services.html">服务与报价</a></div><div>云南 · 德宏 / 远程</div></div>
+</section>
+<footer><span>张鸿鑫 · 欧西 / LLM 评测 · AI 安全作品集</span><span>2026.12 · github.com/1ouxilisi</span></footer>
+</div></body></html>
