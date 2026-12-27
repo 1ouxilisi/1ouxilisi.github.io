@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>doc-extraction-lite — Python field extractor without an LLM</title>
+<meta name="description" content="A tiny, dependency-free Python field extractor that turns bid notices into structured JSON. Free lite edition (MIT). Full toolkit launching soon.">
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --panel-2: #1d212a;
+    --text: #e8eaed;
+    --muted: #9aa0aa;
+    --line: #2a2f3a;
+    --accent: #7dd3fc;
+    --accent-2: #a7f3d0;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 48px 0 24px; }
+  .eyebrow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .pill {
+    display: inline-block; padding: 3px 10px; border: 1px solid var(--line);
+    border-radius: 999px; color: var(--muted); font-size: 12px; letter-spacing: .02em;
+  }
+  h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .lede { color: var(--muted); font-size: 18px; max-width: 680px; margin: 0 0 28px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600;
+    border: 1px solid var(--line); color: var(--text); background: var(--panel);
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #0b1220; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  main { padding-bottom: 56px; }
+  section { padding: 36px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 22px; margin: 0 0 16px; letter-spacing: -0.01em; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  pre {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.55;
+  }
+  code { font-family: var(--mono); font-size: 0.92em; }
+  p code, li code { background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .notice {
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent-2);
+    border-radius: 10px; padding: 18px; display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  }
+  .notice strong { color: var(--accent-2); }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    header { padding-top: 32px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">
+      <span class="pill">Open source · MIT</span>
+      <span class="pill">Python 3.9+ · stdlib only</span>
+      <span class="pill">No LLM required</span>
+    </div>
+    <h1>Turn bid notices into structured JSON — without an LLM.</h1>
+    <p class="lede">A tiny, dependency-free Python field extractor: point it at a plain-text notice, load a JSON field config, get structured output back. Free lite edition, five fields, one template.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/1ouxilisi/doc-extraction-lite">View on GitHub</a>
+      <a class="btn" href="#quick-start">Quick start</a>
+      <a class="btn" href="#full-toolkit">Full toolkit</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Config-driven</h3>
+        <p>Each field is an object in a JSON file: a key, a label, a required flag and an ordered list of regex patterns.</p>
+      </div>
+      <div class="card">
+        <h3>Zero dependencies</h3>
+        <p>One script, standard library only. Python 3.9+. No <code>pip install</code>, no API key, no network.</p>
+      </div>
+      <div class="card">
+        <h3>Honest about misses</h3>
+        <p>Output includes <code>meta.missing_required</code>, so a required field that did not match shows up instead of passing as empty.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quick-start">
+    <h2>Quick start</h2>
+    <pre><code>python3 mini_extract.py sample_notice.txt</code></pre>
+    <p class="muted">The bundled sample produces:</p>
+    <pre><code>{
+  "data": {
+    "project_name": "2026年办公电脑及外设批量采购项目",
+    "purchaser": "某机关事务服务中心",
+    "budget": "48.6万元",
+    "deadline": "2026年12月18日 15:00",
+    "contact_person": "王老师"
+  },
+  "meta": {
+    "field_count": 5,
+    "matched_count": 5,
+    "missing_required": []
+  }
+}</code></pre>
+    <p class="muted">All names, numbers and values are fictional demo data.</p>
+  </section>
+
+  <section>
+    <h2>Lite vs full</h2>
+    <table>
+      <thead><tr><th></th><th>Lite (free, on GitHub)</th><th>Full toolkit (launching soon)</th></tr></thead>
+      <tbody>
+        <tr><td>Field templates</td><td>1 (bid notice, 5 fields)</td><td>3 (bid 9, contract 8, report 6)</td></tr>
+        <tr><td>Output</td><td>JSON to stdout</td><td>JSON and CSV (Excel-friendly, BOM)</td></tr>
+        <tr><td>Batch a folder</td><td>—</td><td>yes</td></tr>
+        <tr><td>Amount normalization</td><td>—</td><td>万元 / 亿元 → number, raw text kept</td></tr>
+        <tr><td>.docx / .pdf</td><td>—</td><td>optional loaders included</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="full-toolkit">
+    <h2>Full toolkit</h2>
+    <div class="notice">
+      <div>
+        <strong>Not on sale yet.</strong>
+        <p class="muted">The full toolkit (planned USD 12.90) is not available for purchase yet. Star or watch the GitHub repository to be notified when it goes live.</p>
+      </div>
+      <a class="btn" href="https://github.com/1ouxilisi/doc-extraction-lite">Watch on GitHub</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Honest limits</h2>
+    <ul>
+      <li>Rule-based extraction is tied to wording — sample-check output before relying on it.</li>
+      <li>The bundled patterns target Chinese-language documents (Chinese field labels, 万元 / 元 amounts).</li>
+      <li>Free-form prose is a bad fit. This is for documents with predictable labels.</li>
+      <li>Not a replacement for human review.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="https://github.com/1ouxilisi/doc-extraction-lite">github.com/1ouxilisi/doc-extraction-lite</a>
+    · <a href="https://1ouxilisi.github.io/">Portfolio</a>
+  </div>
+</footer>
+</body>
+</html>
