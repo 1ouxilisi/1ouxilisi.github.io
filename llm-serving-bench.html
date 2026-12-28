@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8GB 单卡上的 LLM 服务压测：三个反直觉结论 · 张鸿鑫</title>
+<meta name="description" content="用 llm-serving-bench 在 RTX 5060 8GB 上实测 vLLM / Ollama：CUDA Graph 254.9 vs 45.5 tok/s、prefix caching 只对共享前缀有效、跨引擎别直接比聚合 tok/s。">
+<style>
+  :root{
+    --ink:#17140f;
+    --muted:#6f675b;
+    --faint:#9a9184;
+    --line:#e4dfd4;
+    --bg:#fcfbf8;
+    --paper:#efece5;
+    --accent:#a63d1f;
+    --accent-soft:#f4e7e1;
+    --serif:"Noto Serif CJK SC","Songti SC","Source Han Serif SC",Georgia,serif;
+    --sans:"Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    --mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0;background:var(--paper)}
+  body{font-family:var(--sans);color:var(--ink);line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(166,61,31,.35)}
+  a:hover{color:var(--accent)}
+  .page{width:880px;max-width:calc(100% - 32px);margin:32px auto;background:var(--bg);padding:42px 68px 46px;
+        box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 48px rgba(40,32,20,.10)}
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .brand{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.05em;white-space:nowrap}
+  .brand .alias{color:var(--faint);font-weight:400;font-size:14px;letter-spacing:.02em}
+  .nav{font-size:12px;color:var(--muted);text-align:right;line-height:1.9}
+  .nav a{border-bottom:0;margin-left:14px}
+  .eyebrow{margin-top:30px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  h1{font-family:var(--serif);font-size:43px;line-height:1.22;margin:10px 0 0;max-width:740px;font-weight:600;letter-spacing:.01em}
+  .meta{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--faint)}
+  .prose{margin-top:10px;font-size:15.5px;line-height:2;color:#352f27}
+  .prose p{margin:17px 0}
+  .prose blockquote{margin:24px 0 24px;padding:2px 0 2px 18px;border-left:3px solid var(--accent);
+                    font-family:var(--serif);font-size:21px;line-height:1.8;color:#3d372e}
+  .prose blockquote p{margin:0}
+  .prose h2{margin:38px 0 12px;font-family:var(--serif);font-size:25px;line-height:1.45;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:7px}
+  .prose h3{margin:28px 0 8px;font-family:var(--serif);font-size:19px}
+  .prose ul,.prose ol{margin:12px 0 18px;padding-left:25px}
+  .prose li{margin:7px 0}
+  .prose strong{font-weight:600;color:#17140f}
+  .prose code{font-family:var(--mono);font-size:.88em;background:#f1ede4;padding:2px 5px;border-radius:2px}
+  .prose table{width:100%;border-collapse:collapse;margin:18px 0 20px;font-size:13px;line-height:1.7}
+  .prose th,.prose td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+  .prose th{background:#f3efe7;font-weight:600}
+  .prose tr:nth-child(even) td{background:#fbf9f4}
+  .prose a{color:var(--accent);overflow-wrap:anywhere}
+  .cta{margin-top:38px;background:#17140f;color:#f7f3ea;padding:26px 28px;display:flex;justify-content:space-between;gap:24px;align-items:center}
+  .cta h2{margin:0;font-family:var(--serif);font-size:22px;color:#fff;font-weight:600}
+  .cta p{margin:7px 0 0;font-size:13px;line-height:1.85;color:#c8c0b3;max-width:560px}
+  .cta .links{text-align:right;font-size:12px;line-height:2.05;color:#d7d0c4;white-space:nowrap}
+  .cta .links a{color:#f7f3ea;border-color:rgba(255,255,255,.35)}
+  footer{margin-top:32px;border-top:1.5px solid var(--ink);padding-top:15px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+  footer .f-l{font-family:var(--serif);font-size:13.5px;letter-spacing:.04em}
+  footer .f-r{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.04em}
+  @media screen and (max-width:760px){
+    html,body{background:var(--bg)}
+    .page{width:auto;max-width:none;margin:0;padding:26px 22px 32px;box-shadow:none}
+    .topbar{flex-direction:column;gap:8px}
+    .nav{text-align:left}
+    .nav a{margin:0 12px 0 0}
+    h1{font-size:32px;line-height:1.28}
+    .prose{font-size:15px;line-height:1.95}
+    .prose blockquote{font-size:18px}
+    .prose h2{font-size:22px}
+    .prose table{font-size:12px;display:block;overflow-x:auto}
+    .cta{flex-direction:column;align-items:flex-start}
+    .cta .links{text-align:left;white-space:normal}
+    footer{flex-direction:column;gap:6px;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <div class="brand">张鸿鑫 <span class="alias">/ Hongxin Zhang</span></div>
+    <div class="nav">
+      <a href="./services.html">服务与报价</a>
+      <a href="./rag-eval-audit.html">RAG 评测试点</a>
+      <a href="https://github.com/1ouxilisi">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="eyebrow">Tech Note · LLM Serving · 2026.12</div>
+  <h1>8GB 笔记本上的 LLM 服务压测：CUDA Graph 差 5 倍，prefix caching 只对共享前缀有效</h1>
+  <div class="meta">张鸿鑫 · 独立 AI 工程师 · 项目 llm-serving-bench v0.31.0</div>
+
+  <article class="prose">
+<blockquote>
+<p>上线前真正要回答的，不是“多少 tok/s”，而是：多卡值不值、缓存省多少、并发拐点在哪、目标 RPS 下能不能过 SLO、长时间跑会不会退化。</p>
+</blockquote>
+<p>为了回答这些问题，我写了一个面向 OpenAI 兼容推理服务的流式压测工具 <a href="https://github.com/1ouxilisi/llm-serving-bench" target="_blank" rel="noopener">llm-serving-bench</a>。下面是在一台 RTX 5060 Laptop 8GB 笔记本上的实测（vLLM 0.34.0 + WSL2，Qwen2.5-0.5B-Instruct，Ollama 本地 11435）。</p>
+
+<h2>1. CUDA Graph 不能省（8GB 单卡）</h2>
+<table>
+<thead><tr><th>路径</th><th>峰值 output tok/s</th></tr></thead>
+<tbody>
+<tr><td>vLLM 默认（CUDA Graph）</td><td><strong>254.9</strong> @ c=4</td></tr>
+<tr><td>vLLM <code>--enforce-eager</code></td><td><strong>45.5</strong> @ c=4</td></tr>
+</tbody>
+</table>
+<p>eager 只适合排障，吞吐掉到约 1/5。</p>
+
+<h2>2. Prefix caching 只对「共享前缀」有效</h2>
+<p>267-token 共享前缀下：</p>
+<table>
+<thead><tr><th>指标</th><th>cache on</th><th>cache off</th><th>变化</th></tr></thead>
+<tbody>
+<tr><td>c=2 TTFT p95</td><td>87.1 ms</td><td>122.8 ms</td><td><strong>-29.1%</strong></td></tr>
+<tr><td>峰值 output tok/s</td><td>571.0</td><td>582.2</td><td>-1.9%（短测波动）</td></tr>
+</tbody>
+</table>
+<p>对照组（每个请求 prompt 都不同，<code>varied</code>）：c=1 -0.5%、c=2 <strong>+36.2%</strong>、c=4 -2.7%，<strong>没有一致收益</strong>。结论：缓存收益来自共享前缀，不是“开了缓存就快”。</p>
+
+<h2>3. 跨引擎别直接比聚合 tok/s</h2>
+<table>
+<thead><tr><th>引擎</th><th>峰值 output tok/s</th><th>平均输出 token</th><th>单流 tok/s @peak</th><th>TTFT p95</th></tr></thead>
+<tbody>
+<tr><td>vLLM</td><td>571.0 @c=4</td><td>64.0</td><td>142.8</td><td>78.6 ms</td></tr>
+<tr><td>Ollama</td><td>274.2 @c=2</td><td>23.0</td><td>137.1</td><td>121.6 ms</td></tr>
+</tbody>
+</table>
+<p>Ollama 受 EOS 影响平均只输出 23 个 token，直接比聚合吞吐会失真。看「单流 tok/s」和 TTFT/TPOT 才公平。</p>
+
+<h2>这个工具还能做什么</h2>
+<ul>
+<li>闭环并发 + 开环到达率（constant / Poisson）</li>
+<li>JSONL 流量回放：多轮对话、tools / tool_choice、多轮工具回路、工具延迟抖动、失败与重试注入</li>
+<li>soak 持续压测 + 时间序列分桶（吞吐漂移 / CV / 最差桶 SLO）</li>
+<li>vLLM Prometheus 服务端指标采样（KV cache / 队列 / 前缀缓存命中 / 抢占）</li>
+<li>SLO goodput + <code>gate.py</code> 基线回归门禁（TTFT/TPOT/ITL、重试率、截断率、tool 失败预算）</li>
+</ul>
+
+<h2>5 分钟 CPU 复现</h2>
+<pre><code>git clone https://github.com/1ouxilisi/llm-serving-bench
+cd llm-serving-bench
+python3 -m pip install -r requirements.txt
+MOCK=1 bash run_all.sh   # 不需要 GPU / Docker</code></pre>
+
+<h2>已知限制（如实写）</h2>
+<ul>
+<li>本机只有 8GB 单卡，TP=2/4 的真实多卡矩阵没有跑，<code>serve.sh --tp 4 --dry-run</code> 只验证参数生成</li>
+<li>mock 结果只验证链路，不代表 GPU 性能</li>
+<li>ITL 基于客户端 SSE chunk 到达时间，一个 chunk 含多 token 时按近似计</li>
+<li>工具回路用 <code>tool_results</code> / <code>tool_delays</code> 模拟，不执行真实工具</li>
+</ul>
+<p>仓库：<a href="https://github.com/1ouxilisi/llm-serving-bench" target="_blank" rel="noopener">github.com/1ouxilisi/llm-serving-bench</a></p>
+  </article>
+
+  <div class="cta">
+    <div>
+      <h2>正在做 LLM 推理部署 / 容量评估？</h2>
+      <p>需要给 vLLM / Ollama 做上线前压测、SLO 验收或改配置后的回归门禁，可以直接聊。</p>
+    </div>
+    <div class="links">
+      <div><a href="https://github.com/1ouxilisi/llm-serving-bench">llm-serving-bench ↗</a></div>
+      <div><a href="./rag-eval-article.html">RAG 评测文章 →</a></div>
+      <div><a href="https://github.com/1ouxilisi">GitHub ↗</a></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-l">张鸿鑫 · 独立 AI 工程师 · 只接全远程</div>
+    <div class="f-r">LLM Serving · Field Note · 2026.12</div>
+  </footer>
+</div>
+</body>
+</html>
