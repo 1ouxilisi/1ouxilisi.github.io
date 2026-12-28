@@ -249,7 +249,7 @@
 
   /* ---------- evidence strip ---------- */
   .evidence-strip {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
     margin-top: 26px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
   }
   .evidence-item { padding: 16px 18px 16px 0; }
@@ -400,7 +400,7 @@
     footer { margin-top: 8mm; font-size: 7.5pt; }
     a { color: #111; }
   }
-@media print{ .project-media{aspect-ratio:auto;height:56mm;} .project-media img{object-fit:contain !important;padding:0 !important;} .evidence-strip{grid-template-columns:repeat(3,1fr) !important;margin-top:4mm;} .evidence-item{padding:2.5mm 0 !important;} .evidence-item + .evidence-item{border-left:1px solid #ddd !important;border-top:0 !important;padding-left:3mm !important;} .evidence-item p{margin-top:1mm;line-height:1.5;font-size:8pt;} .evidence-item h4{font-size:9pt;margin-top:1mm;} }
+@media print{ .project-media{aspect-ratio:auto;height:56mm;} .project-media img{object-fit:contain !important;padding:0 !important;} .evidence-strip{grid-template-columns:repeat(4,1fr) !important;margin-top:4mm;} .evidence-item{padding:2.5mm 0 !important;} .evidence-item + .evidence-item{border-left:1px solid #ddd !important;border-top:0 !important;padding-left:3mm !important;} .evidence-item p{margin-top:1mm;line-height:1.5;font-size:8pt;} .evidence-item h4{font-size:9pt;margin-top:1mm;} }
 </style>
 <meta content="website" property="og:type"/>
 <meta content="张鸿鑫 · AI 应用工程" property="og:title"/>
@@ -498,6 +498,11 @@
 <div class="evidence-kicker">LLM SECURITY AUDIT</div>
 <h4><a href="https://github.com/1ouxilisi/ai-security-agent-platform" rel="noopener" target="_blank">ai-security-agent-platform ↗</a></h4>
 <p>OWASP LLM Top 10 扫描器的人工审计：25 条测试、13 条告警、3 条部分命中、10 条误报，critical 0。<a href="https://github.com/1ouxilisi/ai-security-agent-platform/blob/main/reports/MANUAL_AUDIT.md" rel="noopener" target="_blank">人工复核 ↗</a></p>
+</div>
+<div class="evidence-item">
+<div class="evidence-kicker">DATA ANALYSIS</div>
+<h4><a href="https://github.com/1ouxilisi/retail-business-analysis" rel="noopener" target="_blank">retail-business-analysis ↗</a></h4>
+<p>541,909 行真实电商交易数据分析：清洗到 397,884 行（73.4%），收入 £8,911,407.90；RFM 高价值活跃客户 22% 贡献 64.8% 收入；Bootstrap 95% CI + Mann-Whitney U 检验。</p>
 </div>
 </div>
 
