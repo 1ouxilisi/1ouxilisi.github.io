@@ -419,7 +419,7 @@
 <h1>张鸿鑫 <em>欧西</em></h1>
 <p class="role">AI 应用工程 · LLM / RAG / Agent · 评测 · 全栈交付</p>
 <p class="lede">把 LLM / RAG / Agent 接进业务，做成能运行、能验收、能复跑的证据。</p>
-<p class="hero-eval" style="margin:14px 0 0;font-size:15px;line-height:1.7"><a href="eval.html" style="font-weight:700">→ LLM 评测 / AI 安全版作品集（10 个评测与安全项目：Coding Agent 判卷 · 安全红队 · 评测框架）</a></p>
+<p class="hero-eval" style="margin:14px 0 0;font-size:15px;line-height:1.7"><a href="eval.html" style="font-weight:700">→ LLM 评测 / AI 安全版作品集（11 个评测与安全项目：Coding Agent 判卷 · 安全红队 · 评测框架 · 推理服务压测）</a></p>
 <div class="hero-bottom">
 <div class="stats"><div class="stat"><b>18 / 10</b><span>可核验项目 / 评测·安全</span></div><div class="stat"><b>30/30</b><span>Agent 任务</span></div><div class="stat"><b>46/46</b><span>RAG Recall@5</span></div><div class="stat"><b>0.850</b><span>Eval-kit 基线</span></div></div>
 <div class="contact">
@@ -971,6 +971,33 @@
 </div>
 <div class="tags"><span>Electron</span><span>JavaScript</span><span>桌面端</span><span>激活码</span><span>产品官网</span><span>使用手册</span></div>
 <div class="links"><span class="muted-link">可提供安装包与功能演示</span></div>
+</div>
+</article><article class="project">
+<div class="project-media">
+<span class="media-tag">SERVING BENCH · 102 TESTS</span>
+<div class="diagram">
+<div class="diagram-core"><b>vLLM / Ollama</b>闭环 + 开环压测 → SLO goodput 门禁</div>
+<div class="diagram-line"></div>
+<div class="diagram-tools"><span>closed loop</span><span>open loop</span><span>JSONL replay</span><span>tool loops</span><span>soak drift</span><span>vLLM metrics</span><span>SLO gate</span></div>
+<div class="diagram-caption">CUDA Graph 254.9 vs eager 45.5 tok/s · 共享前缀 TTFT p95 -29.1% · 102 tests · CPU mock 可复现</div>
+</div>
+</div>
+<div class="project-body">
+<div class="project-kicker"><b>19</b> 评测工具 / LLM 推理服务压测</div>
+<h3>llm-serving-bench</h3>
+<p class="project-sub">OpenAI 兼容推理服务压测 · 闭环/开环 + JSONL 流量回放 + SLO 回归门禁</p>
+<p class="project-desc">回答上线前真正要问的问题：多卡值不值、缓存省多少、并发拐点在哪、目标 RPS 下能不能过 SLO、长时间跑会不会漂移。支持闭环并发与开环到达率（constant / Poisson）、JSONL 多轮对话与工具回路回放、soak 时间序列分桶、vLLM Prometheus 指标采样，以及 <code>gate.py</code> 基线回归门禁。RTX 5060 Laptop 8GB 实测 vLLM 0.34.0 + WSL2：CUDA Graph 254.9 vs eager 45.5 tok/s；267-token 共享前缀下 c=2 TTFT p95 122.8 → 87.1 ms（-29.1%），prompt 各不相同时无一致收益。</p>
+<div class="metrics">
+<div class="metric"><b>254.9 vs 45.5</b><span>CUDA Graph vs eager tok/s</span></div>
+<div class="metric"><b>-29.1%</b><span>共享前缀 TTFT p95</span></div>
+<div class="metric"><b>102</b><span>项测试</span></div>
+</div>
+<div class="tags"><span>Python</span><span>vLLM</span><span>Ollama</span><span>asyncio</span><span>SSE</span><span>Prometheus</span><span>SLO 门禁</span><span>压测</span></div>
+<div class="links">
+<a href="https://github.com/1ouxilisi/llm-serving-bench" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+<a href="llm-serving-bench.html">实测文章 ↗</a>
+<a href="https://github.com/1ouxilisi/llm-serving-bench/blob/main/README.md" rel="noopener" target="_blank">README ↗</a>
+</div>
 </div>
 </article></section>
 <section class="section also">
