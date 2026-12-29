@@ -1,0 +1,36 @@
+name: sync-v0.12.0-site
+
+on:
+  push:
+    paths:
+      - .github/workflows/_sync-v012.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download updated pages
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/1aTgfJnoqJ" -o case-study-ecommerce.html
+          curl -fsSL "https://aka.doubaocdn.com/s/yvPeaVVeVO" -o index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/w3AoMyVo5V" -o portfolio-en.html
+          curl -fsSL "https://aka.doubaocdn.com/s/YmGz2ntA5K" -o portfolio-links.html
+          test -s case-study-ecommerce.html
+          test -s index.html
+          test -s portfolio-en.html
+          test -s portfolio-links.html
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add case-study-ecommerce.html index.html portfolio-en.html portfolio-links.html
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "docs: sync ecommerce-compliance-mcp v0.12.0 numbers and case study"
+          git push
