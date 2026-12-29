@@ -133,7 +133,7 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="stat"><b>5</b><span>core projects · reproducible</span></div>
       <div class="stat"><b>30/30</b><span>agent tasks</span></div>
       <div class="stat"><b>46/46</b><span>RAG Recall@5</span></div>
-      <div class="stat"><b>425</b><span>compliance gateway tests</span></div>
+      <div class="stat"><b>433</b><span>compliance gateway tests</span></div>
     </div>
     <div class="contact">
       <div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a></div>
@@ -191,8 +191,8 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="kicker"><b>C</b> · Complete production system</div>
       <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp ↗</a></h3>
       <p class="sub">Live-commerce script compliance gateway · REST / MCP</p>
-      <p>Deterministic rules (24 groups / 385 terms / 34 regex) + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.14.0 adds audit directory-entry durability (fsync audit / anchor / anchor-history parent directories on POSIX after append, rotation rename and atomic replace; failures roll back and fail closed) and keeps per-record fsync, audit storage space protection and fail-closed startup verification of the audit hash chain.</p>
-      <div class="metric-line">95/95 rules eval · 425 passed · 22/22 prod smoke</div>
+      <p>Deterministic rules (24 groups / 385 terms / 34 regex) + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.15.0 adds audit segment retention with a signed retention manifest (AUDIT_RETENTION_SEGMENTS, default 0 disabled; keep only the newest N archived segments, atomically write a signed HMAC/Ed25519 manifest before pruning, and validate verification / summary / entries / bundles against its baseline; tampering or missing manifests fail closed) and keeps directory-entry fsync, per-record fsync, audit storage space protection and fail-closed startup verification of the audit hash chain.</p>
+      <div class="metric-line">95/95 rules eval · 433 passed · 24/24 prod smoke</div>
     </div>
   </div>
 </section>
@@ -262,12 +262,12 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
     </article>
     <article class="core-card">
       <div>
-        <div class="kicker">05 · Production system / compliance gateway · v0.14.0</div>
+        <div class="kicker">05 · Production system / compliance gateway · v0.15.0</div>
         <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp</a></h3>
         <p class="sub">Self-hosted livestream script compliance gateway · deterministic rules + REST / MCP</p>
       </div>
-      <div class="side"><b>425 passed</b><span>95/95 rules eval · 22/22 smoke</span></div>
-      <p class="desc">Rules v1.7 (24 groups / 385 terms / 34 regex) + multi-tenant auth and rate limiting + hash-chain / Ed25519 audit and offline evidence chain; v0.14.0 adds audit directory-entry durability (fsync audit / anchor / anchor-history parent directories on POSIX, covering create, rotation rename and atomic replace; failures roll back and fail closed) and keeps per-record fsync, audit storage space protection and fail-closed startup verification of audit hash-chain, archived segments, anchors and anchor history. Single-host production acceptance: 95/95 (high-risk 51/51, false positives 0/35), 425 passed, TLS smoke 22/22, live directory-fsync acceptance 22/22, 500 requests at concurrency 20 with 0 failures, p95 197.54ms, 96.56 req/s.</p>
+      <div class="side"><b>433 passed</b><span>95/95 rules eval · 24/24 smoke</span></div>
+      <p class="desc">Rules v1.7 (24 groups / 385 terms / 34 regex) + multi-tenant auth and rate limiting + hash-chain / Ed25519 audit and offline evidence chain; v0.15.0 adds audit segment retention with a signed retention manifest (AUDIT_RETENTION_SEGMENTS, default 0 disabled; atomically write a signed HMAC/Ed25519 manifest before pruning, and validate verification / summary / entries / bundles against its baseline; tampering or missing manifests fail closed) and keeps directory-entry fsync, per-record fsync, audit storage space protection and fail-closed startup verification of audit hash-chain, archived segments, anchors and anchor history. Single-host production acceptance: 95/95 (high-risk 51/51, false positives 0/35), 433 passed, TLS smoke 24/24, live retention acceptance 17/17, 500 requests at concurrency 20 with 0 failures, p95 265.55ms, 79.42 req/s.</p>
       <div class="links">
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub repo ↗</a>
         <a href="case-study-ecommerce.html">One-page case study ↗</a>
