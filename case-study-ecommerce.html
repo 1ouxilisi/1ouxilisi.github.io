@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Case Study｜电商直播话术合规网关 · ecommerce-compliance-mcp</title>
+<meta name="description" content="ecommerce-compliance-mcp 一页 Case Study：问题背景、架构、可复跑数字、30 秒验证命令与边界说明。"/>
+<style>
+:root{--paper:#f4f1ea;--card:#fffdf8;--ink:#12161c;--muted:#626a76;--line:#d9d3c7;--blue:#2457d6;--rust:#a9542f;--green:#1f7a4d;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.page{max-width:1000px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.top .name{font-family:var(--serif);font-size:20px;color:var(--ink);letter-spacing:0}
+.hero{padding:28px 0 8px}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--rust);text-transform:uppercase}
+h1{font-family:var(--serif);font-size:42px;line-height:1.18;margin-top:10px;letter-spacing:-.01em}
+h1 span{display:block;font-size:18px;letter-spacing:0;color:var(--muted);margin-top:8px;font-family:var(--sans);font-weight:500}
+.lede{color:var(--muted);font-size:14px;margin-top:14px;max-width:780px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-family:var(--mono);font-size:10px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted)}
+.sec{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:12px}
+.sec-head .num{font-family:var(--mono);font-size:10px;color:var(--rust)}
+.sec-head h2{font-family:var(--serif);font-size:23px}
+.sec-head .note{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{font-family:var(--serif);font-size:17px;margin-bottom:6px}
+.card p{font-size:13px;color:var(--muted)}
+.card b{color:var(--ink)}
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--rust);border:1px solid rgba(169,84,47,.3);border-radius:4px;padding:2px 6px;margin-bottom:8px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.metric .big{font-family:var(--serif);font-size:28px;line-height:1.1;font-weight:700}
+.metric .label{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--muted);margin-top:6px;text-transform:uppercase}
+.metric .sub{font-size:11px;color:var(--muted);margin-top:5px}
+.metric.good .big{color:var(--green)}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:760px;height:auto}
+.caption{font-size:11px;color:var(--muted);margin-top:8px;font-family:var(--mono)}
+ul.clean{list-style:none;display:grid;gap:8px}
+ul.clean li{font-size:13px;padding-left:17px;position:relative;color:var(--muted)}
+ul.clean li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;background:var(--blue);border-radius:50%}
+ul.clean li b{color:var(--ink)}
+.codebox{background:#12161c;color:#e8e4da;border-radius:12px;padding:15px 16px;font-family:var(--mono);font-size:11.5px;line-height:1.7;overflow-x:auto;position:relative}
+.codebox code{white-space:pre}
+.copy{position:absolute;right:10px;top:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:var(--mono);font-size:10px;padding:5px 8px;border-radius:5px;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.16)}
+.note-box{margin-top:12px;padding:12px 14px;border-left:3px solid var(--rust);background:rgba(169,84,47,.06);font-size:12px;color:var(--muted)}
+.note-box b{color:var(--ink)}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.links{display:grid;gap:8px}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.links a span{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.contact{background:var(--ink);color:#fff;border-radius:12px;padding:20px 22px;margin-top:34px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.contact h3{font-family:var(--serif);font-size:21px}
+.contact p{font-size:12px;color:#b9c0cc;margin-top:5px}
+.contact a{color:#fff;border-bottom:1px solid rgba(255,255,255,.5);font-size:12px;white-space:nowrap}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--muted)}
+@media(max-width:820px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}}
+@media(max-width:560px){h1{font-size:32px}.grid2{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}.top{flex-direction:column;gap:4px}}
+@media print{body{background:#fff}.page{max-width:none;padding:0}.copy{display:none}.card,.metric,.diagram,.links a{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div class="name">张鸿鑫 <span style="color:var(--muted);font-family:var(--mono);font-size:11px">/ 欧西</span></div>
+    <div>Case Study · 2026.12<br>Remote · China · UTC+8</div>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">Case Study / Production System</div>
+    <h1>给直播话术加一道确定性合规预检门
+      <span>ecommerce-compliance-mcp · 可自部署的电商直播话术合规网关</span>
+    </h1>
+    <p class="lede">把“这句话能不能说”从人工逐条审核和不确定的模型判断，变成一套可复跑、可审计、可失败关闭的规则服务：REST / MCP 双入口，确定性规则，生产级鉴权、限流、审计证据链与启动期完整性预检。</p>
+    <div class="chips">
+      <span class="chip">v0.11.0</span>
+      <span class="chip">Python · FastAPI · MCP</span>
+      <span class="chip">24 组规则 · 385 词条 · 34 正则</span>
+      <span class="chip">单机生产栈 · Docker · Caddy TLS</span>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">01</span><h2>问题：高风险话术跑得比审核快</h2><span class="note">WHY THIS EXISTS</span></div>
+    <div class="grid3">
+      <div class="card">
+        <span class="tag">CONTEXT</span>
+        <h3>直播脚本 / 客服回复量大</h3>
+        <p>直播脚本、客服自动回复、短视频文案每天批量生成；绝对化用语、医疗功效、站外导流、价格举证等违规点混在长文本里，人工逐条看<b>慢且容易漏</b>。</p>
+      </div>
+      <div class="card">
+        <span class="tag">PROBLEM</span>
+        <h3>只靠 LLM 判断不稳定</h3>
+        <p>同一个句子换一种问法、加个 emoji 或繁体字，结果可能漂移；既难解释为什么命中，也难给审计留下<b>可复核的证据链</b>。</p>
+      </div>
+      <div class="card">
+        <span class="tag">DESIGN GOAL</span>
+        <h3>把合规预检做成基础设施</h3>
+        <p>规则命中必须确定、接口要能被 Agent 调用、服务要能上生产：鉴权、限流、审计、就绪检查、失败关闭都以<b>可验收</b>为准。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">02</span><h2>系统架构</h2><span class="note">ONE SERVICE · TWO ENTRY POINTS</span></div>
+    <div class="diagram" aria-label="系统架构图">
+      <svg viewBox="0 0 960 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ecommerce-compliance-mcp 架构示意图">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#626a76"/>
+          </marker>
+          <style>
+            .bx{fill:#fffdf8;stroke:#d9d3c7;stroke-width:1.2;rx:10}
+            .bx-ink{fill:#12161c;stroke:#12161c;stroke-width:1.2;rx:10}
+            .t{font-family:-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;fill:#12161c}
+            .tt{font-family:"Songti SC","Noto Serif SC",Georgia,serif;fill:#12161c;font-weight:700}
+            .m{font-family:Consolas,Menlo,monospace;fill:#626a76}
+            .wm{fill:#fffdf8}
+            .line{stroke:#626a76;stroke-width:1.3;fill:none;marker-end:url(#arrow)}
+            .lab{font-family:Consolas,Menlo,monospace;font-size:9px;fill:#a9542f;letter-spacing:.06em}
+          </style>
+        </defs>
+        <text x="18" y="24" class="lab">CALLERS → GATEWAY → DETERMINISTIC RULES → EVIDENCE</text>
+
+        <rect class="bx" x="18" y="48" width="155" height="94"/>
+        <text x="34" y="70" class="tt" font-size="13">调用方</text>
+        <text x="34" y="91" class="t" font-size="11">直播脚本生成</text>
+        <text x="34" y="108" class="t" font-size="11">客服自动回复</text>
+        <text x="34" y="125" class="t" font-size="11">Agent / 内容工作流</text>
+
+        <path class="line" d="M173 95 L210 95"/>
+        <rect class="bx" x="212" y="65" width="104" height="60"/>
+        <text x="226" y="88" class="tt" font-size="12">Caddy TLS</text>
+        <text x="226" y="105" class="m" font-size="9">2MB 请求上限</text>
+        <text x="226" y="117" class="m" font-size="9">超时 / 代理</text>
+
+        <path class="line" d="M316 95 L352 95"/>
+        <rect class="bx" x="354" y="43" width="160" height="104"/>
+        <text x="370" y="67" class="tt" font-size="13">REST API / MCP</text>
+        <text x="370" y="86" class="m" font-size="9">FastAPI · /api/v1</text>
+        <text x="370" y="100" class="m" font-size="9">MCP stdio / HTTP</text>
+        <text x="370" y="118" class="t" font-size="10">X-API-Key 多租户 · 请求 ID</text>
+        <text x="370" y="133" class="t" font-size="10">安全响应头 · no-store</text>
+
+        <path class="line" d="M514 95 L548 95"/>
+        <rect class="bx" x="550" y="43" width="160" height="104"/>
+        <text x="566" y="67" class="tt" font-size="13">共享服务层</text>
+        <text x="566" y="87" class="t" font-size="10">统一校验 / 限流 / 结果组装</text>
+        <text x="566" y="104" class="m" font-size="9">SQLite 滑动窗口（多进程共享）</text>
+        <text x="566" y="119" class="m" font-size="9">API Key 热重载 · 过期自动失效</text>
+        <text x="566" y="134" class="m" font-size="9">认证/限流异常失败关闭</text>
+
+        <path class="line" d="M710 95 L742 95"/>
+        <rect class="bx" x="744" y="43" width="196" height="104"/>
+        <text x="760" y="67" class="tt" font-size="13">确定性规则引擎</text>
+        <text x="760" y="87" class="t" font-size="10">全半角 / 繁体 / 插字 / emoji 归一化</text>
+        <text x="760" y="104" class="m" font-size="9">24 组 · 385 词条 · 34 正则</text>
+        <text x="760" y="119" class="m" font-size="9">行业：general / jadeite / cosmetics / food</text>
+        <text x="760" y="134" class="m" font-size="9">平台：douyin / kuaishou / …</text>
+
+        <path class="line" d="M842 147 L842 186 L642 186 L642 240"/>
+        <rect class="bx" x="470" y="244" width="344" height="100"/>
+        <text x="486" y="267" class="tt" font-size="13">审计与证据链</text>
+        <text x="486" y="287" class="t" font-size="10">JSONL 哈希链 · 锚点 / 见证 / 透明日志 · Ed25519</text>
+        <text x="486" y="304" class="m" font-size="9">启动期全量校验：篡改 / 断链 / 坏 JSON / 密钥错误</text>
+        <text x="486" y="320" class="m" font-size="9">→ 拒绝启动（fail-closed）；离线证据包可独立复算</text>
+
+        <path class="line" d="M814 244 L814 209 L878 209 L878 181"/>
+        <rect class="bx-ink" x="744" y="244" width="196" height="100"/>
+        <text x="760" y="267" class="wm" font-size="12" font-weight="700">结果</text>
+        <text x="760" y="287" class="wm" font-size="10">风险等级</text>
+        <text x="760" y="302" class="wm" font-size="10">命中规则 + 命中片段</text>
+        <text x="760" y="317" class="wm" font-size="10">改写建议 / 结构化 JSON</text>
+        <text x="760" y="332" class="wm" font-size="9" font-family="Consolas,Menlo,monospace" opacity=".65">无 LLM · 0 token</text>
+
+        <path class="line" d="M630 147 L630 186 L620 186 L620 240" opacity=".65"/>
+        <text x="18" y="368" class="m" font-size="9">Single-host production reference deployment: Caddy → API/MCP → SQLite rate-limit + audit dir on shared volume.</text>
+      </svg>
+      <div class="caption">图示为单机生产参考部署；生产入口只暴露 Caddy 80/443，API 与 MCP 不直接暴露宿主端口。</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">03</span><h2>关键设计决策</h2><span class="note">WHAT MATTERS</span></div>
+    <div class="grid2">
+      <div class="card">
+        <span class="tag">01 · DETERMINISTIC FIRST</span>
+        <h3>规则层不调用大模型</h3>
+        <p>把明确法规和平台公开规则沉淀成 <b>24 组 / 385 词条 / 34 正则</b>，配合归一化匹配，保证命中结果可解释、可复跑、零 token 成本；语义暗示明确留给 LLM 范围，不混在一起报通过率。</p>
+      </div>
+      <div class="card">
+        <span class="tag">02 · DUAL ENTRY</span>
+        <h3>REST 与 MCP 共用一套服务层</h3>
+        <p>直播脚本工作流可直接走 REST；Claude Desktop、Cursor 等 Agent 客户端可通过 MCP 工具调用 <code>check_compliance</code>、<code>check_compliance_batch</code>、<code>list_compliance_rules</code>，避免两套规则口径。</p>
+      </div>
+      <div class="card">
+        <span class="tag">03 · FAIL CLOSED</span>
+        <h3>审计损坏时不带病启动</h3>
+        <p>v0.11.0 增加 <code>AUDIT_VERIFY_ON_START</code>：启动前全量校验当前与归档段哈希链、锚点与锚点历史；发现篡改、断链、坏 JSON 或 HMAC/锚点不一致时，API 与 MCP <b>直接拒绝启动</b>。</p>
+      </div>
+      <div class="card">
+        <span class="tag">04 · OPERABLE</span>
+        <h3>不是只交一个接口</h3>
+        <p>交付里包含生产配置强校验、<code>/readyz</code>、<code>/metrics</code>、结构化访问日志、API/MCP 双镜像、Docker Compose、Caddy TLS 入口、离线证据包校验与负载测试脚本。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">04</span><h2>实测结果</h2><span class="note">v0.11.0 · 2026-12-29 · SELF-HOSTED</span></div>
+    <div class="metrics">
+      <div class="metric good"><div class="big">400</div><div class="label">TESTS PASSED</div><div class="sub">全量测试，单机生产栈 v0.11.0</div></div>
+      <div class="metric good"><div class="big">95/95</div><div class="label">RULE BENCHMARK</div><div class="sub">高危 51/51 · 干净误报 0/35</div></div>
+      <div class="metric good"><div class="big">16/16</div><div class="label">TLS SMOKE</div><div class="sub">API / MCP / Caddy 生产入口</div></div>
+      <div class="metric good"><div class="big">13/13</div><div class="label">STARTUP VERIFY</div><div class="sub">合法历史通过 · 篡改副本拒启</div></div>
+    </div>
+    <div class="metrics" style="margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="metric"><div class="big">500 × 20</div><div class="label">LOAD TEST</div><div class="sub">500 请求 / 并发 20 / 0 失败</div></div>
+      <div class="metric"><div class="big">148.76</div><div class="label">REQ/S</div><div class="sub">p50 101.8ms · p95 133.9ms</div></div>
+      <div class="metric"><div class="big">p99 320.1ms</div><div class="label">TAIL LATENCY</div><div class="sub">临时放宽限流后验收，测完恢复默认 60/min</div></div>
+    </div>
+    <div class="note-box">
+      <b>口径说明：</b>95 条是仓库内自建规则层评测，不等同于第三方独立评测；规则层不覆盖语义暗示与多语种；合规结果不构成法律意见；当前为单机部署，SQLite 限流不是跨主机分布式限流。
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">05</span><h2>30 秒复跑</h2><span class="note">DO NOT TRUST · VERIFY</span></div>
+    <div class="two-col">
+      <div>
+        <div class="codebox">
+          <button class="copy" data-copy="git clone --depth 1 https://github.com/1ouxilisi/ecommerce-compliance-mcp.git && cd ecommerce-compliance-mcp && python3 scripts/evaluate.py --out /tmp/BENCHMARK.md && grep -E '整体通过率|高危样本检出率|干净样本误报率' /tmp/BENCHMARK.md">复制命令</button>
+          <code>git clone --depth 1 https://github.com/1ouxilisi/ecommerce-compliance-mcp.git \
+  && cd ecommerce-compliance-mcp \
+  && python3 scripts/evaluate.py --out /tmp/BENCHMARK.md \
+  && grep -E '整体通过率|高危样本检出率|干净样本误报率' /tmp/BENCHMARK.md</code>
+        </div>
+        <p class="caption" style="margin-top:9px">只依赖 Python 3 标准库跑规则评测；不需要 API Key，不需要 Docker。</p>
+      </div>
+      <div class="links">
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 <span>CODE ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/BENCHMARK.md" target="_blank" rel="noopener">规则评测报告 <span>BENCHMARK.md ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/prod-smoke-v0.11.0.json" target="_blank" rel="noopener">生产 TLS 冒烟记录 <span>SMOKE JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/live-startup-verify-v0.11.0.json" target="_blank" rel="noopener">启动预检实机验收 <span>VERIFY JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/load-test-v0.11.0-500x20.json" target="_blank" rel="noopener">负载测试记录 <span>LOAD JSON ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">06</span><h2>边界与适用场景</h2><span class="note">WHERE IT FITS</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>适合</h3>
+        <ul class="clean">
+          <li><b>直播/客服话术前置预审：</b>上线前批量扫描脚本，输出命中片段和风险等级。</li>
+          <li><b>Agent 工具调用：</b>通过 MCP 给内容生成 Agent 加一道确定性关口。</li>
+          <li><b>可审计交付：</b>需要留下可离线复算的检测与审计证据链的团队。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>不适合 / 尚未覆盖</h3>
+        <ul class="clean">
+          <li><b>语义暗示、多语种：</b>规则层不做，需另行接语义审核层。</li>
+          <li><b>多节点集群：</b>当前单机参考部署，跨主机限流需替换存储后端。</li>
+          <li><b>法律结论：</b>只做工程预检，不替代法务意见或平台最终判定。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div>
+      <h3>想要源码、部署演示或定制规则？</h3>
+      <p>优先 GitHub Issues，或直接邮件联系；也可以先跑上面的 30 秒命令验证。</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px;align-items:flex-start">
+      <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/issues/new/choose" target="_blank" rel="noopener">GitHub Issues ↗</a>
+      <a href="mailto:1401360873@qq.com">1401360873@qq.com</a>
+      <a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>张鸿鑫 · 欧西 / AI 应用与工程交付</span>
+    <span>Case Study · ecommerce-compliance-mcp v0.11.0 · 2026.12</span>
+  </footer>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', async function(){
+    try{
+      await navigator.clipboard.writeText(btn.getAttribute('data-copy'));
+      var old = btn.textContent;
+      btn.textContent = '已复制';
+      setTimeout(function(){ btn.textContent = old; }, 1400);
+    }catch(e){ btn.textContent = '请手动复制'; }
+  });
+});
+</script>
+</body>
+</html>

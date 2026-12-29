@@ -203,8 +203,8 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="kicker"><b>C</b> · 完整生产系统 · 工程纵深</div>
       <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp ↗</a></h3>
       <p class="sub">直播电商话术合规网关 · REST / MCP</p>
-      <p>确定性规则 24 组 / 385 词条 / 34 正则 + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭，v0.10.0。</p>
-      <div class="metric-line">规则评测 95/95 · 385 passed · 生产冒烟 15/15</div>
+      <p>确定性规则 24 组 / 385 词条 / 34 正则 + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭；v0.11.0 增加启动期审计链完整性预检，异常时拒绝启动。</p>
+      <div class="metric-line">规则评测 95/95 · 400 passed · 生产冒烟 16/16</div>
     </div>
   </div>
 </section>
@@ -274,14 +274,15 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
     </article>
     <article class="core-card">
       <div>
-        <div class="kicker">05 · 生产系统 / 合规网关 · v0.10.0</div>
+        <div class="kicker">05 · 生产系统 / 合规网关 · v0.11.0</div>
         <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp</a></h3>
         <p class="sub">自部署电商直播话术合规预检网关 · 确定性规则 + REST / MCP</p>
       </div>
-      <div class="side"><b>385 passed</b><span>规则评测 95/95 · 冒烟 15/15</span></div>
-      <p class="desc">规则库 v1.7（24 组 / 385 词条 / 34 正则）+ 多租户鉴权与限流 + 哈希链 / Ed25519 审计与离线证据链；v0.10.0 增加同租户 API Key 重叠轮换与过期、API Key 文件热重载，以及共享 SQLite 滑动窗口限流、失败关闭与可观测性。单机生产栈验收：95/95（高危 51/51、误报 0/35）、385 passed、TLS 冒烟 15/15、500 请求并发 20 零失败、p95 107.8ms。</p>
+      <div class="side"><b>400 passed</b><span>规则评测 95/95 · 冒烟 16/16</span></div>
+      <p class="desc">规则库 v1.7（24 组 / 385 词条 / 34 正则）+ 多租户鉴权与限流 + 哈希链 / Ed25519 审计与离线证据链；v0.11.0 增加启动期审计链完整性预检（篡改 / 断链 / 锚点异常时 API 与 MCP 拒绝启动）。单机生产栈验收：95/95（高危 51/51、误报 0/35）、400 passed、TLS 冒烟 16/16、启动预检实机验收 13/13、500 请求并发 20 零失败、p95 133.9ms、148.76 req/s。</p>
       <div class="links">
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="case-study-ecommerce.html">一页 Case Study ↗</a>
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/BENCHMARK.md" target="_blank" rel="noopener">评测报告 ↗</a>
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/docs/docker.md" target="_blank" rel="noopener">Docker / 部署 ↗</a>
       </div>
