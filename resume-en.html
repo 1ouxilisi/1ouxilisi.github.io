@@ -63,12 +63,12 @@
 <div class="item">
   <div class="item-head">
     <div class="item-title">ecommerce-compliance-mcp — live-commerce script compliance gateway</div>
-    <div class="item-meta">Python · v0.15.0 · 433 tests</div>
+    <div class="item-meta">Python · v0.16.0 · 442 tests</div>
   </div>
   <div class="item-link">github.com/1ouxilisi/ecommerce-compliance-mcp</div>
   <ul>
     <li>A self-hostable compliance pre-check gateway for agents and marketing automation, with REST / MCP entry points: <b>24 rule groups / 385 terms / 34 regex</b>, multi-tenant auth and rate limiting, hash-chain / Ed25519 audit evidence, fail-closed startup verification, audit segment retention with a signed manifest, and a Docker + Caddy TLS production stack.</li>
-    <li><b>433 pytest green</b>; 95 rule-layer cases with <b>51/51</b> high-risk detection and <b>0/35</b> clean false positives; production TLS smoke <b>24/24</b>, live retention acceptance <b>17/17</b>; 500 requests at concurrency 20 with <b>0 failures</b>, p95 <b>265.55ms</b>, 79.42 req/s.</li>
+    <li><b>442 pytest green</b>; 95 rule-layer cases with <b>51/51</b> high-risk detection and <b>0/35</b> clean false positives; production TLS smoke <b>24/24</b>, live byte-budget acceptance <b>16/16</b>; 500 requests at concurrency 20 with <b>0 failures</b>, p95 <b>259.413ms</b>, 92.11 req/s.</li>
   </ul>
 </div>
 
@@ -97,7 +97,7 @@
 <h2>HOW I WORK</h2>
 <ul style="margin-top:1.2mm">
   <li><b>Delivery:</b> 10+ AI applications shipped end to end; Python / FastAPI / pytest / Git with regression cases first.</li>
-  <li><b>Evaluation harness:</b> every delivery ships with a rerun-able eval and regression set — 95 rule-layer cases + 433 regression tests, and Recall@3 / MRR@3 compared across vector, BM25 and hybrid RRF under one protocol.</li>
+  <li><b>Evaluation harness:</b> every delivery ships with a rerun-able eval and regression set — 95 rule-layer cases + 442 regression tests, and Recall@3 / MRR@3 compared across vector, BM25 and hybrid RRF under one protocol.</li>
   <li><b>Vertical agent:</b> domain knowledge structured into 6 MCP tools (fault-code lookup, structured diagnosis, safety rewriting, batch screening). One core serves Web / REST / MCP; deterministic tools cost no marginal tokens.</li>
   <li><b>Hardware:</b> SHA-256 accelerator from Verilog to GDSII on sky130A with OpenLane 1.1.1 — 18 ns timing closure, 218 DRC violations → 0, LVS matched across 34,289 instances / 94 ports, XOR diff 0.</li>
 </ul>

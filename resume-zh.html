@@ -62,12 +62,12 @@
 <div class="item">
   <div class="item-head">
     <div class="item-title">ecommerce-compliance-mcp · 电商直播话术合规网关</div>
-    <div class="item-meta">Python · v0.15.0 · 433 项测试</div>
+    <div class="item-meta">Python · v0.16.0 · 442 项测试</div>
   </div>
   <div class="item-link">github.com/1ouxilisi/ecommerce-compliance-mcp</div>
   <ul>
     <li>面向智能体与自动化营销流程的合规预检网关，提供 REST / MCP 双入口：<b>24 组 / 385 词条 / 34 正则</b>确定性规则、多租户鉴权与限流、哈希链 / Ed25519 审计证据链、启动期完整性预检与失败关闭；生产栈 Docker + Caddy TLS，支持审计归档保留与签名保留清单。</li>
-    <li><b>433 项 pytest 全绿</b>；95 条规则层评测高危 <b>51/51</b>、干净误报 <b>0/35</b>；生产 TLS 冒烟 <b>24/24</b>、归档保留实机验收 <b>17/17</b>；500 请求 / 并发 20 <b>0 失败</b>，p95 <b>265.55ms</b>、79.42 req/s。</li>
+    <li><b>442 项 pytest 全绿</b>；95 条规则层评测高危 <b>51/51</b>、干净误报 <b>0/35</b>；生产 TLS 冒烟 <b>24/24</b>、字节预算实机验收 <b>16/16</b>；500 请求 / 并发 20 <b>0 失败</b>，p95 <b>259.413ms</b>、92.11 req/s。</li>
   </ul>
 </div>
 
@@ -96,7 +96,7 @@
 <h2>工程方式 HOW I WORK</h2>
 <ul style="margin-top:1.2mm">
   <li><b>交付形态：</b>累计交付 10 余个 AI 应用项目，每个按「需求拆解—技术选型—实现—评测—部署」完整走完，交付物含 Docker / Linux 部署与流程文档；Python / FastAPI / pytest / Git，回归用例先行。</li>
-  <li><b>评测体系：</b>每个交付自带可复跑评测与回归用例——规则层 95 条评测集 + 433 项回归、检索侧 Recall@3 / MRR@3 同口径对比（vector / BM25 / 混合 RRF），指标进报告而不是功能清单。</li>
+  <li><b>评测体系：</b>每个交付自带可复跑评测与回归用例——规则层 95 条评测集 + 442 项回归、检索侧 Recall@3 / MRR@3 同口径对比（vector / BM25 / 混合 RRF），指标进报告而不是功能清单。</li>
   <li><b>垂直 Agent：</b>把行业知识结构化为 6 个 MCP 工具（故障码查询、结构化诊断、安全改写、整场批量检测等），一套核心同时支撑 Web / REST / MCP 三端，确定性工具零边际 token 成本。</li>
   <li><b>硬件侧：</b>基于 sky130A PDK 与 OpenLane 1.1.1 独立完成 SHA-256 加速器 RTL→GDSII 全流程，18 ns 时序收敛，218 项 DRC 全 0，LVS 34,289 实例 / 94 端口一致，XOR DIFF=0。</li>
 </ul>
