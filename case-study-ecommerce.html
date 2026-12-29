@@ -79,9 +79,9 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
     <h1>给直播话术加一道确定性合规预检门
       <span>ecommerce-compliance-mcp · 可自部署的电商直播话术合规网关</span>
     </h1>
-    <p class="lede">把“这句话能不能说”从人工逐条审核和不确定的模型判断，变成一套可复跑、可审计、可失败关闭的规则服务：REST / MCP 双入口，确定性规则，生产级鉴权、限流、审计证据链、启动期完整性预检、审计存储空间保护与审计写入落盘耐久保护。</p>
+    <p class="lede">把“这句话能不能说”从人工逐条审核和不确定的模型判断，变成一套可复跑、可审计、可失败关闭的规则服务：REST / MCP 双入口，确定性规则，生产级鉴权、限流、审计证据链、启动期完整性预检、审计存储空间保护、审计写入与目录项落盘耐久保护。</p>
     <div class="chips">
-      <span class="chip">v0.13.0</span>
+      <span class="chip">v0.14.0</span>
       <span class="chip">Python · FastAPI · MCP</span>
       <span class="chip">24 组规则 · 385 词条 · 34 正则</span>
       <span class="chip">单机生产栈 · Docker · Caddy TLS</span>
@@ -204,7 +204,7 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
       <div class="card">
         <span class="tag">03 · FAIL CLOSED</span>
         <h3>审计损坏、磁盘将满或落盘失败时不带病运行</h3>
-        <p>v0.13.0 增加 <code>AUDIT_FSYNC</code>（生产环境必须为 <b>1</b>）：每条审计记录写入后执行 <code>flush</code> + <code>fsync</code>，确认落盘后才更新锚点；<code>fsync</code> 失败时回滚当前审计文件且不更新锚点，计入 <code>write_failures</code>，REST 返回 <b>503 / code 1006</b>，MCP 返回 <code>audit unavailable</code>，存储恢复后自动恢复；同时保留 v0.12.0 的 <code>AUDIT_MIN_FREE_BYTES</code>（默认 64 MiB 保留阈值）与 v0.11.0 的 <code>AUDIT_VERIFY_ON_START</code> 启动期审计链全量预检。</p>
+        <p>v0.14.0 在 <code>AUDIT_FSYNC=1</code> 下对审计、锚点、锚点历史所在父目录执行 <code>fsync</code>（POSIX 平台；Windows 开发环境自动跳过），固化新建、轮转重命名与原子替换产生的目录项；审计父目录 fsync 失败时回滚本次追加且不更新锚点、不消耗序号，锚点 / 锚点历史父目录 fsync 失败按锚点失败失败关闭，均计入 <code>write_failures</code>，REST 返回 <b>503 / code 1006</b>，MCP 返回 <code>audit unavailable</code>，存储恢复后自动恢复；同时保留 v0.13.0 每条记录 <code>flush</code> + <code>fsync</code>、v0.12.0 的 <code>AUDIT_MIN_FREE_BYTES</code>（默认 64 MiB 保留阈值）与 v0.11.0 的 <code>AUDIT_VERIFY_ON_START</code> 启动期审计链全量预检。</p>
       </div>
       <div class="card">
         <span class="tag">04 · OPERABLE</span>
@@ -215,17 +215,17 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">04</span><h2>实测结果</h2><span class="note">v0.13.0 · 2026-12-29 · SELF-HOSTED</span></div>
+    <div class="sec-head"><span class="num">04</span><h2>实测结果</h2><span class="note">v0.14.0 · 2026-12-29 · SELF-HOSTED</span></div>
     <div class="metrics">
-      <div class="metric good"><div class="big">417</div><div class="label">TESTS PASSED</div><div class="sub">全量测试，单机生产栈 v0.13.0</div></div>
+      <div class="metric good"><div class="big">425</div><div class="label">TESTS PASSED</div><div class="sub">全量测试，单机生产栈 v0.14.0</div></div>
       <div class="metric good"><div class="big">95/95</div><div class="label">RULE BENCHMARK</div><div class="sub">高危 51/51 · 干净误报 0/35</div></div>
-      <div class="metric good"><div class="big">20/20</div><div class="label">TLS SMOKE</div><div class="sub">API / MCP / Caddy 生产入口</div></div>
-      <div class="metric good"><div class="big">15/15</div><div class="label">DURABILITY</div><div class="sub">落盘耐久实机验收 · fsync 失败回滚</div></div>
+      <div class="metric good"><div class="big">22/22</div><div class="label">TLS SMOKE</div><div class="sub">API / MCP / Caddy 生产入口</div></div>
+      <div class="metric good"><div class="big">22/22</div><div class="label">DURABILITY</div><div class="sub">目录项落盘耐久实机验收 · fsync 失败回滚</div></div>
     </div>
     <div class="metrics" style="margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))">
       <div class="metric"><div class="big">500 × 20</div><div class="label">LOAD TEST</div><div class="sub">500 请求 / 并发 20 / 0 失败</div></div>
-      <div class="metric"><div class="big">83.19</div><div class="label">REQ/S</div><div class="sub">p50 203.4ms · p95 256.25ms</div></div>
-      <div class="metric"><div class="big">p99 393.0ms</div><div class="label">TAIL LATENCY</div><div class="sub">临时放宽限流后验收，测完恢复默认 60/min</div></div>
+      <div class="metric"><div class="big">96.56</div><div class="label">REQ/S</div><div class="sub">p50 175.64ms · p95 197.54ms</div></div>
+      <div class="metric"><div class="big">p99 356.40ms</div><div class="label">TAIL LATENCY</div><div class="sub">临时放宽限流后验收，测完恢复默认 60/min</div></div>
     </div>
     <div class="note-box">
       <b>口径说明：</b>95 条是仓库内自建规则层评测，不等同于第三方独立评测；规则层不覆盖语义暗示与多语种；合规结果不构成法律意见；当前为单机部署，SQLite 限流不是跨主机分布式限流。
@@ -248,9 +248,9 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
       <div class="links">
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 <span>CODE ↗</span></a>
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/BENCHMARK.md" target="_blank" rel="noopener">规则评测报告 <span>BENCHMARK.md ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/prod-smoke-v0.13.0.json" target="_blank" rel="noopener">生产 TLS 冒烟记录 <span>SMOKE JSON ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/live-fsync-v0.13.0.json" target="_blank" rel="noopener">落盘耐久实机验收 <span>FSYNC JSON ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/load-test-v0.13.0-500x20.json" target="_blank" rel="noopener">负载测试记录 <span>LOAD JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/prod-smoke-v0.14.0.json" target="_blank" rel="noopener">生产 TLS 冒烟记录 <span>SMOKE JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/live-dir-fsync-v0.14.0.json" target="_blank" rel="noopener">目录项落盘耐久实机验收 <span>DIR FSYNC JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/load-test-v0.14.0-500x20.json" target="_blank" rel="noopener">负载测试记录 <span>LOAD JSON ↗</span></a>
       </div>
     </div>
   </section>
@@ -291,7 +291,7 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
 
   <footer>
     <span>张鸿鑫 · 欧西 / AI 应用与工程交付</span>
-    <span>Case Study · ecommerce-compliance-mcp v0.13.0 · 2026.12</span>
+    <span>Case Study · ecommerce-compliance-mcp v0.14.0 · 2026.12</span>
   </footer>
 </div>
 <script>
