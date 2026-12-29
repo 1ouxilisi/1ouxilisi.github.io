@@ -1,0 +1,36 @@
+name: publish-ecommerce-case-study
+
+on:
+  push:
+    paths:
+      - .github/workflows/_publish-case-study.yml
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download updated pages
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/kB8NvnQkR3" -o case-study-ecommerce.html
+          curl -fsSL "https://aka.doubaocdn.com/s/y0GA2CRlMY" -o index.html
+          curl -fsSL "https://aka.doubaocdn.com/s/mdP3IminJV" -o portfolio-en.html
+          curl -fsSL "https://aka.doubaocdn.com/s/NcAM9oGpI7" -o portfolio-links.html
+          test -s case-study-ecommerce.html
+          test -s index.html
+          test -s portfolio-en.html
+          test -s portfolio-links.html
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add case-study-ecommerce.html index.html portfolio-en.html portfolio-links.html
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "docs: add ecommerce-compliance-mcp case study and sync v0.11.0 numbers"
+          git push
