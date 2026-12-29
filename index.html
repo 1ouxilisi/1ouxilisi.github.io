@@ -454,7 +454,7 @@
 <p class="note">截图均来自本地实际运行；代码项目附 GitHub，产品项目可提供安装包或本地演示。</p>
 </aside>
 </div>
-<div class="toc"><div class="toc-item"><b>01</b><span>taskpilot-langgraph-agent</span><em>LangGraph 审批 Agent</em></div><div class="toc-item"><b>02</b><span>spruce-rag-qa</span><em>RAG 问答与拒答</em></div><div class="toc-item"><b>03</b><span>rag-demo-api</span><em>在线 RAG / 引用拒答</em></div><div class="toc-item"><b>04</b><span>agent-contract-fix</span><em>Agent 接口契约</em></div><div class="toc-item"><b>05</b><span>leadflow-ai-automation</span><em>线索抽取流水线</em></div><div class="toc-item"><b>06</b><span>framepilot-vision-agent</span><em>图文对话 / 帧流</em></div><div class="toc-item"><b>07</b><span>jade-cs-sandbox</span><em>仿真客服 / 门控评测</em></div><div class="toc-item"><b>08</b><span>nev-fault-diagnosis</span><em>AI Agent / MCP</em></div><div class="toc-item"><b>09</b><span>terminal-bench-tinyinfer</span><em>Terminal 评测</em></div><div class="toc-item"><b>10</b><span>terminal-bench-torch</span><em>CPU-only PyTorch</em></div><div class="toc-item"><b>11</b><span>citygrid</span><em>城市电网规划</em></div><div class="toc-item"><b>12</b><span>app-privacy-checker</span><em>隐私合规自查</em></div><div class="toc-item"><b>13</b><span>闪电秒杀</span><em>全栈高并发</em></div><div class="toc-item"><b>14</b><span>triton-operator-portfolio</span><em>Triton 算子 / 真 GPU 实测</em></div><div class="toc-item"><b>15</b><span>powerline-inspection</span><em>电力巡检 / 绝缘子缺陷</em></div><div class="toc-item"><b>16</b><span>storyboard-toolkit + comfyui-storyboard</span><em>AI 创作工具</em></div><div class="toc-item"><b>17</b><span>翡翠 AI 话术工作台</span><em>产品化交付</em></div><div class="toc-item"><b>18</b><span>修机宝</span><em>桌面端 SaaS</em></div><div class="toc-item"><b>19</b><span>llm-serving-bench</span><em>LLM 推理服务压测</em></div></div>
+<div class="toc"><div class="toc-item"><b>01</b><span>taskpilot-langgraph-agent</span><em>LangGraph 审批 Agent</em></div><div class="toc-item"><b>02</b><span>spruce-rag-qa</span><em>RAG 问答与拒答</em></div><div class="toc-item"><b>03</b><span>rag-demo-api</span><em>在线 RAG / 引用拒答</em></div><div class="toc-item"><b>04</b><span>agent-contract-fix</span><em>Agent 接口契约</em></div><div class="toc-item"><b>05</b><span>leadflow-ai-automation</span><em>线索抽取流水线</em></div><div class="toc-item"><b>06</b><span>framepilot-vision-agent</span><em>图文对话 / 帧流</em></div><div class="toc-item"><b>07</b><span>jade-cs-sandbox</span><em>仿真客服 / 门控评测</em></div><div class="toc-item"><b>08</b><span>nev-fault-diagnosis</span><em>AI Agent / MCP</em></div><div class="toc-item"><b>09</b><span>terminal-bench-tinyinfer</span><em>Terminal 评测</em></div><div class="toc-item"><b>10</b><span>terminal-bench-torch</span><em>CPU-only PyTorch</em></div><div class="toc-item"><b>11</b><span>citygrid</span><em>城市电网规划</em></div><div class="toc-item"><b>12</b><span>app-privacy-checker</span><em>隐私合规自查</em></div><div class="toc-item"><b>13</b><span>闪电秒杀</span><em>全栈高并发</em></div><div class="toc-item"><b>14</b><span>triton-kernels</span><em>Triton 算子 / 真 GPU 实测</em></div><div class="toc-item"><b>15</b><span>powerline-inspection</span><em>电力巡检 / 绝缘子缺陷</em></div><div class="toc-item"><b>16</b><span>storyboard-toolkit + comfyui-storyboard</span><em>AI 创作工具</em></div><div class="toc-item"><b>17</b><span>翡翠 AI 话术工作台</span><em>产品化交付</em></div><div class="toc-item"><b>18</b><span>修机宝</span><em>桌面端 SaaS</em></div><div class="toc-item"><b>19</b><span>llm-serving-bench</span><em>LLM 推理服务压测</em></div></div>
 </section>
 <section class="section two-lines">
 <div class="section-label">00 / 求职定位</div>
@@ -868,7 +868,7 @@
 </div>
 <div class="project-body">
 <div class="project-kicker"><b>14</b> AI 算子 / Triton · 真 GPU 实测</div>
-<h3>triton-operator-portfolio</h3>
+<h3>triton-kernels</h3>
 <p class="project-sub">7 个 LLM 高频 Triton 算子 · 数值对齐 + 真 GPU 性能基准 · Python</p>
 <p class="project-desc">手写 RMSNorm、Softmax、RoPE、SwiGLU、Fused Add+RMSNorm、INT8 per-token Dequant、FlashAttention-2 前向（分块 online softmax，支持 causal / non-causal）。在 NVIDIA RTX 5060 Laptop GPU 8GB 上用 Triton 3.9 + PyTorch 2.11（CUDA 12.8）真实编译，21/21 数值对齐通过，fp32 最大绝对误差 ≤ 9.54e-7；调试并修复了 FlashAttention 的 TF32 精度漂移，改显式 IEEE 点积后误差从 1.8e-3 降到 ≤ 9.54e-7。性能对比 PyTorch eager：Fused Add+RMSNorm 最高 9.51×、RoPE 6.27×、INT8 反量化 6.24×、SwiGLU 5.46×、Softmax 5.00×、FlashAttention-2 1.77×（22.1 TFLOPS），有效带宽 251.9–268.6 GB/s；RMSNorm 8192×4096 的 0.86× 也如实保留。全部原始 JSON、复跑脚本与 4 页作品集 PDF 在仓库。</p>
 <div class="metrics">
@@ -878,10 +878,10 @@
 </div>
 <div class="tags"><span>Triton</span><span>CUDA</span><span>PyTorch</span><span>FlashAttention</span><span>RoPE</span><span>INT8 反量化</span><span>GPU 基准</span></div>
 <div class="links">
-<a href="https://github.com/1ouxilisi/triton-operator-portfolio" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-<a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/docs/张鸿鑫_算子作品集_Triton_7算子_GPU实测_2026-12.pdf" rel="noopener" target="_blank">4 页作品集 PDF ↗</a>
-<a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/gpu_bench.json" rel="noopener" target="_blank">GPU 原始数据 ↗</a>
-<a href="https://github.com/1ouxilisi/triton-operator-portfolio/blob/main/results/correctness.json" rel="noopener" target="_blank">数值对齐结果 ↗</a>
+<a href="https://github.com/1ouxilisi/triton-kernels" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
+<a href="https://github.com/1ouxilisi/triton-kernels/blob/main/docs/张鸿鑫_算子作品集_Triton_7算子_GPU实测_2026-12.pdf" rel="noopener" target="_blank">4 页作品集 PDF ↗</a>
+<a href="https://github.com/1ouxilisi/triton-kernels/blob/main/results/gpu_bench.json" rel="noopener" target="_blank">GPU 原始数据 ↗</a>
+<a href="https://github.com/1ouxilisi/triton-kernels/blob/main/results/correctness.json" rel="noopener" target="_blank">数值对齐结果 ↗</a>
 </div>
 </div>
 </article><article class="project">
@@ -1079,9 +1079,9 @@
 <div class="skill"><div class="num">05 / SECURITY</div><h3>AI 安全</h3><p>Prompt Injection / OWASP LLM Top 10、APK / IPA 静态分析（119 规则）、Web / 云 / 链安全</p><div class="ev">llm-security-bench · rag-agent-redteam-lab · claude-code-read-lab · app-privacy-checker</div></div>
 <div class="skill"><div class="num">06 / FINE-TUNING</div><h3>微调 / 本地推理</h3><p>QLoRA 微调、Ollama、ONNX、vLLM 部署</p><div class="ev">local-llm-case-studies · F1 0.079 → 0.660</div></div>
 <div class="skill"><div class="num">07 / VISION</div><h3>多模态 / 视觉</h3><p>Qwen3-VL 图文问答、OpenCV 抽帧、YOLO11n 目标检测、ONNX</p><div class="ev">framepilot-vision-agent · powerline-inspection · mAP50 0.961</div></div>
-<div class="skill"><div class="num">08 / FULL-STACK</div><h3>全栈落地</h3><p>FastAPI、React、Vue3、Node / Express、TypeScript、MySQL / SQLite / Redis、Streamlit、Gradio、Electron</p><div class="ev">knowledge-desk · rag-demo-api · demo-portfolio · CMMS_Import_Audit_Case</div></div>
+<div class="skill"><div class="num">08 / FULL-STACK</div><h3>全栈落地</h3><p>FastAPI、React、Vue3、Node / Express、TypeScript、MySQL / SQLite / Redis、Streamlit、Gradio、Electron</p><div class="ev">knowledge-desk · rag-demo-api · mini-ai-demos · CMMS_Import_Audit_Case</div></div>
 <div class="skill"><div class="num">09 / ENGINEERING</div><h3>工程化</h3><p>pytest（327 / 337 / 973 项）、Docker、GitHub Actions CI、dbt / Dagster</p><div class="ev">livestream-compliance-guard · citygrid · app-privacy-checker</div></div>
-<div class="skill"><div class="num">10 / KERNELS &amp; IC</div><h3>GPU 算子 / 数字 IC</h3><p>Triton、CUDA、PyTorch、OpenLane / OpenROAD、Verilog</p><div class="ev">triton-operator-portfolio · 21/21 · 9.51× · digital-backend-portfolio</div></div>
+<div class="skill"><div class="num">10 / KERNELS &amp; IC</div><h3>GPU 算子 / 数字 IC</h3><p>Triton、CUDA、PyTorch、OpenLane / OpenROAD、Verilog</p><div class="ev">triton-kernels · 21/21 · 9.51× · sky130-backend</div></div>
 <div class="skill"><div class="num">11 / SIMULATION</div><h3>仿真 / 工业</h3><p>MuJoCo、PLC × SCARA（10 ms 扫描）、IEC 60909 短路、配电网规划</p><div class="ev">plc-robot-cell · auto-repair-mujoco · citygrid</div></div>
 </div>
 </section>
