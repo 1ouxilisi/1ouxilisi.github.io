@@ -133,7 +133,7 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="stat"><b>5</b><span>core projects · reproducible</span></div>
       <div class="stat"><b>30/30</b><span>agent tasks</span></div>
       <div class="stat"><b>46/46</b><span>RAG Recall@5</span></div>
-      <div class="stat"><b>409</b><span>compliance gateway tests</span></div>
+      <div class="stat"><b>417</b><span>compliance gateway tests</span></div>
     </div>
     <div class="contact">
       <div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a></div>
@@ -191,8 +191,8 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="kicker"><b>C</b> · Complete production system</div>
       <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp ↗</a></h3>
       <p class="sub">Live-commerce script compliance gateway · REST / MCP</p>
-      <p>Deterministic rules (24 groups / 385 terms / 34 regex) + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.12.0 adds audit storage space protection (64 MiB default reserve; low-space writes fail closed) and keeps fail-closed startup verification of the audit hash chain.</p>
-      <div class="metric-line">95/95 rules eval · 409 passed · 18/18 prod smoke</div>
+      <p>Deterministic rules (24 groups / 385 terms / 34 regex) + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.13.0 adds durable audit writes (flush + fsync before anchor update; fsync failure rolls back and fails closed) and keeps audit storage space protection and fail-closed startup verification of the audit hash chain.</p>
+      <div class="metric-line">95/95 rules eval · 417 passed · 20/20 prod smoke</div>
     </div>
   </div>
 </section>
@@ -262,12 +262,12 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
     </article>
     <article class="core-card">
       <div>
-        <div class="kicker">05 · Production system / compliance gateway · v0.12.0</div>
+        <div class="kicker">05 · Production system / compliance gateway · v0.13.0</div>
         <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp</a></h3>
         <p class="sub">Self-hosted livestream script compliance gateway · deterministic rules + REST / MCP</p>
       </div>
-      <div class="side"><b>409 passed</b><span>95/95 rules eval · 18/18 smoke</span></div>
-      <p class="desc">Rules v1.7 (24 groups / 385 terms / 34 regex) + multi-tenant auth and rate limiting + hash-chain / Ed25519 audit and offline evidence chain; v0.12.0 adds audit storage space protection (64 MiB default reserve; low-space writes fail closed) and keeps fail-closed startup verification of audit hash-chain, archived segments, anchors and anchor history. Single-host production acceptance: 95/95 (high-risk 51/51, false positives 0/35), 409 passed, TLS smoke 18/18, live disk-guard acceptance 18/18, 500 requests at concurrency 20 with 0 failures, p95 283.59ms, 74.34 req/s.</p>
+      <div class="side"><b>417 passed</b><span>95/95 rules eval · 20/20 smoke</span></div>
+      <p class="desc">Rules v1.7 (24 groups / 385 terms / 34 regex) + multi-tenant auth and rate limiting + hash-chain / Ed25519 audit and offline evidence chain; v0.13.0 adds durable audit writes (flush + fsync before anchor update; fsync failure rolls back and fails closed) and keeps audit storage space protection and fail-closed startup verification of audit hash-chain, archived segments, anchors and anchor history. Single-host production acceptance: 95/95 (high-risk 51/51, false positives 0/35), 417 passed, TLS smoke 20/20, live fsync durability acceptance 15/15, 500 requests at concurrency 20 with 0 failures, p95 256.25ms, 83.19 req/s.</p>
       <div class="links">
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub repo ↗</a>
         <a href="case-study-ecommerce.html">One-page case study ↗</a>

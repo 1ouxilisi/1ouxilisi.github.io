@@ -145,7 +145,7 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="stat"><b>5</b><span>核心项目 · 可复跑</span></div>
       <div class="stat"><b>30/30</b><span>Agent 任务</span></div>
       <div class="stat"><b>46/46</b><span>RAG Recall@5</span></div>
-      <div class="stat"><b>409</b><span>合规网关 tests</span></div>
+      <div class="stat"><b>417</b><span>合规网关 tests</span></div>
     </div>
     <div class="contact">
       <div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a></div>
@@ -203,8 +203,8 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="kicker"><b>C</b> · 完整生产系统 · 工程纵深</div>
       <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp ↗</a></h3>
       <p class="sub">直播电商话术合规网关 · REST / MCP</p>
-      <p>确定性规则 24 组 / 385 词条 / 34 正则 + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭；v0.12.0 增加审计存储空间保护（默认保留 64 MiB，低空间时拒绝写入并失败关闭），并保留启动期审计链完整性预检。</p>
-      <div class="metric-line">规则评测 95/95 · 409 passed · 生产冒烟 18/18</div>
+      <p>确定性规则 24 组 / 385 词条 / 34 正则 + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭；v0.13.0 增加审计写入落盘耐久保护（每条记录 fsync 后才更新锚点，失败回滚并失败关闭），并保留审计存储空间保护与启动期审计链完整性预检。</p>
+      <div class="metric-line">规则评测 95/95 · 417 passed · 生产冒烟 20/20</div>
     </div>
   </div>
 </section>
@@ -274,12 +274,12 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
     </article>
     <article class="core-card">
       <div>
-        <div class="kicker">05 · 生产系统 / 合规网关 · v0.12.0</div>
+        <div class="kicker">05 · 生产系统 / 合规网关 · v0.13.0</div>
         <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp</a></h3>
         <p class="sub">自部署电商直播话术合规预检网关 · 确定性规则 + REST / MCP</p>
       </div>
-      <div class="side"><b>409 passed</b><span>规则评测 95/95 · 冒烟 18/18</span></div>
-      <p class="desc">规则库 v1.7（24 组 / 385 词条 / 34 正则）+ 多租户鉴权与限流 + 哈希链 / Ed25519 审计与离线证据链；v0.12.0 增加审计存储空间保护（默认保留 64 MiB，低空间时拒绝写入并失败关闭），并保留启动期审计链完整性预检。单机生产栈验收：95/95（高危 51/51、误报 0/35）、409 passed、TLS 冒烟 18/18、存储空间保护实机验收 18/18、500 请求并发 20 零失败、p95 283.59ms、74.34 req/s。</p>
+      <div class="side"><b>417 passed</b><span>规则评测 95/95 · 冒烟 20/20</span></div>
+      <p class="desc">规则库 v1.7（24 组 / 385 词条 / 34 正则）+ 多租户鉴权与限流 + 哈希链 / Ed25519 审计与离线证据链；v0.13.0 增加审计写入落盘耐久保护（每条记录 fsync 后才更新锚点，失败回滚并失败关闭），并保留审计存储空间保护与启动期审计链完整性预检。单机生产栈验收：95/95（高危 51/51、误报 0/35）、417 passed、TLS 冒烟 20/20、落盘耐久实机验收 15/15、500 请求并发 20 零失败、p95 256.25ms、83.19 req/s。</p>
       <div class="links">
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
         <a href="case-study-ecommerce.html">一页 Case Study ↗</a>
