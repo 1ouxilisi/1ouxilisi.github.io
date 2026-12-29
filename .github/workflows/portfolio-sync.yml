@@ -1,0 +1,37 @@
+name: portfolio-sync
+on:
+  push:
+    paths:
+      - .github/workflows/portfolio-sync.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch homepage
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          reps = [
+            ('可核验的项目、能复跑的数字、写清楚的边界。', '能做出来的项目、能复跑的数字、写清楚的边界。'),
+            ('<b>18 / 10</b><span>可核验项目 / 评测·安全</span>', '<b>19</b><span>个项目 · 含评测 / 安全</span>'),
+            ('<h2>可核验的项目</h2>', '<h2>项目与证据</h2>'),
+            ('评测集 60 题（46 可答 + 14 不可答）同时测 Recall、MRR、Answer 与 Refusal；', '评测集 60 题（46 可答 + 14 不可答）完整跑检索评测（Recall@5 46/46、MRR@5 0.989）；其中前 30 题跑完整 LLM 回答与评判（25/25 回答正确、5/5 拒答）；'),
+            ('<div class="toc-item"><b>18</b><span>修机宝</span><em>桌面端 SaaS</em></div></div>', '<div class="toc-item"><b>18</b><span>修机宝</span><em>桌面端 SaaS</em></div><div class="toc-item"><b>19</b><span>llm-serving-bench</span><em>LLM 推理服务压测</em></div></div>'),
+          ]
+          for a, b in reps:
+              if a not in s:
+                  raise SystemExit('missing: ' + a[:50])
+              s = s.replace(a, b, 1)
+          p.write_text(s, encoding='utf-8')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/portfolio-sync.yml
+          git add index.html
+          git commit -m "fix(site): sync homepage counts, TOC and spruce wording"
+          git push
