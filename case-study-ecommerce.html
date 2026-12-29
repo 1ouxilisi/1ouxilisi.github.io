@@ -79,9 +79,9 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
     <h1>给直播话术加一道确定性合规预检门
       <span>ecommerce-compliance-mcp · 可自部署的电商直播话术合规网关</span>
     </h1>
-    <p class="lede">把“这句话能不能说”从人工逐条审核和不确定的模型判断，变成一套可复跑、可审计、可失败关闭的规则服务：REST / MCP 双入口，确定性规则，生产级鉴权、限流、审计证据链与启动期完整性预检。</p>
+    <p class="lede">把“这句话能不能说”从人工逐条审核和不确定的模型判断，变成一套可复跑、可审计、可失败关闭的规则服务：REST / MCP 双入口，确定性规则，生产级鉴权、限流、审计证据链、启动期完整性预检与审计存储空间保护。</p>
     <div class="chips">
-      <span class="chip">v0.11.0</span>
+      <span class="chip">v0.12.0</span>
       <span class="chip">Python · FastAPI · MCP</span>
       <span class="chip">24 组规则 · 385 词条 · 34 正则</span>
       <span class="chip">单机生产栈 · Docker · Caddy TLS</span>
@@ -170,8 +170,8 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
         <rect class="bx" x="470" y="244" width="344" height="100"/>
         <text x="486" y="267" class="tt" font-size="13">审计与证据链</text>
         <text x="486" y="287" class="t" font-size="10">JSONL 哈希链 · 锚点 / 见证 / 透明日志 · Ed25519</text>
-        <text x="486" y="304" class="m" font-size="9">启动期全量校验：篡改 / 断链 / 坏 JSON / 密钥错误</text>
-        <text x="486" y="320" class="m" font-size="9">→ 拒绝启动（fail-closed）；离线证据包可独立复算</text>
+        <text x="486" y="304" class="m" font-size="9">启动期全量校验 + 磁盘空间保护（默认 64 MiB 保留）</text>
+        <text x="486" y="320" class="m" font-size="9">→ 异常拒启 / 写入前失败关闭；离线证据包可独立复算</text>
 
         <path class="line" d="M814 244 L814 209 L878 209 L878 181"/>
         <rect class="bx-ink" x="744" y="244" width="196" height="100"/>
@@ -203,8 +203,8 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
       </div>
       <div class="card">
         <span class="tag">03 · FAIL CLOSED</span>
-        <h3>审计损坏时不带病启动</h3>
-        <p>v0.11.0 增加 <code>AUDIT_VERIFY_ON_START</code>：启动前全量校验当前与归档段哈希链、锚点与锚点历史；发现篡改、断链、坏 JSON 或 HMAC/锚点不一致时，API 与 MCP <b>直接拒绝启动</b>。</p>
+        <h3>审计损坏或磁盘将满时不带病启动</h3>
+        <p>v0.12.0 增加 <code>AUDIT_MIN_FREE_BYTES</code>（默认 64 MiB）：启动时校验审计目录剩余空间，运行期每次写入前校验剩余空间不小于「保留阈值 + 本条记录」；空间不足时不轮转、不写半行、不更新锚点，REST 返回 <b>503 / code 1006</b>，MCP 返回 <code>audit unavailable</code>，空间恢复后自动恢复；并保留 v0.11.0 的 <code>AUDIT_VERIFY_ON_START</code> 启动期审计链全量预检。</p>
       </div>
       <div class="card">
         <span class="tag">04 · OPERABLE</span>
@@ -215,17 +215,17 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">04</span><h2>实测结果</h2><span class="note">v0.11.0 · 2026-12-29 · SELF-HOSTED</span></div>
+    <div class="sec-head"><span class="num">04</span><h2>实测结果</h2><span class="note">v0.12.0 · 2026-12-29 · SELF-HOSTED</span></div>
     <div class="metrics">
-      <div class="metric good"><div class="big">400</div><div class="label">TESTS PASSED</div><div class="sub">全量测试，单机生产栈 v0.11.0</div></div>
+      <div class="metric good"><div class="big">409</div><div class="label">TESTS PASSED</div><div class="sub">全量测试，单机生产栈 v0.12.0</div></div>
       <div class="metric good"><div class="big">95/95</div><div class="label">RULE BENCHMARK</div><div class="sub">高危 51/51 · 干净误报 0/35</div></div>
-      <div class="metric good"><div class="big">16/16</div><div class="label">TLS SMOKE</div><div class="sub">API / MCP / Caddy 生产入口</div></div>
-      <div class="metric good"><div class="big">13/13</div><div class="label">STARTUP VERIFY</div><div class="sub">合法历史通过 · 篡改副本拒启</div></div>
+      <div class="metric good"><div class="big">18/18</div><div class="label">TLS SMOKE</div><div class="sub">API / MCP / Caddy 生产入口</div></div>
+      <div class="metric good"><div class="big">18/18</div><div class="label">DISK GUARD</div><div class="sub">存储空间保护实机验收 · 低空间失败关闭</div></div>
     </div>
     <div class="metrics" style="margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))">
       <div class="metric"><div class="big">500 × 20</div><div class="label">LOAD TEST</div><div class="sub">500 请求 / 并发 20 / 0 失败</div></div>
-      <div class="metric"><div class="big">148.76</div><div class="label">REQ/S</div><div class="sub">p50 101.8ms · p95 133.9ms</div></div>
-      <div class="metric"><div class="big">p99 320.1ms</div><div class="label">TAIL LATENCY</div><div class="sub">临时放宽限流后验收，测完恢复默认 60/min</div></div>
+      <div class="metric"><div class="big">74.34</div><div class="label">REQ/S</div><div class="sub">p50 232.6ms · p95 283.59ms</div></div>
+      <div class="metric"><div class="big">p99 677.02ms</div><div class="label">TAIL LATENCY</div><div class="sub">临时放宽限流后验收，测完恢复默认 60/min</div></div>
     </div>
     <div class="note-box">
       <b>口径说明：</b>95 条是仓库内自建规则层评测，不等同于第三方独立评测；规则层不覆盖语义暗示与多语种；合规结果不构成法律意见；当前为单机部署，SQLite 限流不是跨主机分布式限流。
@@ -248,9 +248,9 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
       <div class="links">
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 <span>CODE ↗</span></a>
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/BENCHMARK.md" target="_blank" rel="noopener">规则评测报告 <span>BENCHMARK.md ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/prod-smoke-v0.11.0.json" target="_blank" rel="noopener">生产 TLS 冒烟记录 <span>SMOKE JSON ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/live-startup-verify-v0.11.0.json" target="_blank" rel="noopener">启动预检实机验收 <span>VERIFY JSON ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/load-test-v0.11.0-500x20.json" target="_blank" rel="noopener">负载测试记录 <span>LOAD JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/prod-smoke-v0.12.0.json" target="_blank" rel="noopener">生产 TLS 冒烟记录 <span>SMOKE JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/live-disk-guard-v0.12.0.json" target="_blank" rel="noopener">存储空间保护实机验收 <span>DISK JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/load-test-v0.12.0-500x20.json" target="_blank" rel="noopener">负载测试记录 <span>LOAD JSON ↗</span></a>
       </div>
     </div>
   </section>
@@ -291,7 +291,7 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
 
   <footer>
     <span>张鸿鑫 · 欧西 / AI 应用与工程交付</span>
-    <span>Case Study · ecommerce-compliance-mcp v0.11.0 · 2026.12</span>
+    <span>Case Study · ecommerce-compliance-mcp v0.12.0 · 2026.12</span>
   </footer>
 </div>
 <script>
