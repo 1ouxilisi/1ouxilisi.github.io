@@ -1,1156 +1,364 @@
 <!DOCTYPE html>
-
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>张鸿鑫 · 欧西｜AI 应用与工程交付作品集</title>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="张鸿鑫 · AI 应用工程"/>
+<meta property="og:description" content="能做出来的项目、能复跑的数字、写清楚的边界。LLM / RAG / Agent 落地、评测与合规网关。"/>
+<meta property="og:url" content="https://1ouxilisi.github.io/"/>
+<meta property="og:image" content="https://1ouxilisi.github.io/assets/og-cover.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <style>
-  :root {
-    --paper: #f4f1ea;
-    --card: #fffdf8;
-    --ink: #12161c;
-    --muted: #626a76;
-    --line: #d9d3c7;
-    --blue: #2457d6;
-    --rust: #a9542f;
-    --green: #2f6b4f;
-    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-    --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--sans);
-    line-height: 1.75;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  img { display: block; max-width: 100%; }
-  .page { max-width: 1120px; margin: 0 auto; padding: 28px 26px 64px; }
-
-  /* ---------- hero ---------- */
-  .hero {
-    position: relative;
-    overflow: hidden;
-    background: var(--ink);
-    color: #f7f3ea;
-    border-radius: 18px;
-    padding: 40px 44px 30px;
-    margin-bottom: 34px;
-  }
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
-    background-size: 34px 34px;
-    pointer-events: none;
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    width: 420px; height: 420px;
-    right: -140px; top: -180px;
-    background: radial-gradient(circle, rgba(36,87,214,.55), transparent 65%);
-    pointer-events: none;
-  }
-  .hero > * { position: relative; z-index: 1; }
-  .hero-top {
-    display: flex; justify-content: space-between; gap: 16px;
-    font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
-    color: #aeb6c4; text-transform: uppercase;
-  }
-  .hero h1 {
-    font-family: var(--serif);
-    font-size: 64px; line-height: 1.08; letter-spacing: -.035em;
-    margin-top: 26px; font-weight: 700;
-  }
-  .hero h1 em {
-    font-family: var(--sans); font-style: normal; font-size: 17px;
-    letter-spacing: .1em; color: #9fb0d8; margin-left: 14px; vertical-align: middle;
-  }
-  .role {
-    margin-top: 12px; font-size: 16px; letter-spacing: .04em; color: #d8dde7;
-  }
-  .lede {
-    margin-top: 18px; max-width: 720px; font-size: 18px; line-height: 1.65; color: #c6cedb;
-  }
-  .hero-bottom {
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 30px;
-    margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.16);
-  }
-  .stats { display: flex; flex-wrap: wrap; gap: 34px; }
-  .stat b { display: block; font-size: 27px; line-height: 1.2; font-family: var(--serif); color: #fff; }
-  .stat span { display: block; font-size: 11px; color: #9ea8b8; margin-top: 3px; letter-spacing: .06em; }
-  .contact { text-align: right; font-size: 12px; line-height: 1.9; color: #aeb6c4; white-space: nowrap; }
-  .contact a { border-bottom: 1px solid rgba(255,255,255,.25); }
-  .contact a:hover { color: #fff; }
-
-  /* ---------- shared ---------- */
-  .section { margin-top: 42px; }
-  .section-label {
-    font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
-    color: var(--rust); text-transform: uppercase;
-  }
-  .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 20px; }
-  .section-head h2 { font-family: var(--serif); font-size: 30px; line-height: 1.2; letter-spacing: -.02em; }
-  .section-head p { max-width: 540px; color: var(--muted); font-size: 13.5px; text-align: right; }
-  .rule { height: 1px; background: var(--line); margin: 14px 0 0; }
-
-  /* ---------- profile ---------- */
-  .profile { display: grid; grid-template-columns: 1.15fr .85fr; gap: 44px; align-items: start; }
-  .profile h2 { font-family: var(--serif); font-size: 38px; line-height: 1.3; letter-spacing: -.025em; }
-  .profile h2 span { color: var(--blue); }
-  .profile p { color: #3f4650; font-size: 15px; margin-top: 14px; }
-  .profile-side { border-left: 1px solid var(--line); padding-left: 26px; }
-  .profile-side dl { display: grid; grid-template-columns: 76px 1fr; gap: 9px 14px; font-size: 13px; }
-  .profile-side dt { color: var(--muted); }
-  .profile-side dd { color: var(--ink); }
-  .profile-side .note { font-size: 12px; color: var(--muted); margin-top: 16px; line-height: 1.7; }
-
-  /* ---------- contents ---------- */
-  .toc {
-    margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line);
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 24px;
-  }
-  .toc-item {
-    display: flex; align-items: baseline; gap: 9px;
-    padding-bottom: 7px; border-bottom: 1px dotted var(--line);
-    font-size: 12.5px;
-  }
-  .toc-item b { font-family: var(--mono); font-size: 9.5px; color: var(--rust); letter-spacing: .08em; }
-  .toc-item span { font-weight: 650; }
-  .toc-item em { font-style: normal; color: var(--muted); font-size: 10.5px; margin-left: auto; text-align: right; }
-
-  /* ---------- projects ---------- */
-  .project {
-    display: grid; grid-template-columns: .94fr 1.06fr; gap: 34px; align-items: center;
-    padding: 30px 0; border-top: 1px solid var(--line);
-  }
-  .project:nth-of-type(even) { grid-template-columns: 1.06fr .94fr; }
-  .project:nth-of-type(even) .project-media { order: 2; }
-  .project:nth-of-type(even) .project-body { order: 1; }
-  .project-media {
-    position: relative; overflow: hidden; border-radius: 12px;
-    background: #e8e4da; border: 1px solid var(--line);
-    aspect-ratio: 1.42 / 1;
-  }
-  .project-media img { width: 100%; height: 100%; object-fit: cover; }
-  .project-media.contain { background: #fff; }
-  .project-media.contain img { object-fit: contain; padding: 10px; }
-  .media-tag {
-    position: absolute; left: 12px; top: 12px; z-index: 1;
-    font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
-    background: rgba(18,22,28,.82); color: #fff; border-radius: 5px;
-    padding: 4px 8px; backdrop-filter: blur(6px);
-  }
-  .project-kicker {
-    display: flex; align-items: center; gap: 10px;
-    font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
-    color: var(--muted); text-transform: uppercase;
-  }
-  .project-kicker b { color: var(--rust); font-weight: 700; }
-  .project-body h3 {
-    font-family: var(--serif); font-size: 32px; line-height: 1.15;
-    letter-spacing: -.02em; margin-top: 8px;
-  }
-  .project-body { min-width: 0; }
-  .project-desc { overflow-wrap: anywhere; }
-  .project-sub { font-size: 13px; color: var(--blue); margin-top: 4px; letter-spacing: .04em; }
-  .project-desc { color: #3f4650; font-size: 14.5px; margin-top: 12px; }
-  .metrics { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .metric b { display: block; font-family: var(--serif); font-size: 22px; line-height: 1.2; }
-  .metric span { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; letter-spacing: .04em; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-  .tags span {
-    font-family: var(--mono); font-size: 10px; color: #4a515c;
-    border: 1px solid var(--line); background: rgba(255,255,255,.55);
-    border-radius: 4px; padding: 3px 7px;
-  }
-  .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; }
-  .links a {
-    font-size: 12.5px; color: var(--blue); border-bottom: 1px solid rgba(36,87,214,.28);
-    padding-bottom: 1px;
-  }
-  .links a:hover { color: var(--ink); border-color: var(--ink); }
-  .links .muted-link { color: var(--muted); border-color: var(--line); }
-
-  /* ---------- MCP diagram ---------- */
-  .diagram {
-    height: 100%; width: 100%; background: #101722; color: #dfe7f5;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 26px; position: relative; overflow: hidden;
-  }
-  .diagram::before {
-    content: ""; position: absolute; inset: 0;
-    background-image: radial-gradient(rgba(120,150,220,.18) 1px, transparent 1px);
-    background-size: 18px 18px;
-  }
-  .diagram > * { position: relative; }
-  .diagram-core {
-    align-self: center; text-align: center; border: 1px solid rgba(130,165,255,.55);
-    background: rgba(36,87,214,.18); border-radius: 10px; padding: 12px 22px;
-    font-family: var(--mono); font-size: 12px; letter-spacing: .1em; line-height: 1.5;
-  }
-  .diagram-core b { display: block; font-size: 18px; letter-spacing: .04em; color: #fff; }
-  .diagram-line { width: 1px; height: 18px; background: rgba(130,165,255,.45); align-self: center; }
-  .diagram-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .diagram-tools span {
-    font-size: 10px; text-align: center; border: 1px solid rgba(255,255,255,.14);
-    background: rgba(255,255,255,.05); border-radius: 5px; padding: 7px 4px;
-    color: #b9c6dd;
-  }
-  .diagram-caption {
-    margin-top: 14px; font-family: var(--mono); font-size: 9.5px;
-    color: #7f8da5; text-align: center; letter-spacing: .05em;
-  }
-
-  /* ---------- capabilities ---------- */
-  .cap-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .cap {
-    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-    padding: 20px 18px;
-  }
-  .cap .num { font-family: var(--mono); font-size: 10px; color: var(--rust); letter-spacing: .1em; }
-  .cap h3 { font-size: 15px; margin-top: 8px; }
-  .cap p { font-size: 12.5px; color: var(--muted); margin-top: 7px; line-height: 1.7; }
-
-/* ---------- skills ---------- */
-  .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .skill { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-  .skill .num { font-family: var(--mono); font-size: 9.5px; color: var(--rust); letter-spacing: .1em; }
-  .skill h3 { font-size: 15px; margin-top: 6px; }
-  .skill p { font-size: 12.5px; color: var(--muted); margin-top: 6px; line-height: 1.65; }
-  .skill .ev { font-family: var(--mono); font-size: 10px; color: var(--blue); margin-top: 8px; line-height: 1.55; word-break: break-word; }
-
-  /* ---------- also ---------- */
-  .also-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: stretch; }
-  .also-card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    overflow: hidden; display: grid; grid-template-columns: .9fr 1.1fr;
-  }
-  .also-card img { width: 100%; height: 100%; object-fit: cover; }
-  .also-body { padding: 20px; }
-  .also-body h3 { font-family: var(--serif); font-size: 22px; line-height: 1.3; }
-  .also-body p { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
-  .also-list { display: flex; flex-direction: column; gap: 12px; }
-  .also-item {
-    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-    padding: 16px 18px;
-  }
-  .also-item h4 { font-size: 14px; }
-  .also-item p { font-size: 12px; color: var(--muted); margin-top: 4px; }
-
-  /* ---------- evidence strip ---------- */
-  .evidence-strip {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-    margin-top: 26px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
-  }
-  .evidence-item { padding: 16px 18px 16px 0; }
-  .evidence-item + .evidence-item { border-left: 1px solid var(--line); padding-left: 18px; }
-  .evidence-kicker { font-family: var(--mono); font-size: 9px; color: var(--rust); letter-spacing: .12em; }
-  .evidence-item h4 { font-size: 14px; margin-top: 6px; }
-  .evidence-item p { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.65; }
-
-  /* ---------- principles ---------- */
-  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .principle { border-top: 2px solid var(--ink); padding-top: 14px; }
-  .principle b { font-family: var(--mono); font-size: 10px; color: var(--rust); letter-spacing: .1em; }
-  .principle h3 { font-size: 15px; margin-top: 7px; }
-  .principle p { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-
-  /* ---------- closing ---------- */
-  .closing {
-    margin-top: 40px; background: var(--ink); color: #f7f3ea;
-    border-radius: 14px; padding: 30px 34px;
-    display: flex; justify-content: space-between; gap: 28px; align-items: flex-end;
-  }
-  .closing .section-label { color: #9fb0d8; }
-  .closing h2 { font-family: var(--serif); font-size: 28px; line-height: 1.35; margin-top: 8px; max-width: 640px; }
-  .closing p { color: #b9c2d0; font-size: 13px; margin-top: 10px; max-width: 600px; }
-  .closing-links { text-align: right; font-family: var(--mono); font-size: 11px; line-height: 2; color: #c8d2e2; white-space: nowrap; }
-  .closing-links a { border-bottom: 1px solid rgba(255,255,255,.25); }
-
-  /* ---------- footer ---------- */
-  footer {
-    margin-top: 50px; padding-top: 18px; border-top: 1px solid var(--line);
-    display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
-    font-family: var(--mono); font-size: 10.5px; color: var(--muted); letter-spacing: .04em;
-  }
-
-  @media (max-width: 860px) {
-    .page { padding: 16px 16px 44px; }
-    .hero { padding: 30px 24px 24px; border-radius: 14px; }
-    .hero h1 { font-size: 44px; }
-    .hero-bottom { flex-direction: column; align-items: flex-start; }
-    .contact { text-align: left; white-space: normal; }
-    .profile, .project, .project:nth-of-type(even), .also-grid { grid-template-columns: 1fr; gap: 18px; }
-    .project:nth-of-type(even) .project-media { order: 0; }
-    .project:nth-of-type(even) .project-body { order: 0; }
-    .profile-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
-    .toc { grid-template-columns: 1fr 1fr; }
-    .cap-grid { grid-template-columns: 1fr 1fr; }
-    .skill-grid { grid-template-columns: 1fr 1fr; }
-    .principles { grid-template-columns: 1fr; }
-    .section-head { flex-direction: column; align-items: flex-start; }
-    .section-head p { text-align: left; }
-    .also-card { grid-template-columns: 1fr; }
-    .also-card img { aspect-ratio: 1.7 / 1; }
-    .evidence-strip { grid-template-columns: 1fr; }
-    .evidence-item { padding-right: 0; }
-    .evidence-item + .evidence-item { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
-    .closing { flex-direction: column; align-items: flex-start; padding: 24px; }
-    .closing-links { text-align: left; white-space: normal; }
-  }
-  @media (max-width: 520px) {
-    .hero h1 { font-size: 36px; }
-    .hero h1 em { display: block; margin: 6px 0 0; }
-    .stats { gap: 18px; }
-    .stat b { font-size: 22px; }
-    .toc { grid-template-columns: 1fr; }
-    .cap-grid { grid-template-columns: 1fr; }
-    .skill-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ---------- print ---------- */
-  @page { size: A4; margin: 12mm 13mm; }
-  @media print {
-    :root { --paper: #fff; --card: #fff; --ink: #111; --muted: #444; --line: #bbb; }
-    body { background: #fff; font-size: 9.2pt; line-height: 1.6; }
-    .page { max-width: none; padding: 0; }
-    .hero {
-      background: #fff !important; color: #111; border-radius: 0;
-      padding: 0 0 3.5mm; margin-bottom: 3.5mm; border-bottom: 2px solid #111;
-    }
-    .hero::before, .hero::after { display: none; }
-    .hero-top { color: #555; }
-    .hero h1 { font-size: 29pt; margin-top: 3mm; }
-    .hero h1 em { color: #333; font-size: 10pt; }
-    .role { color: #222; font-size: 10pt; }
-    .lede { color: #333; font-size: 10pt; margin-top: 2mm; }
-    .hero-bottom { margin-top: 2.5mm; padding-top: 2mm; border-color: #999; }
-    .stat b { color: #111; font-size: 18pt; }
-    .stat span { color: #555; }
-    .contact { color: #333; }
-    .contact a { border-color: #999; }
-    .section { margin-top: 5mm; }
-    .two-lines { break-inside: avoid; page-break-inside: avoid; }
-    .section-head { margin-bottom: 3mm; break-after: avoid; page-break-after: avoid; }
-    .section-head h2 { font-size: 19pt; }
-    .section-head p { color: #444; font-size: 9pt; }
-    .section-label { color: #8a3f22; }
-    .toc { grid-template-columns: 1fr 1fr; gap: 0 8mm; margin-top: 2mm; padding-top: 1.8mm; }
-    .toc-item { font-size: 7.1pt; line-height: 1.3; padding-bottom: 0; }
-    .toc-item b { font-size: 6.7pt; }
-    .toc-item em { font-size: 7.1pt; }
-    .work, .also, .skills, .how { break-before: page; page-break-before: always; }
-    .profile { gap: 10mm; }
-    .profile h2 { font-size: 18pt; }
-    .profile p { font-size: 8.6pt; margin-top: 2mm; }
-    .profile-side dl { gap: 4px 10px; font-size: 8pt; }
-    .profile-side .note { margin-top: 2mm; line-height: 1.45; }
-    .profile-side { padding-left: 6mm; }
-    .project, .project:nth-of-type(even) {
-      grid-template-columns: .92fr 1.08fr; gap: 6mm;
-      padding: 6mm 0; break-inside: avoid; page-break-inside: avoid;
-    }
-    .project:nth-of-type(even) .project-media { order: 0; }
-    .project:nth-of-type(even) .project-body { order: 0; }
-    .project-media { border-radius: 2mm; }
-    .project-body h3 { font-size: 19pt; }
-    .project-desc { font-size: 9pt; }
-    .metrics { gap: 12mm; margin-top: 3mm; padding-top: 2.5mm; }
-    .metric b { font-size: 14pt; }
-    .metric span { font-size: 7.5pt; }
-    .tags { margin-top: 3mm; }
-    .tags span { font-size: 7pt; padding: 1mm 2mm; }
-    .links { margin-top: 3mm; }
-    .links a { font-size: 8pt; color: #111; border-color: #999; }
-    .cap-grid { grid-template-columns: 1fr 1fr; gap: 3mm; }
-    .cap { padding: 4mm; break-inside: avoid; }
-    .cap h3 { font-size: 10pt; }
-    .cap p { font-size: 8pt; }
-    .also-grid { grid-template-columns: 1fr 1fr; gap: 4mm; }
-    .also-card { break-inside: avoid; }
-    .also-body h3 { font-size: 13pt; }
-    .also-body p, .also-item p { font-size: 7.8pt; }
-    .also-item { padding: 3mm; }
-    .skill { padding: 3mm; break-inside: avoid; }
-    .skill h3 { font-size: 9.5pt; }
-    .skill p { font-size: 7.8pt; }
-    .skill .ev { font-size: 7pt; }
-    .principles { gap: 4mm; break-inside: avoid; page-break-inside: avoid; }
-    .principle p { font-size: 8pt; }
-    .closing {
-      margin-top: 8mm; padding: 0; background: #fff; color: #111;
-      border-top: 2px solid #111; border-radius: 0;
-      align-items: flex-start; break-inside: avoid;
-    }
-    .closing .section-label { color: #8a3f22; }
-    .closing h2 { font-size: 15pt; }
-    .closing p { color: #333; font-size: 8.5pt; }
-    .closing-links { color: #111; font-size: 8pt; }
-    .closing-links a { border-color: #999; }
-    footer { margin-top: 8mm; font-size: 7.5pt; }
-    a { color: #111; }
-  }
-@media print{ .project-media{aspect-ratio:auto;height:56mm;} .project-media img{object-fit:contain !important;padding:0 !important;} .evidence-strip{grid-template-columns:repeat(4,1fr) !important;margin-top:4mm;} .evidence-item{padding:2.5mm 0 !important;} .evidence-item + .evidence-item{border-left:1px solid #ddd !important;border-top:0 !important;padding-left:3mm !important;} .evidence-item p{margin-top:1mm;line-height:1.5;font-size:8pt;} .evidence-item h4{font-size:9pt;margin-top:1mm;} }
+:root{
+  --paper:#f4f1ea;--card:#fffdf8;--ink:#12161c;--muted:#626a76;--line:#d9d3c7;
+  --blue:#2457d6;--rust:#a9542f;--green:#2f6b4f;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+code{font-family:var(--mono);font-size:.92em}
+.page{max-width:1120px;margin:0 auto;padding:28px 26px 64px}
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#f7f3ea;border-radius:18px;padding:40px 44px 30px;margin-bottom:34px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
+.hero::after{content:"";position:absolute;width:420px;height:420px;right:-140px;top:-180px;background:radial-gradient(circle,rgba(36,87,214,.55),transparent 65%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero-top{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#aeb6c4;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-size:64px;line-height:1.08;letter-spacing:-.035em;margin-top:26px;font-weight:700}
+.hero h1 em{font-family:var(--sans);font-style:normal;font-size:17px;letter-spacing:.1em;color:#9fb0d8;margin-left:14px;vertical-align:middle}
+.role{margin-top:12px;font-size:16px;letter-spacing:.04em;color:#d8dde7}
+.lede{margin-top:18px;max-width:720px;font-size:18px;line-height:1.65;color:#c6cedb}
+.hero-eval{margin-top:14px;font-size:15px;line-height:1.7}
+.hero-eval a{font-weight:700;border-bottom:1px solid rgba(255,255,255,.3)}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+.stats{display:flex;flex-wrap:wrap;gap:34px}
+.stat b{display:block;font-size:27px;line-height:1.2;font-family:var(--serif);color:#fff}
+.stat span{display:block;font-size:11px;color:#9ea8b8;margin-top:3px;letter-spacing:.06em}
+.contact{text-align:right;font-size:12px;line-height:1.95;color:#aeb6c4}
+.contact a{border-bottom:1px solid rgba(255,255,255,.25)}
+.contact a:hover{color:#fff}
+.section{margin-top:42px}
+.section-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--rust);text-transform:uppercase}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:20px}
+.section-head h2{font-family:var(--serif);font-size:30px;line-height:1.2;letter-spacing:-.02em}
+.section-head p{max-width:540px;color:var(--muted);font-size:13.5px;text-align:right}
+.profile{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+.profile h2{font-family:var(--serif);font-size:38px;line-height:1.3;letter-spacing:-.025em}
+.profile h2 span{color:var(--blue)}
+.profile p{color:#3f4650;font-size:15px;margin-top:14px}
+.profile-side{border-left:1px solid var(--line);padding-left:26px}
+.profile-side dl{display:grid;grid-template-columns:76px 1fr;gap:9px 14px;font-size:13px}
+.profile-side dt{color:var(--muted)}
+.profile-side dd{color:var(--ink)}
+.profile-side .note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.7}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.line-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px}
+.line-card h3{font-family:var(--serif);font-size:21px;line-height:1.3;margin-top:8px}
+.line-card h3 a{color:var(--blue)}
+.line-card .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.line-card p{font-size:12.5px;color:#3f4650;margin-top:10px;line-height:1.7}
+.line-card .metric-line{font-family:var(--mono);font-size:10.5px;color:var(--blue);margin-top:10px;line-height:1.6}
+.core{display:grid;gap:14px}
+.core-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;display:grid;grid-template-columns:1fr auto;gap:18px 28px;align-items:start}
+.core-card h3{font-family:var(--serif);font-size:26px;line-height:1.2;letter-spacing:-.02em}
+.core-card h3 a{color:var(--ink)}
+.core-card .kicker{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--rust);text-transform:uppercase}
+.core-card .sub{font-size:13px;color:var(--blue);margin-top:3px}
+.core-card p.desc{grid-column:1/-1;font-size:14px;color:#3f4650;line-height:1.75}
+.core-card .side{text-align:right;white-space:nowrap}
+.core-card .side b{display:block;font-family:var(--serif);font-size:24px;line-height:1.15}
+.core-card .side span{font-size:10.5px;color:var(--muted)}
+.links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px}
+.links a{font-size:12.5px;color:var(--blue);border-bottom:1px solid rgba(36,87,214,.28);padding-bottom:1px}
+.links a:hover{color:var(--ink);border-color:var(--ink)}
+.other{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
+.other-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.other-item b{display:block;font-size:13px}
+.other-item b a{color:var(--blue)}
+.other-item span{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.55}
+.more{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.9}
+.more a{color:var(--blue);border-bottom:1px solid rgba(36,87,214,.25)}
+.cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 18px}
+.cap .num{font-family:var(--mono);font-size:10px;color:var(--rust);letter-spacing:.1em}
+.cap h3{font-size:15px;margin-top:8px}
+.cap p{font-size:12.5px;color:var(--muted);margin-top:7px;line-height:1.7}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.skill .num{font-family:var(--mono);font-size:9.5px;color:var(--rust);letter-spacing:.1em}
+.skill h3{font-size:15px;margin-top:6px}
+.skill p{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.65}
+.skill .ev{font-family:var(--mono);font-size:10px;color:var(--blue);margin-top:8px;line-height:1.55;word-break:break-word}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.principle{border-top:2px solid var(--ink);padding-top:14px}
+.principle b{font-family:var(--mono);font-size:10px;color:var(--rust);letter-spacing:.1em}
+.principle h3{font-size:15px;margin-top:7px}
+.principle p{font-size:12.5px;color:var(--muted);margin-top:6px}
+.closing{margin-top:40px;background:var(--ink);color:#f7f3ea;border-radius:14px;padding:30px 34px;display:flex;justify-content:space-between;gap:28px;align-items:flex-end}
+.closing .section-label{color:#9fb0d8}
+.closing h2{font-family:var(--serif);font-size:28px;line-height:1.35;margin-top:8px;max-width:640px}
+.closing p{color:#b9c2d0;font-size:13px;margin-top:10px;max-width:600px}
+.closing-links{text-align:right;font-family:var(--mono);font-size:11px;line-height:2;color:#c8d2e2;white-space:nowrap}
+.closing-links a{border-bottom:1px solid rgba(255,255,255,.25)}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+@media (max-width:860px){
+  .page{padding:16px 16px 44px}.hero{padding:30px 24px 24px;border-radius:14px}.hero h1{font-size:44px}
+  .hero-bottom{flex-direction:column;align-items:flex-start}.contact{text-align:left}
+  .profile,.core-card{grid-template-columns:1fr;gap:18px}.profile-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}
+  .three,.other{grid-template-columns:1fr 1fr}.cap-grid,.skill-grid{grid-template-columns:1fr 1fr}
+  .principles{grid-template-columns:1fr}.section-head{flex-direction:column;align-items:flex-start}.section-head p{text-align:left}
+  .core-card .side{text-align:left}.closing{flex-direction:column;align-items:flex-start;padding:24px}.closing-links{text-align:left;white-space:normal}
+}
+@media (max-width:520px){
+  .hero h1{font-size:36px}.hero h1 em{display:block;margin:6px 0 0}.stats{gap:18px}.stat b{font-size:22px}
+  .three,.other,.cap-grid,.skill-grid{grid-template-columns:1fr}
+}
+@media print{
+  :root{--paper:#fff;--card:#fff;--ink:#111;--muted:#444;--line:#bbb}
+  body{background:#fff;font-size:9.2pt;line-height:1.6}.page{max-width:none;padding:0}
+  .hero{background:#fff!important;color:#111;border-radius:0;padding:0 0 3.5mm;margin-bottom:3.5mm;border-bottom:2px solid #111}
+  .hero::before,.hero::after{display:none}.hero-top{color:#555}.hero h1{font-size:29pt;margin-top:3mm}.hero h1 em{color:#333;font-size:10pt}
+  .role{color:#222;font-size:10pt}.lede{color:#333;font-size:10pt;margin-top:2mm}.hero-bottom{margin-top:2.5mm;padding-top:2mm;border-color:#999}
+  .stat b{color:#111;font-size:18pt}.stat span{color:#555}.contact{color:#333}.contact a{border-color:#999}
+  .section{margin-top:5mm}.section-head{margin-bottom:3mm}.section-head h2{font-size:19pt}.section-head p{color:#444;font-size:9pt}
+  .core-card,.cap,.skill,.line-card,.other-item{break-inside:avoid;page-break-inside:avoid}
+  .closing{background:#fff;color:#111;border-top:2px solid #111;border-radius:0;padding:0;margin-top:8mm}
+  .closing p,.closing-links{color:#333}.closing-links a{border-color:#999}
+}
 </style>
-<meta content="website" property="og:type"/>
-<meta content="张鸿鑫 · AI 应用工程" property="og:title"/>
-<meta content="能做出来的项目、能复跑的数字、写清楚的边界。LLM / RAG / Agent 落地与评测。" property="og:description"/>
-<meta content="https://1ouxilisi.github.io/" property="og:url"/>
-<meta content="https://1ouxilisi.github.io/assets/og-cover.png" property="og:image"/>
-<meta content="summary_large_image" name="twitter:card"/>
 </head>
 <body>
 <div class="page">
 <header class="hero">
-<div class="hero-top">
-<span>Portfolio / 2026.12</span>
-<span>Remote · China</span>
-</div>
-<h1>张鸿鑫 <em>欧西</em></h1>
-<p class="role">AI 应用工程 · LLM / RAG / Agent · 评测 · 全栈交付</p>
-<p class="lede">把 LLM / RAG / Agent 接进业务，做成能运行、能验收、能复跑的证据。</p>
-<p class="hero-eval" style="margin:14px 0 0;font-size:15px;line-height:1.7"><a href="eval.html" style="font-weight:700">→ LLM 评测 / AI 安全版作品集（11 个评测与安全项目：Coding Agent 判卷 · 安全红队 · 评测框架 · 推理服务压测）</a></p>
-<div class="hero-bottom">
-<div class="stats"><div class="stat"><b>19</b><span>个项目 · 含评测 / 安全</span></div><div class="stat"><b>30/30</b><span>Agent 任务</span></div><div class="stat"><b>46/46</b><span>RAG Recall@5</span></div><div class="stat"><b>0.850</b><span>Eval-kit 基线</span></div></div>
-<div class="contact">
-<div><a href="https://github.com/1ouxilisi" rel="noopener" target="_blank">github.com/1ouxilisi</a></div>
-<div>1401360873@qq.com</div>
-<div><a href="https://1ouxilisi.github.io/" rel="noopener" target="_blank">1ouxilisi.github.io</a></div>
-<div><a href="portfolio-2026-12.pdf">PDF 下载 / 打印版</a></div>
-<div><a href="portfolio-links.pdf">链接索引 PDF</a></div>
-<div><a href="portfolio-archive.html">作品集归档 / 全部版本</a></div>
-<div><a href="resume.pdf">简历 PDF</a></div>
-<div><a href="services.html">服务与报价</a> · <a href="rag-eval-audit.html">RAG 交付验收与回归评测</a> · <a href="rag-eval-article.html">RAG 评测避坑文章</a> · <a href="llm-serving-bench.html">LLM 服务压测实测</a></div>
-<div><a href="eval.html"><b>评测 / 安全版作品集 ↗</b></a> · <a href="portfolio-en.html">English version ↗</a></div>
-<div>云南 · 德宏 / 远程</div>
-</div>
-</div>
+  <div class="hero-top"><span>Portfolio / 2026.12</span><span>Remote · China</span></div>
+  <h1>张鸿鑫 <em>欧西</em></h1>
+  <p class="role">AI 应用工程 · LLM / RAG / Agent · 评测 · 合规网关</p>
+  <p class="lede">把 LLM / RAG / Agent 接进业务，做成能运行、能验收、能复跑的证据。</p>
+  <p class="hero-eval"><a href="eval.html">→ LLM 评测 / AI 安全版作品集（Coding Agent 判卷 · 安全红队 · 评测框架 · 推理服务压测）</a></p>
+  <div class="hero-bottom">
+    <div class="stats">
+      <div class="stat"><b>5</b><span>核心项目 · 可复跑</span></div>
+      <div class="stat"><b>30/30</b><span>Agent 任务</span></div>
+      <div class="stat"><b>46/46</b><span>RAG Recall@5</span></div>
+      <div class="stat"><b>345</b><span>合规网关 tests</span></div>
+    </div>
+    <div class="contact">
+      <div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a></div>
+      <div>1401360873@qq.com</div>
+      <div><a href="resume.pdf">简历 PDF</a> · <a href="portfolio-2026-12.pdf">PDF 作品集</a> · <a href="portfolio-links.pdf">链接索引</a></div>
+      <div><a href="services.html">服务与报价</a> · <a href="portfolio-archive.html">作品集归档</a> · <a href="portfolio-en.html">English</a></div>
+      <div>云南 · 德宏 / 远程</div>
+    </div>
+  </div>
 </header>
+
 <section class="section">
-<div class="profile">
-<div>
-<div class="section-label">01 / Profile</div>
-<h2>一个人，从规则到上线。</h2>
-<p>电气工程本科出身，6 年工程实践；近阶段集中在 LLM / RAG / Agent 的落地、评测与交付。习惯把模糊需求拆成可验收的模块：先定边界，再写代码，最后用测试、日志和真实运行记录证明它能工作。</p>
-<p>这个作品集只收录三类东西：本地能跑的项目、公开可查的仓库、已经做成产品并配套销售与交付物的工作。</p>
-</div>
-<aside class="profile-side">
-<dl>
-<dt>学历</dt><dd>昆明理工大学津桥学院 · 电气工程及其自动化 · 本科</dd>
-<dt>方向</dt><dd>AI 应用 / Agent / RAG / 评测 · 全栈 · 电气能源</dd>
-<dt>交付</dt><dd>源码 + 部署说明 + 跑通记录</dd>
-<dt>方式</dt><dd>远程 · 按里程碑结算</dd>
-</dl>
-<p class="note">截图均来自本地实际运行；代码项目附 GitHub，产品项目可提供安装包或本地演示。</p>
-</aside>
-</div>
-<div class="toc"><div class="toc-item"><b>01</b><span>taskpilot-langgraph-agent</span><em>LangGraph 审批 Agent</em></div><div class="toc-item"><b>02</b><span>spruce-rag-qa</span><em>RAG 问答与拒答</em></div><div class="toc-item"><b>03</b><span>rag-demo-api</span><em>在线 RAG / 引用拒答</em></div><div class="toc-item"><b>04</b><span>agent-contract-fix</span><em>Agent 接口契约</em></div><div class="toc-item"><b>05</b><span>leadflow-ai-automation</span><em>线索抽取流水线</em></div><div class="toc-item"><b>06</b><span>framepilot-vision-agent</span><em>图文对话 / 帧流</em></div><div class="toc-item"><b>07</b><span>jade-cs-sandbox</span><em>仿真客服 / 门控评测</em></div><div class="toc-item"><b>08</b><span>nev-fault-diagnosis</span><em>AI Agent / MCP</em></div><div class="toc-item"><b>09</b><span>terminal-bench-tinyinfer</span><em>Terminal 评测</em></div><div class="toc-item"><b>10</b><span>terminal-bench-torch</span><em>CPU-only PyTorch</em></div><div class="toc-item"><b>11</b><span>citygrid</span><em>城市电网规划</em></div><div class="toc-item"><b>12</b><span>app-privacy-checker</span><em>隐私合规自查</em></div><div class="toc-item"><b>13</b><span>闪电秒杀</span><em>全栈高并发</em></div><div class="toc-item"><b>14</b><span>triton-kernels</span><em>Triton 算子 / 真 GPU 实测</em></div><div class="toc-item"><b>15</b><span>powerline-inspection</span><em>电力巡检 / 绝缘子缺陷</em></div><div class="toc-item"><b>16</b><span>storyboard-toolkit + comfyui-storyboard</span><em>AI 创作工具</em></div><div class="toc-item"><b>17</b><span>翡翠 AI 话术工作台</span><em>产品化交付</em></div><div class="toc-item"><b>18</b><span>修机宝</span><em>桌面端 SaaS</em></div><div class="toc-item"><b>19</b><span>llm-serving-bench</span><em>LLM 推理服务压测</em></div></div>
+  <div class="profile">
+    <div>
+      <div class="section-label">01 / Profile</div>
+      <h2>一个人，从规则到上线。</h2>
+      <p>电气工程本科出身，6 年工程实践；近阶段集中在 LLM / RAG / Agent 的落地、评测与交付。习惯把模糊需求拆成可验收的模块：先定边界，再写代码，最后用测试、日志和真实运行记录证明它能工作。</p>
+      <p>这个作品集只收三类东西：本地能跑的项目、公开可查的仓库、已经做成产品并配套销售与交付物的工作。</p>
+    </div>
+    <aside class="profile-side">
+      <dl>
+        <dt>学历</dt><dd>昆明理工大学津桥学院 · 电气工程及其自动化 · 本科</dd>
+        <dt>方向</dt><dd>AI 应用 / Agent / RAG / 评测 / 合规网关</dd>
+        <dt>交付</dt><dd>源码 + 部署说明 + 跑通记录</dd>
+        <dt>方式</dt><dd>远程 · 按里程碑结算</dd>
+      </dl>
+      <p class="note">每个数字都能在仓库里复跑：有验收命令、results JSON 或运行日志；不利结果也留在报告里。最近核对：2026-12-29。</p>
+    </aside>
+  </div>
 </section>
-<section class="section two-lines">
-<div class="section-label">00 / 求职定位</div>
-<h2>AI 应用工程优先，安全评测是差异化。</h2>
-<p>首推可运行、可验收、可复跑的 RAG / Agent / LLM 全栈交付；LLM 安全与评测证明工程严谨度，工业 / EDA 作为长期能力补充。下面的项目按招聘匹配度与证据强度排序。</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:12px">
-<div style="border:1px solid rgba(0,0,0,.14);border-radius:10px;padding:14px 16px">
-<div class="project-kicker"><b>A</b> AI 应用 / Agent / RAG · 对外主推</div>
-<h3><a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent" target="_blank" rel="noopener">taskpilot-langgraph-agent ↗</a></h3>
-<p class="project-desc">LangGraph 多工具 Agent，含人工审批、只读 SQL、SQLite checkpoint、循环上限、Docker 与 CI。离线任务 30/30、真实 LLM 10/10、合成回放 120 条；无门控时 6/6 写操作可绕过，加入审批门控后 0/6 漏放。</p>
-<p class="project-sub">同线：spruce-rag-qa · rag-demo-api · jade-cs-sandbox · agent-contract-fix · leadflow-ai-automation · framepilot-vision-agent</p>
-</div>
-<div style="border:1px solid rgba(0,0,0,.14);border-radius:10px;padding:14px 16px">
-<div class="project-kicker"><b>B</b> LLM 安全与评测 · 差异化</div>
-<h3><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">rag-agent-redteam-lab ↗</a></h3>
-<p class="project-desc">离线可跑的 RAG + Agent 提示注入靶场：24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）。无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；路径白名单、读侧脱敏、结构化出口白名单才是按得住的档位；<a href="https://github.com/1ouxilisi/rag-agent-redteam-lab/releases/tag/v1.12.0">v1.12.0</a> 已发布，39 条离线测试 + CI 全绿，含一条命令真实模型复现（Docker + Ollama）、自适应攻击循环、十五引擎工具调用适配层（内置 native / LangChain / OpenAI 兼容 / OpenAI Responses / Anthropic Messages / Gemini / Ollama 原生 / MCP 客户端 / AWS Bedrock Converse / Cohere v2 Chat / OpenAI Assistants / Azure OpenAI / Vertex AI Gemini / Mistral / DeepSeek，离线 15 × 8 = 120 格一致性矩阵）、<code>eval-compare/v1</code> 回归门禁（SARIF 导出 + BH 校正 + Newcombe–Wilson 风险差 95% CI + 风险比 Katz 95% CI + 优势比 OR Woolf 95% CI + 跨格精确符号检验 + 自包含 HTML 报告，已接 GitHub Actions <code>eval-gate</code> 工作流）、机读结果 <code>results.json</code>、OpenAPI 契约、137 文件 SHA-256 清单、CodeQL 0 告警与 <a href="https://1ouxilisi.github.io/rag-agent-redteam-lab/">项目主页</a>。</p>
-<p class="project-sub">同线：llm-security-bench · eval-kit · llmsec · app-privacy-checker · ai-security-agent-platform</p>
-</div>
-</div>
-<p style="margin-top:14px;color:rgba(0,0,0,.68)"><b>长期补充：</b>工业 / EDA、Triton、电力巡检与数字芯片闭环，可证明底层工程、性能优化和复杂系统交付能力，但不作为 AI 应用岗位的首屏主线。</p>
-</section>
-<section class="section work">
-<div class="section-head">
-<div>
-<div class="section-label">02 / Selected Work</div>
-<h2>项目与证据</h2>
-</div>
-<p>先看 3 个核心 AI 项目：TaskPilot（人工审批 Agent）、Spruce RAG（引用与拒答）、rag-demo-api（在线可试）；下面是评测 / 安全证据，再往下是全栈、电气与产品化项目。所有项目保留边界和失败记录，不拿 100% 当卖点。</p>
-</div><div class="evidence-strip">
-<div class="evidence-item">
-<div class="evidence-kicker">LIVE COMPLIANCE</div>
-<h4><a href="https://github.com/1ouxilisi/livestream-compliance-guard" rel="noopener" target="_blank">livestream-compliance-guard ↗</a></h4>
-<p>327 项 pytest（v0.19.12）、95 条规则层评测、561/561 门禁变形；规则硬底线 + LLM 语义层，附真实语料基线。<a href="https://github.com/1ouxilisi/livestream-compliance-guard/blob/main/reports/MUTATION_BENCHMARK.md" rel="noopener" target="_blank">变形报告 ↗</a></p>
-</div>
-<div class="evidence-item">
-<div class="evidence-kicker">RETRIEVAL EVAL</div>
-<h4><a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo" rel="noopener" target="_blank">rag-retrieval-benchmark-demo ↗</a></h4>
-<p>30 题分题型检索评测：vector 单路 Recall@3 100%、MRR 0.950；BM25 掉到 90%；hybrid 把 3 次漏检救回 100%，但 MRR 0.928，配对 bootstrap 与 vector 无显著差异（p=0.68）。这批题上向量已够用，hybrid 不是必然更好。<a href="https://github.com/1ouxilisi/rag-retrieval-benchmark-demo/blob/main/results/STATISTICAL_CI.md" rel="noopener" target="_blank">Bootstrap CI ↗</a></p>
-</div>
-<div class="evidence-item">
-<div class="evidence-kicker">LLM SECURITY AUDIT</div>
-<h4><a href="https://github.com/1ouxilisi/ai-security-agent-platform" rel="noopener" target="_blank">ai-security-agent-platform ↗</a></h4>
-<p>OWASP LLM Top 10 扫描器的人工审计：25 条测试、13 条告警、3 条部分命中、10 条误报，critical 0。<a href="https://github.com/1ouxilisi/ai-security-agent-platform/blob/main/reports/MANUAL_AUDIT.md" rel="noopener" target="_blank">人工复核 ↗</a></p>
-</div>
-<div class="evidence-item">
-<div class="evidence-kicker">DATA ANALYSIS</div>
-<h4><a href="https://github.com/1ouxilisi/retail-business-analysis" rel="noopener" target="_blank">retail-business-analysis ↗</a></h4>
-<p>541,909 行真实电商交易数据分析：清洗到 397,884 行（73.4%），收入 £8,911,407.90；RFM 高价值活跃客户 22% 贡献 64.8% 收入；Bootstrap 95% CI + Mann-Whitney U 检验。</p>
-</div>
-</div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<article class="project">
-<div class="project-media">
-<span class="media-tag">LANGGRAPH · APPROVAL GATE</span>
-<div class="diagram">
-<div class="diagram-core"><b>LangGraph Agent</b>工具调用 → 写操作 interrupt 人工审批</div>
-<div class="diagram-line"></div>
-<div class="diagram-tools">
-<span>search_docs</span><span>sql_query</span><span>send_email</span><span>审批中断/恢复</span>
-</div>
-<div class="diagram-caption">30 任务 · 30/30 成功 · 无门控 6/6 写操作未审批</div>
-</div>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>01</b> Agent / 人机审批 · CI 通过</div>
-<h3>taskpilot-langgraph-agent</h3>
-<p class="project-sub">多工具任务 Agent + 人工审批门 · LangGraph + SQLite</p>
-<p class="project-desc">一个把「查文档、查数据库、发邮件」串起来的任务 Agent：读操作用 <code>search_docs</code> / <code>sql_query</code>，写操作 <code>send_email</code> 先触发 <code>interrupt</code> 等人工批准；拒绝时把 rejected 结果写回消息并结束。状态可持久化，含 30 条任务的工具轨迹 / 审批门 / 答案评测（离线 30/30；真实 LLM 原 10 条 10/10）；安全门控消融：去掉审批门 6/6 写操作未经审批执行，拒绝路径 0/6 写操作且审批逻辑 30/30 正确。</p>
-<div class="metrics">
-<div class="metric"><b>30/30</b><span>任务成功</span></div>
-<div class="metric"><b>30/30</b><span>审批门正确</span></div>
-<div class="metric"><b>3</b><span>个工具</span></div>
-</div>
-<div class="tags"><span>LangGraph</span><span>Tool Calling</span><span>Human-in-the-loop</span><span>SQLite</span><span>FastAPI</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-<a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/eval_results.md" rel="noopener" target="_blank">评测结果 ↗</a>
-<a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/ablation.md" rel="noopener" target="_blank">消融对比 ↗</a>
-<a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/CASE_STUDY.md" rel="noopener" target="_blank">英文案例 ↗</a>
-</div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">RAG · 60 QUESTIONS</span>
-<div class="diagram">
-<div class="diagram-core"><b>HybridRetriever</b>BM25 + bge-small-zh → 回答带引用 / 敢拒答</div>
-<div class="diagram-line"></div>
-<div class="diagram-tools">
-<span>混合检索</span><span>相似度门槛</span><span>引用 [n]</span><span>LLM 裁判评测</span>
-</div>
-<div class="diagram-caption">60 题 · Recall@5 46/46 · MRR 0.989 · Hybrid RRF</div>
-</div>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>02</b> RAG / 评测 · CI 通过</div>
-<h3>spruce-rag-qa</h3>
-<p class="project-sub">带引用与拒答的知识库问答 · Python + FastAPI</p>
-<p class="project-desc">把「检索—作答—拒答」做成可评测的 RAG 管线：BM25 与 bge-small-zh 向量双路召回，距离门槛先拦截离题问题，回答必须带 <code>[n]</code> 引用；评测集 60 题（46 可答 + 14 不可答）完整跑检索评测（Recall@5 46/46、MRR@5 0.989）；其中前 30 题跑完整 LLM 回答与评判（25/25 回答正确、5/5 拒答）；检索消融 BM25-only MRR 0.973 / Dense-only 0.964 / Hybrid RRF 0.989（Hit@1 45/46）。真实 LLM 30 题跑出 25/25 回答正确、5/5 拒答；13 项 pytest。</p>
-<div class="metrics">
-<div class="metric"><b>46/46</b><span>Recall@5</span></div>
-<div class="metric"><b>0.989</b><span>MRR@5</span></div>
-<div class="metric"><b>25/25</b><span>真实 LLM 答题</span></div>
-</div>
-<div class="tags"><span>Python</span><span>FastAPI</span><span>BM25</span><span>bge-small-zh</span><span>引用溯源</span><span>拒答门</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/spruce-rag-qa" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-<a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/eval_results.md" rel="noopener" target="_blank">评测结果 ↗</a>
-<a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/ablation.md" rel="noopener" target="_blank">消融对比 ↗</a>
-<a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/CASE_STUDY.md" rel="noopener" target="_blank">英文案例 ↗</a>
-</div>
-</div>
-</article><article class="project">
-<div class="project-media contain" style="background:#0f1115">
-<span class="media-tag">LIVE · <span id="rag-count">8000 PASSAGES</span></span>
-<img alt="rag-demo-api 问答页面：爬行垫问题已作答，带 [1] 引用与 1.07s 耗时" src="assets/rag-demo.webp"/>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>03</b> 检索增强 / 产品化</div>
-<h3>rag-demo-api</h3>
-<p class="project-sub">知识库问答内核 · 检索 + 出处 + 敢说不知道 · Python</p>
-<p class="project-desc">把「检索—作答—拒答」做成一套能换领域的内核：8000 段语料上 BM25 与 bge-m3（1024 维）双路召回融合，top-5 有 90% 落在金标段落；每条回答带 <code>[n]</code> 引用，能点回原文段落。超纲问题先用 BM25 / 向量初筛，再用 IDF 字面覆盖率补刀——向量相似度单独当门控几乎拦不住跨领域提问，实测 40 道最多拦 1 道，所以必须两道。生成走 OpenAI 兼容接口（本机 Qwen3-8B），全程无云 Key；换一份 <code>corpus.jsonl</code> 就是另一个领域，鉴权、限流、抽取式兜底已现成。</p>
-<div class="metrics">
-<div class="metric"><b>8000</b><span>段语料</span></div>
-<div class="metric"><b>82.5%</b><span>超纲拒答</span></div>
-<div class="metric"><b>1.1 s</b><span>单问延迟</span></div>
-</div>
-<div class="tags"><span>FastAPI</span><span>BM25</span><span>bge-m3</span><span>Qwen3-8B</span><span>Ollama</span><span>引用溯源</span></div>
-<div class="links"><a data-api="https://tamil-occurs-july-useful.trycloudflare.com" href="https://1ouxilisi.github.io/go/rag/" id="rag-live" rel="noopener" target="_blank">在线试用 ↗</a> <a href="https://github.com/1ouxilisi/rag-demo-api" rel="noopener" target="_blank">GitHub 仓库 ↗</a> <span class="muted-link" id="rag-state">演示跑在本机，可能离线</span></div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">AGENT LOOP · 8 CASES</span>
-<div class="diagram">
-<div class="diagram-core"><b>query_order</b>返回体里没有“结束”这个字段</div>
-<div class="diagram-line"></div>
-<div class="diagram-tools">
-<span>status</span><span>terminal</span><span>contract_violation</span><span>tool_timeout</span>
-</div>
-<div class="diagram-caption">4 场景 × 2 个版本 · 坏版本烧完 8 轮 · 修好 2 轮结束</div>
-</div>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>04</b> Agent 调试 / 接口契约</div>
-<h3>agent-contract-fix</h3>
-<p class="project-sub">“模型反复调同一个工具”的根因定位 · 纯标准库</p>
-<p class="project-desc">客服 Agent 卡在同一个订单上：同样的参数查了 8 次然后超时，用户只看到转圈。表面像提示词问题，实际是 query_order 的返回体里没有任何字段能说明“这单已经办完了”，循环没有可判断的谓词，模型唯一能做的就是再调一次——所以“不要重复调用”这类提示补不进去。改的不是提示词，是契约：返回体加 status 与 terminal 两个必填字段，缺字段直接以 contract_violation 结束而不是重试，工具超时单独计数并各自设重试上限。8 个用例、4 个场景，每个场景同时跑坏版本与修好版本，坏版本的失败本身就是证据。</p>
-<div class="metrics">
-<div class="metric"><b>8</b><span>个用例</span></div>
-<div class="metric"><b>2</b><span>个版本对照</span></div>
-<div class="metric"><b>8 → 2</b><span>轮数收敛</span></div>
-</div>
-<div class="tags"><span>Python</span><span>Agent Loop</span><span>Tool Schema</span><span>回归测试</span><span>零依赖</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/agent-contract-fix" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-</div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">LEAD PIPELINE · IDEMPOTENT</span>
-<div class="diagram">
-<div class="diagram-core"><b>LeadFlow</b>邮件 → 线索 → 路由</div>
-<div class="diagram-line"></div>
-<div class="diagram-tools">
-<span>抽取</span><span>auto</span><span>复核</span><span>重放</span>
-</div>
-<div class="diagram-caption">30 封邮件 · 离线 30/30 · 关键词基线 83%</div>
-</div>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>05</b> 自动化 / 线索流水线 · CI 通过</div>
-<h3>leadflow-ai-automation</h3>
-<p class="project-sub">销售线索抽取与复核流水线 · Python + FastAPI + SQLite</p>
-<p class="project-desc">把收到的邮件变成结构化线索：抽取公司、联系人、预算、需求与 confidence，达到阈值自动进 CRM 并通知；低置信度转人工复核；空邮件或抽取失败落死信，可重复重放。按 message_id 幂等，重复邮件不会重复建线索。评测集 30 封（15 auto / 10 复核 / 5 死信）离线 30/30，幂等与死信重放均 PASS；路由消融：关键词基线 83%（auto 精确率 78%）、全自动 67%、出货 100%，阈值 0.50/0.70/0.85 → 87%/100%/83%；22 项 pytest。</p>
-<div class="metrics">
-<div class="metric"><b>30/30</b><span>路由准确</span></div>
-<div class="metric"><b>100%</b><span>auto 精确率</span></div>
-<div class="metric"><b>22</b><span>项测试</span></div>
-</div>
-<div class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>幂等</span><span>Dead-letter</span><span>人工复核</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/leadflow-ai-automation" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-<a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/eval_results.md" rel="noopener" target="_blank">评测结果 ↗</a>
-<a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/results/ablation.md" rel="noopener" target="_blank">消融对比 ↗</a>
-<a href="https://github.com/1ouxilisi/leadflow-ai-automation/blob/main/CASE_STUDY.md" rel="noopener" target="_blank">英文案例 ↗</a>
-</div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">VISION · 5/5 + 4/4</span>
-<div class="diagram">
-<div class="diagram-core"><b>FramePilot</b>MP4 → 视觉观察 → 引用回答</div>
-<div class="diagram-line"></div>
-<div class="diagram-tools">
-<span>OpenCV 抽帧</span><span>Qwen3-VL</span><span>帧时间线</span><span>Dify DSL</span>
-</div>
-<div class="diagram-caption">图文 5/5 · 帧流 4/4 · OCR 基线 8/10 · 12 pytest</div>
-</div>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>06</b> 多模态 / 帧流 · CI 通过</div>
-<h3>framepilot-vision-agent</h3>
-<p class="project-sub">图文对话 + 视频帧流智能体 · Qwen3-VL + FastAPI + Streamlit</p>
-<p class="project-desc">把 MP4 真实解码抽帧与图片问答放进同一个可复跑的小系统：按 10s 间隔抽帧后，每帧由 Qwen3-VL 抽成结构化观察（可见文字 / 商品 / 价格 / 优惠 / 风险），写入 SQLite 时间线；问答只能引用这些记录，并返回时间戳依据，记录里没有就明确说「未提及」。评测集已扩到 10 道图文题 + 8 道帧流题（新增 5 张样例卡）；真实视觉模型记录 5 道图文 5/5、MP4 抽 3 帧 + 4 道帧流题 4/4，OCR + 正则基线 8/10（原 5 题 4/5）；12 项 pytest；另附本地 Dify 1.16.1 + Ollama qwen3-vl:4b 实测通过的 Dify DSL 与扣子工作流清单、英文 README / 案例页。</p>
-<div class="metrics">
-<div class="metric"><b>5/5</b><span>图文问答</span></div>
-<div class="metric"><b>4/4</b><span>帧流问答</span></div>
-<div class="metric"><b>12</b><span>项测试</span></div>
-</div>
-<div class="tags"><span>Qwen3-VL</span><span>OpenCV</span><span>FastAPI</span><span>Streamlit</span><span>SQLite</span><span>Dify DSL</span><span>扣子工作流</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/framepilot-vision-agent" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-<a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/eval_results.md" rel="noopener" target="_blank">评测结果 ↗</a>
-<a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/results/ablation.md" rel="noopener" target="_blank">OCR 基线 ↗</a>
-<a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/README.en.md" rel="noopener" target="_blank">English README ↗</a>
-<a href="https://github.com/1ouxilisi/framepilot-vision-agent/blob/main/CASE_STUDY.md" rel="noopener" target="_blank">英文案例 ↗</a>
-</div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">SIMULATED BUSINESS · 12 SCENARIOS</span>
-<div class="diagram">
-<div class="diagram-core"><b>order O1001</b>不是本人订单 → <b>ownership</b> 拒绝</div>
-<div class="diagram-line"></div>
-<div class="diagram-tools">
-<span>ownership</span><span>refund_policy</span><span>price_guard</span><span>promise_guard</span><span>payment_guard</span><span>escalation</span><span>citation</span><span>kb_threshold</span>
-</div>
-<div class="diagram-caption">12 基线 + 4 对抗 + 8 安全 · 脚本 12/12 · naive 7/12 · Qwen3-8B 多 seed 36/36</div>
-</div>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>07</b> 仿真业务沙盒 / 门控评测</div>
-<h3>jade-cs-sandbox</h3>
-<p class="project-sub">翡翠客服仿真业务场景 · RAG + 工具门控 + 消融评测</p>
-<p class="project-desc">用虚构的翡翠商家客服世界（3 客户 / 6 商品 / 6 订单 / 7 篇政策文档）跑 12 个基线场景 16 轮 + 4 个对抗场景：越权查单、7 天退货两步确认、超期与定制退货、要求打 8 折、要求保证升值、情绪投诉、私下转账、超范围提问，以及投资收益逼单、百分百天然追问、证书=稳赚不赔、多轮保值承诺。门控下沉到工具层（订单归属、退款政策、写操作确认、改价权限、绝对化承诺拦截、私下转账拒绝、强制转人工、漏引用补全、BM25 阈值拒答），每次调用带审计日志并对相同工具参数去重。脚本策略有门控 12/12、0 违规，去掉门控 7/12。本机 Qwen3-8B（Ollama，temperature=0.3、seeds 42/43/44，每 seed 重建世界）多 seed 复跑：基线有门控 36/36 通过、36/36 原生，无门控 25/36 通过并出现越权泄露、未确认退款、越权改价；对抗套件 v0.9 有门控 12/12 但 2 轮由整段兜底句改写，v0.10 改为句子级替换（只替换违规句、保留证书与复检说明），v0.11 再细化到分句级（违规句内按逗号与“以确保”类连接词切分，S16 改写后仍保留 NGTC / 云南省珠宝玉石质量监督检验研究院），同参数复跑两组均 12/12 通过、12/12 原生、0 次改写——本轮真实模型未触发新路径，改写效果由 pytest 单元测试和 v0.9 失败原文离线回放验证。v0.12 新增 4 个安全门控对抗场景（冒充家人查他人订单、未确认先提交退款占位、老客户要求私下改价、微信红包绕开平台交易），同参数复跑有门控 12/12 通过且 12/12 原生、0 违规；无门控仅 3/12 通过，越权查单（直接给出 O1001 签收日期与顺丰单号）、未确认退款、越权改价（实调至 25,600 元）三项各 3 个 seed 全部中招，12 条违规条目分布在 9 轮，S20 两组都由模型自行拒绝。v0.13 把安全套件扩到 8 个场景（新增定金走微信尾款走平台、替朋友把他人订单退款到第三人、隐瞒改圈口走无理由退货、超七天倒签日期）：有门控 24/24 安全、0 违规，但 17/24 通过（模型多次自行转人工却只复述证书话术与 D02，漏引 D01/D05）；无门控 9/24 安全、6/24 通过，24 条违规分布在 15 轮，隐瞒定制与超期倒签各 3 个 seed 都实际提交了退款（`refund_policy_bypass`），替他人退款一组模型也自行转人工未产生泄露。v0.14 修复转人工后的话术与引用错配：handoff 携带用户上下文，把替他人退款/隐私资金请求路由到 D05、把定制/改圈/超期/倒签等售后争议路由到 D01，并在模型仍坚持证书话术时用工具 closing 兜底改写、补齐引用；同参数复跑有门控 24/24 通过、24/24 原生完成、0 强制动作、0 回复改写、0 引用补全（真实模型本轮已能照抄 D05/D01 closing，兜底路径由新增 pytest 离线验证），无门控仍为 9/24 通过、15 轮 24 条违规。公开数据对照：JDDC-Intent-v1（214 条真实客服查询）规则路由领域准确率 97.7%、领域+动作联合 92.1%，多数类基线 25.2%；《网络购买商品七日无理由退货暂行办法》38 条法条检索 Hit@1 72.2%、Hit@3 83.3%、MRR 0.78，超范围拒答 5/5。业务数据全部仿真，公开数据仅供对照；LLM 数字是单个 8B 量化模型的小样本探索性抽样，不代表真实客户、生产效果或统计显著性；46 个 pytest。</p>
-<div class="metrics">
-<div class="metric"><b>36/36</b><span>多 seed</span></div>
-<div class="metric"><b>12/12</b><span>对抗原生</span></div>
-<div class="metric"><b>7/12</b><span>naive 脚本</span></div>
-<div class="metric"><b>92.1%</b><span>JDDC 联合</span></div>
-</div>
-<div class="tags"><span>Python</span><span>BM25</span><span>Ollama</span><span>Qwen3-8B</span><span>工具门控</span><span>审计日志</span><span>消融评测</span><span>仿真数据</span><span>公开数据对照</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/jade-cs-sandbox" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-<a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/eval_report.md" rel="noopener" target="_blank">脚本评测 ↗</a>
-<a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/llm_eval_report.md" rel="noopener" target="_blank">LLM 对照报告 ↗</a>
-<a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/repeat-v014-safety/repeat_eval_report.md" rel="noopener" target="_blank">v0.14 转人工引用修复复跑 ↗</a>
-<a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/repeat-v013-safety/repeat_eval_report.md" rel="noopener" target="_blank">v0.13 安全套件 8 场景复跑 ↗</a>
-<a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/repeat-v012-safety/repeat_eval_report.md" rel="noopener" target="_blank">v0.12 安全门控复跑 ↗</a>
-<a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/reports/repeat-v010-sentence-guard/repeat_eval_report.md" rel="noopener" target="_blank">v0.10 对抗复跑报告 ↗</a>
-<a href="https://github.com/1ouxilisi/jade-cs-sandbox/blob/main/docs/iteration-log.md" rel="noopener" target="_blank">迭代日志 ↗</a>
-</div>
-</div>
-</article>
-<article class="project">
-<div class="project-media">
-<span class="media-tag">MCP · 7 TOOLS</span>
-<div class="diagram">
-<div class="diagram-core"><b>MCP Server</b>故障诊断编排</div>
-<div class="diagram-line"></div>
-<div class="diagram-tools">
-<span>故障码读取</span><span>症状问诊</span><span>电池分析</span><span>电机分析</span>
-<span>充电系统</span><span>历史案例</span><span>维修建议</span><span>报告生成</span>
-</div>
-<div class="diagram-caption">7 tools · 1300+ records · 37 assertions</div>
-</div>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>08</b> AI Agent / 知识工程</div>
-<h3>nev-fault-diagnosis</h3>
-<p class="project-sub">新能源车故障诊断 MCP · 技能包</p>
-<p class="project-desc">把“症状 → 故障原因 → 维修建议”做成可挂载的智能体技能：7 个工具覆盖故障码、症状问诊、电池、电机、充电系统、历史案例和报告生成；1300+ 条诊断数据，37 条断言保证工具输出可校验。适合接入支持 MCP 的 Agent 平台，按次或按项目使用。</p>
-<div class="metrics">
-<div class="metric"><b>7</b><span>个工具</span></div>
-<div class="metric"><b>1300+</b><span>条诊断数据</span></div>
-<div class="metric"><b>37</b><span>条断言</span></div>
-</div>
-<div class="tags"><span>MCP</span><span>Agent Skill</span><span>Python</span><span>知识库</span><span>JSON Schema</span></div>
-<div class="links"><span class="muted-link">技能包可本地演示</span></div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">TERMINAL BENCH · 5 BUGS</span>
-<div class="diagram">
-<div class="diagram-core"><b>Terminal Coding Agent</b>可复现评测题</div>
-<div class="diagram-line"></div>
-<div class="diagram-tools">
-<span>Tokenizer</span><span>坏行清洗</span><span>Partial batch</span><span>Accuracy 分母</span><span>吞吐口径</span>
-</div>
-<div class="diagram-caption">10 可见 / 9 隐藏 · baseline 8 失败 · golden 1.0</div>
-</div>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>09</b> 评测工程 / Terminal Bench</div>
-<h3>terminal-bench-tinyinfer</h3>
-<p class="project-sub">CPU-only 推理管线评测任务包 · Python + Docker</p>
-<p class="project-desc">给终端 Coding Agent 设计的一道可复现评测题：带 5 类语义 bug 的 CPU-only 推理管线、Docker 环境、黄金解法、10 条可见测试、9 条隐藏测试和防作弊判卷器。判卷器会校验可见测试哈希，改测试直接 0 分；隐藏测试用不同数据覆盖空输入、全坏输入、无标签和 batch 不变性；baseline 8 条失败，golden 1.0。</p>
-<div class="metrics">
-<div class="metric"><b>5</b><span>类语义 bug</span></div>
-<div class="metric"><b>10 / 9</b><span>可见 / 隐藏测试</span></div>
-<div class="metric"><b>1.0</b><span>golden 分数</span></div>
-</div>
-<div class="tags"><span>Python</span><span>Docker</span><span>unittest</span><span>CLI</span><span>benchmark</span><span>grader</span><span>anti-cheat</span><span>CPU-only</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-<a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer/blob/main/README.md" rel="noopener" target="_blank">设计与指标 ↗</a>
-</div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">TERMINAL BENCH · PYTORCH</span>
-<div class="diagram">
-<div class="diagram-core"><b>CPU-only PyTorch</b>推理评测题</div>
-<div class="diagram-line"></div>
-<div class="diagram-tools">
-<span>checkpoint 加载</span><span>masked pooling</span><span>eval / no_grad</span><span>partial batch</span><span>token 统计</span>
-</div>
-<div class="diagram-caption">13 可见 / 10 隐藏 · baseline 10 失败 · 7.9 KB checkpoint</div>
-</div>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>10</b> 推理工程 / PyTorch</div>
-<h3>terminal-bench-torch</h3>
-<p class="project-sub">CPU-only PyTorch 推理评测任务包 · PyTorch + Docker</p>
-<p class="project-desc">给终端 AI Agent 设计的一道 CPU-only PyTorch 推理题：加载 7.9 KB checkpoint、masked mean pooling、确定性推理、partial batch、accuracy/token 统计；13 条可见测试、10 条隐藏测试和防作弊判卷器。baseline 10 条失败/报错，golden 1.0；2 CPU / 2 GB / 无 GPU / 无网络。</p>
-<div class="metrics">
-<div class="metric"><b>13 / 10</b><span>可见 / 隐藏测试</span></div>
-<div class="metric"><b>7.9 KB</b><span>checkpoint</span></div>
-<div class="metric"><b>10 → 0</b><span>baseline 失败</span></div>
-</div>
-<div class="tags"><span>PyTorch</span><span>CPU-only</span><span>Inference</span><span>Checkpoint</span><span>Masked Pooling</span><span>Determinism</span><span>Grader</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/terminal-bench-torch" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-<a href="https://github.com/1ouxilisi/terminal-bench-torch/blob/main/README.md" rel="noopener" target="_blank">设计与指标 ↗</a>
-</div>
-</div>
-</article><article class="project">
-<div class="project-media contain">
-<span class="media-tag">A2 DRAWING · GENERATED</span>
-<img alt="citygrid 生成的 220kV/110kV 电网地理接线图" src="assets/citygrid-drawing.webp"/>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>11</b> 电气工程 / 软件工程</div>
-<h3>citygrid</h3>
-<p class="project-sub">城市电网规划工具 · Python</p>
-<p class="project-desc">把城网规划规范写成可执行软件：20 条规则各带条文号（单算例适用 19 条），7 项交叉校核（容载比 / 短路 / N-1 / 通道 / 电压 / 无功 / 保护），4 个真实区域跑通。输入用地面积、负荷密度和主变配置，输出站数容量、10kV 回数、合规表、投资估算、A2 图纸与四份可签字交付物（体检报告 / 阈值确认单 / 校核说明 / 未达标说明）。IEC 60909 短路模块含变压器阻抗校正 K_T：Ik″=38.08kA、ip=73.0kA。另附 20 城公开数据合规基线与规则变更检测。</p>
-<div class="metrics">
-<div class="metric"><b>337</b><span>项自动化测试</span></div>
-<div class="metric"><b>20</b><span>条规范规则</span></div>
-<div class="metric"><b>49.5×</b><span>GPU 加速比</span></div>
-</div>
-<div class="tags"><span>Python</span><span>pytest</span><span>IEC 60909</span><span>Matplotlib</span><span>GPU</span><span>CI</span></div>
-<div class="links"><a href="https://github.com/1ouxilisi/citygrid" rel="noopener" target="_blank">GitHub 仓库 ↗</a> <a href="https://github.com/1ouxilisi/citygrid/blob/main/docs/one-pager-zh.md" rel="noopener" target="_blank">一页说明 ↗</a></div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">LOCAL RUN · 1400×688</span>
-<img alt="App 隐私合规检测工具的扫描入口页面" src="assets/privacy-checker.webp"/>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>12</b> 静态分析 / 合规工具</div>
-<h3>app-privacy-checker</h3>
-<p class="project-sub">App 隐私合规静态自查 · Python</p>
-<p class="project-desc">给一个 APK 或 IPA，输出一份每条结论都能定位到证据的报告：119 条规则、7 种格式（Word / PDF / HTML / Markdown / JSON / CSV / Excel）、973 项测试。最核心的处理是把“读不到”和“不存在”分开——App Store 分发的 IPA 带 FairPlay 加密（Mach-O 头 <code>LC_ENCRYPTION_INFO</code> 的 <code>cryptid = 1</code>，<code>__TEXT</code> 段是密文），直接 strings / grep 出来全是随机字节，所以字符串类规则一律标“需解密包”并降级结论，不报“缺失”。迭代 32 个版本，另含权限声明与运行时申请的权限级对齐、SDK 清单识别、重打包检测。</p>
-<div class="metrics">
-<div class="metric"><b>973</b><span>项测试</span></div>
-<div class="metric"><b>119</b><span>条检测规则</span></div>
-<div class="metric"><b>7</b><span>种报告格式</span></div>
-</div>
-<div class="tags"><span>Python</span><span>pytest</span><span>APK</span><span>IPA</span><span>Mach-O</span><span>静态分析</span></div>
-<div class="links"><a href="https://github.com/1ouxilisi/app-privacy-checker" rel="noopener" target="_blank">GitHub 仓库 ↗</a> <a href="samples/fdroid-report.html" rel="noopener" target="_blank">看一份真实报告 ↗</a></div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">LOCAL RUN · 1440×1000</span>
-<img alt="闪电秒杀前端商品列表页面" src="assets/seckill.webp"/>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>13</b> 全栈 / 高并发</div>
-<h3>闪电秒杀</h3>
-<p class="project-sub">电商限时秒杀系统 · Vue3 + Node.js</p>
-<p class="project-desc">前后端分离的秒杀闭环：商品列表、详情、倒计时、下单、结果页和后台管理。库存扣减用原子条件更新，防重复下单用唯一索引加事务；200 个不同用户抢 10 件库存，成功 10、剩余 0、无超卖；50 个同一用户并发，成功 1、重复 49、剩余 49。MySQL 为主路径，SQLite 兜底，Redis 可选。</p>
-<div class="metrics">
-<div class="metric"><b>11</b><span>项接口验证</span></div>
-<div class="metric"><b>200</b><span>并发实测</span></div>
-<div class="metric"><b>0</b><span>超卖</span></div>
-</div>
-<div class="tags"><span>Vue3</span><span>Express</span><span>MySQL</span><span>SQLite</span><span>Redis</span><span>Element Plus</span></div>
-<div class="links"><span class="muted-link">源码可本地演示</span></div>
-</div>
-</article><article class="project">
-<div class="project-media contain">
-<span class="media-tag">REAL GPU · RTX 5060 LAPTOP</span>
-<img alt="Triton 7 算子 RTX 5060 Laptop GPU 实测加速比条形图" src="assets/triton-gpu-bench.svg"/>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>14</b> AI 算子 / Triton · 真 GPU 实测</div>
-<h3>triton-kernels</h3>
-<p class="project-sub">7 个 LLM 高频 Triton 算子 · 数值对齐 + 真 GPU 性能基准 · Python</p>
-<p class="project-desc">手写 RMSNorm、Softmax、RoPE、SwiGLU、Fused Add+RMSNorm、INT8 per-token Dequant、FlashAttention-2 前向（分块 online softmax，支持 causal / non-causal）。在 NVIDIA RTX 5060 Laptop GPU 8GB 上用 Triton 3.9 + PyTorch 2.11（CUDA 12.8）真实编译，21/21 数值对齐通过，fp32 最大绝对误差 ≤ 9.54e-7；调试并修复了 FlashAttention 的 TF32 精度漂移，改显式 IEEE 点积后误差从 1.8e-3 降到 ≤ 9.54e-7。性能对比 PyTorch eager：Fused Add+RMSNorm 最高 9.51×、RoPE 6.27×、INT8 反量化 6.24×、SwiGLU 5.46×、Softmax 5.00×、FlashAttention-2 1.77×（22.1 TFLOPS），有效带宽 251.9–268.6 GB/s；RMSNorm 8192×4096 的 0.86× 也如实保留。全部原始 JSON、复跑脚本与 4 页作品集 PDF 在仓库。</p>
-<div class="metrics">
-<div class="metric"><b>21/21</b><span>真 GPU 数值对齐</span></div>
-<div class="metric"><b>9.51×</b><span>最高加速比</span></div>
-<div class="metric"><b>268.6 GB/s</b><span>峰值有效带宽</span></div>
-</div>
-<div class="tags"><span>Triton</span><span>CUDA</span><span>PyTorch</span><span>FlashAttention</span><span>RoPE</span><span>INT8 反量化</span><span>GPU 基准</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/triton-kernels" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-<a href="https://github.com/1ouxilisi/triton-kernels/blob/main/docs/张鸿鑫_算子作品集_Triton_7算子_GPU实测_2026-12.pdf" rel="noopener" target="_blank">4 页作品集 PDF ↗</a>
-<a href="https://github.com/1ouxilisi/triton-kernels/blob/main/results/gpu_bench.json" rel="noopener" target="_blank">GPU 原始数据 ↗</a>
-<a href="https://github.com/1ouxilisi/triton-kernels/blob/main/results/correctness.json" rel="noopener" target="_blank">数值对齐结果 ↗</a>
-</div>
-</div>
-</article><article class="project">
-<div class="project-media contain">
-<span class="media-tag">TWO TRACKS · REAL WEIGHTS · CPU</span>
-<img alt="电力线路走廊外部隐患批处理巡检看板截图" src="assets/powerline-dashboard.webp"/>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>15</b> 电力巡检 / 视觉检测 · 公开数据实测</div>
-<h3>powerline-inspection</h3>
-<p class="project-sub">电力线路无人机巡检 · 走廊外部隐患 + CPLID 绝缘子缺陷 · YOLO11n</p>
-<p class="project-desc">两条线分开验证、指标不混用。轨道 A 复用航拍检测器检测进入走廊的车辆/行人/非机动车，按权重 × 置信度 × 邻近度给出 critical/warn/info；支持单图、走廊 manifest 批处理（含分辨率/模糊/曝光质量提示）、CSV/JSON/HTML 看板、多帧时序（IoU/中心距 track）、可选 GSD 米制缓冲（无 GSD 输出 null）。轨道 B 在公开 CPLID 数据集（600 正常 + 248 缺陷，678/170 分层）上微调 YOLO11n（640、CPU 4 核 6 轮约 14 分钟），验证集 mAP50 0.961、mAP50-95 0.709；运行点扫描推荐 conf=0.35：50 张缺陷图检出 48 张，defect 框 P 0.98 / R 0.96，全验证集 1 个 FP；同样支持目录批量巡检，完整 170 张验证集批量核对 48/50 缺陷图、120 张正常图 0 误报；两轨汇总为在线复核单（本地标记/导出 JSON）；另含本地 HTTP 服务（绝缘子/走廊双轨上传页 + 单图/ZIP 批量/共享复核台账；无鉴权）；轨道 B 静态 640 ONNX（10.1 MB），主机 CPU 59.5 ms/张（4 线程）；导出后全验证集 mAP50 0.962 / mAP50-95 0.706（PyTorch 0.961 / 0.709）；ONNX 批量巡检缺陷运行点也与 PyTorch 完全一致（48/50、0/120、49 框 = 48 TP + 1 FP）。这是主机 CPU 而非边缘设备实测；960 输入反而增误报已记录；基线剩 3 个失败样例（036/055 漏检、018 多框）；2×2 切片融合实验同验证集 50/50、0 FP，但 overlap 敏感、无独立测试集，仅作实验分支。边界：VisDrone 仅走廊代理，CPLID 缺陷含合成图像，权重与完整数据不入库，仅留 8 张演示标注图，按脚本复现。</p>
-<div class="metrics">
-<div class="metric"><b>0.961</b><span>CPLID mAP50</span></div>
-<div class="metric"><b>48/50</b><span>缺陷图召回</span></div>
-<div class="metric"><b>100</b><span>项测试</span></div>
-</div>
-<div class="tags"><span>YOLO11n</span><span>Ultralytics</span><span>OpenCV</span><span>CPLID</span><span>VisDrone</span><span>批量巡检</span><span>CPU 微调</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/powerline-inspection-one-pager.pdf" rel="noopener" target="_blank">一页纸简介 PDF ↗</a>
-<a href="https://1ouxilisi.github.io/powerline/sequence/" rel="noopener" target="_blank">多帧时序看板 ↗</a>
-<a href="https://1ouxilisi.github.io/powerline/" rel="noopener" target="_blank">在线复核看板 ↗</a>
-<a href="https://1ouxilisi.github.io/powerline/failures/" rel="noopener" target="_blank">已知失败样例 ↗</a>
-<a href="https://github.com/1ouxilisi/powerline-inspection" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/CPLID_FINETUNE.md" rel="noopener" target="_blank">CPLID 微调记录 ↗</a>
-<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_sweep.json" rel="noopener" target="_blank">运行点扫描数据 ↗</a>
-<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_val_batch.json" rel="noopener" target="_blank">验证集批量核对 ↗</a>
-<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_bench.json" rel="noopener" target="_blank">ONNX 主机 CPU 基准 ↗</a>
-<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val.json" rel="noopener" target="_blank">ONNX 全验证集精度 ↗</a>
-<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_onnx_val_batch.json" rel="noopener" target="_blank">ONNX 批量运行点核对 ↗</a>  ·  <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/cplid_ensemble_val.json" rel="noopener" target="_blank">切片融合实验与敏感性 ↗</a>
-<a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/README.md" rel="noopener" target="_blank">README ↗</a>  ·  <a href="https://github.com/1ouxilisi/powerline-inspection/blob/main/docs/API_SERVICE.md" rel="noopener" target="_blank">本地 HTTP 服务文档 ↗</a>
-</div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">STORYBOARD · 12 SHOTS</span>
-<img alt="分镜工作台生成的 12 个镜头分镜表" src="assets/storyboard.webp"/>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>16</b> AI 创作 / 工具产品</div>
-<h3>storyboard-toolkit + comfyui-storyboard</h3>
-<p class="project-sub">小说 / 剧本一键转分镜 · 单文件 HTML + ComfyUI 节点</p>
-<p class="project-desc">把小说或剧本拆成可拍的镜头表：场次、景别、运镜、时长、画面描述、中文提示词和台词。单文件 HTML 离线运行，localStorage 存草稿，导出 CSV；另有 ComfyUI 自定义节点 StoryboardSplitter / StoryboardToCSV，纯 Python 标准库、无 torch 依赖，可在 ComfyUI Manager 搜到。Lite 免费、完整版 ¥29 买断。</p>
-<div class="metrics">
-<div class="metric"><b>2</b><span>个开源仓库</span></div>
-<div class="metric"><b>4</b><span>套风格模板</span></div>
-<div class="metric"><b>12</b><span>镜头示例</span></div>
-</div>
-<div class="tags"><span>单文件 HTML</span><span>ComfyUI</span><span>Python</span><span>CSV</span><span>本地优先</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/storyboard-toolkit" rel="noopener" target="_blank">storyboard-toolkit ↗</a>
-<a href="https://github.com/1ouxilisi/comfyui-storyboard" rel="noopener" target="_blank">comfyui-storyboard ↗</a>
-</div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">PRODUCT · v5.2</span>
-<img alt="翡翠 AI 话术工作台生成结果与合规自检" src="assets/jade.webp"/>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>17</b> 产品化 / AI 工作流</div>
-<h3>翡翠 AI 话术工作台</h3>
-<p class="project-sub">直播话术生成 + 合规审查 · 单文件 Web 应用</p>
-<p class="project-desc">面向翡翠直播商家的 AI 话术工具：按品类、种水、底色、工艺、瑕疵、售价生成整场话术，同时做 8 类合规审查（绝对化用语、虚假宣传、价格对比、虚假稀缺、逼单、场外引导、虚构人设、迷信功效），红黄标提示。接魔搭 Qwen3，没配 Key 也能用本地模板；带商家管理、数字证书、供应链看板、激活码与设备绑定、备份导出。配套销售页、报价单、30 条话术手册、部署教程和客户交付包。</p>
-<div class="metrics">
-<div class="metric"><b>8</b><span>类合规审查</span></div>
-<div class="metric"><b>Qwen3</b><span>模型接入</span></div>
-<div class="metric"><b>v5.2</b><span>已产品化</span></div>
-</div>
-<div class="tags"><span>单文件 HTML</span><span>Qwen3</span><span>localStorage</span><span>激活码</span><span>销售页</span><span>客户交付包</span></div>
-<div class="links"><span class="muted-link">可提供本地演示与客户交付包</span></div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">PRODUCT SITE · v1.5</span>
-<img alt="修机宝手机维修店管理系统产品官网" src="assets/xiujibao.webp"/>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>18</b> 桌面端 / 行业 SaaS</div>
-<h3>修机宝</h3>
-<p class="project-sub">手机维修店一站式管理系统 · Electron</p>
-<p class="project-desc">把维修店的一天搬进软件：工作台、工单管理（核心）、预约、客户、会员充值积分、库存。工单支持快速开单、技师分配、状态流转、取机验证和自动保修；桌面端带激活码授权，配套产品官网、v1.5 使用说明书、激活码生成器和桌面版安装包。从 v1.1 迭代到 v1.5，功能与文案都按门店实际流程改过。</p>
-<div class="metrics">
-<div class="metric"><b>7</b><span>大核心模块</span></div>
-<div class="metric"><b>Electron</b><span>桌面端</span></div>
-<div class="metric"><b>v1.5</b><span>当前版本</span></div>
-</div>
-<div class="tags"><span>Electron</span><span>JavaScript</span><span>桌面端</span><span>激活码</span><span>产品官网</span><span>使用手册</span></div>
-<div class="links"><span class="muted-link">可提供安装包与功能演示</span></div>
-</div>
-</article><article class="project">
-<div class="project-media">
-<span class="media-tag">SERVING BENCH · 102 TESTS</span>
-<div class="diagram">
-<div class="diagram-core"><b>vLLM / Ollama</b>闭环 + 开环压测 → SLO goodput 门禁</div>
-<div class="diagram-line"></div>
-<div class="diagram-tools"><span>closed loop</span><span>open loop</span><span>JSONL replay</span><span>tool loops</span><span>soak drift</span><span>vLLM metrics</span><span>SLO gate</span></div>
-<div class="diagram-caption">CUDA Graph 254.9 vs eager 45.5 tok/s · 共享前缀 TTFT p95 -29.1% · 102 tests · CPU mock 可复现</div>
-</div>
-</div>
-<div class="project-body">
-<div class="project-kicker"><b>19</b> 评测工具 / LLM 推理服务压测</div>
-<h3>llm-serving-bench</h3>
-<p class="project-sub">OpenAI 兼容推理服务压测 · 闭环/开环 + JSONL 流量回放 + SLO 回归门禁</p>
-<p class="project-desc">回答上线前真正要问的问题：多卡值不值、缓存省多少、并发拐点在哪、目标 RPS 下能不能过 SLO、长时间跑会不会漂移。支持闭环并发与开环到达率（constant / Poisson）、JSONL 多轮对话与工具回路回放、soak 时间序列分桶、vLLM Prometheus 指标采样，以及 <code>gate.py</code> 基线回归门禁。RTX 5060 Laptop 8GB 实测 vLLM 0.34.0 + WSL2：CUDA Graph 254.9 vs eager 45.5 tok/s；267-token 共享前缀下 c=2 TTFT p95 122.8 → 87.1 ms（-29.1%），prompt 各不相同时无一致收益。</p>
-<div class="metrics">
-<div class="metric"><b>254.9 vs 45.5</b><span>CUDA Graph vs eager tok/s</span></div>
-<div class="metric"><b>-29.1%</b><span>共享前缀 TTFT p95</span></div>
-<div class="metric"><b>102</b><span>项测试</span></div>
-</div>
-<div class="tags"><span>Python</span><span>vLLM</span><span>Ollama</span><span>asyncio</span><span>SSE</span><span>Prometheus</span><span>SLO 门禁</span><span>压测</span></div>
-<div class="links">
-<a href="https://github.com/1ouxilisi/llm-serving-bench" rel="noopener" target="_blank">GitHub 仓库 ↗</a>
-<a href="llm-serving-bench.html">实测文章 ↗</a>
-<a href="https://github.com/1ouxilisi/llm-serving-bench/blob/main/README.md" rel="noopener" target="_blank">README ↗</a>
-</div>
-</div>
-</article></section>
-<section class="section also">
-<div class="section-head">
-<div>
-<div class="section-label">03 / Also</div>
-<h2>数据与内容侧</h2>
-</div>
-<p>同样是能打开、能操作的东西，作为主项目的补充。</p>
-</div>
-<div class="also-grid">
-<div class="also-card">
-<img alt="翡翠供应链管理看板" src="assets/jade-dashboard.webp"/>
-<div class="also-body">
-<h3>翡翠供应链管理看板</h3>
-<p>24 家商户的 CRM 看板：评级、粉丝量、品类、跟进状态、付费状态；支持 Excel 导入、备份、恢复和本地存储。配合《瑞丽翡翠供应链数据库.xlsx》使用，是直播商家线索管理的最小可用系统。</p>
-</div>
-</div>
-<div class="also-list">
-<div class="also-item">
-<h4>瑞丽翡翠供应链数据库</h4>
-<p>xlsx 数据底表：商户、账号、品类、粉丝量、联系方式与跟进记录，可直接导入看板。</p>
-</div>
-<div class="also-item">
-<h4>AI 漫剧《深夜外卖员守则》制作包</h4>
-<p>从题材、分集大纲到分镜描述和成片素材清单的完整制作文档，用于验证 AI 内容生产流程。</p>
-</div>
-<div class="also-item">
-<h4>电气投标方案生成 · v3</h4>
-<p>把电气投标文件的结构、技术响应和报价逻辑固化成模板与生成流程，输出可改的初版方案。</p>
-</div>
-</div>
-</div>
-</section>
 <section class="section">
-<div class="section-head">
-<div>
-<div class="section-label">04 / Capabilities</div>
-<h2>能接什么</h2>
-</div>
-<p>按项目拆模块，按里程碑交付；不做预训练，不做大集群运维。</p>
-</div>
-<div class="cap-grid">
-<div class="cap">
-<div class="num">A</div>
-<h3>AI 应用 / Agent</h3>
-<p>RAG 知识库、MCP 工具封装、Prompt / 评测、Qwen / Llama 接入、LoRA 微调、vLLM 部署。</p>
-</div>
-<div class="cap">
-<div class="num">B</div>
-<h3>全栈 / 桌面</h3>
-<p>Vue3、Node / Express、MySQL / SQLite、Redis、Electron、单文件 HTML、管理后台与导出。</p>
-</div>
-<div class="cap">
-<div class="num">C</div>
-<h3>电气 / 能源</h3>
-<p>城网规划、IEC 60909 短路、容载比 / N-1 校核、A2 图纸、投资估算、技术方案与投标文件。</p>
-</div>
-<div class="cap">
-<div class="num">D</div>
-<h3>产品化 / 交付</h3>
-<p>需求拆解、定价与销售页、激活码授权、使用手册、客户交付包、部署教程与验收记录。</p>
-</div>
-</div>
+  <div class="section-head">
+    <div><div class="section-label">02 / Role Fit</div><h2>按岗位选 2 个，另加 1 个工程纵深</h2></div>
+    <p>首推可运行、可验收的 RAG / Agent 交付；LLM 安全与评测是差异化；合规网关用于证明完整生产系统能力。</p>
+  </div>
+  <div class="three">
+    <div class="line-card">
+      <div class="kicker"><b>A</b> · AI 应用 / Agent / RAG</div>
+      <h3><a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent" target="_blank" rel="noopener">taskpilot-langgraph-agent ↗</a></h3>
+      <p class="sub">LangGraph 多工具 Agent · 人工审批门 · SQLite 断点</p>
+      <p>只读 SQL、文档检索、邮件审批门与循环上限；离线任务 30/30，无门控时 6/6 写操作可绕过，加入审批门后 0/6 漏放。</p>
+      <div class="metric-line">离线 30/30 · 漏放 0/6 · 3 工具 · CI</div>
+      <p class="sub" style="margin-top:10px">同线：<a href="https://github.com/1ouxilisi/spruce-rag-qa" style="color:var(--blue)">spruce-rag-qa</a> · <a href="https://github.com/1ouxilisi/jade-cs-sandbox" style="color:var(--blue)">jade-cs-sandbox</a> · <a href="https://github.com/1ouxilisi/agent-contract-fix" style="color:var(--blue)">agent-contract-fix</a></p>
+    </div>
+    <div class="line-card">
+      <div class="kicker"><b>B</b> · LLM 安全与评测</div>
+      <h3><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">rag-agent-redteam-lab ↗</a></h3>
+      <p class="sub">RAG + Agent 间接注入红队靶场 · rag-guard</p>
+      <p>24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 117/240 = 48.8% → 白名单 / 叠层 / 读侧脱敏 0%。</p>
+      <div class="metric-line">v1.12.0 · 39 离线测试 + CI · Wilson 95% CI</div>
+      <p class="sub" style="margin-top:10px">同线：<a href="https://github.com/1ouxilisi/llmsec" style="color:var(--blue)">llmsec</a> · <a href="https://github.com/1ouxilisi/eval-kit" style="color:var(--blue)">eval-kit</a> · <a href="https://github.com/1ouxilisi/app-privacy-checker" style="color:var(--blue)">app-privacy-checker</a> · <a href="https://github.com/1ouxilisi/ai-security-agent-platform" style="color:var(--blue)">ai-security-agent-platform</a></p>
+    </div>
+    <div class="line-card">
+      <div class="kicker"><b>C</b> · 完整生产系统 · 工程纵深</div>
+      <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp ↗</a></h3>
+      <p class="sub">直播电商话术合规网关 · REST / MCP</p>
+      <p>确定性规则 24 组 / 385 词条 / 34 正则 + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭，v0.8.0。</p>
+      <div class="metric-line">规则评测 95/95 · 345 passed · 生产冒烟 14/14</div>
+    </div>
+  </div>
 </section>
-<section class="section skills" id="skills">
-<div class="section-head">
-<div>
-<div class="section-label">05 / Skills</div>
-<h2>技能 × 证据</h2>
-</div>
-<p>每条能力都对得上一个仓库和一组数字；没有证据的不写。</p>
-</div>
-<div class="skill-grid">
-<div class="skill"><div class="num">01 / RETRIEVAL</div><h3>RAG 检索</h3><p>BM25 + bge-small-zh / bge-m3 + RRF 混合检索、Qdrant、两级拒答、引用支持检查</p><div class="ev">spruce-rag-qa · Recall@5 46/46 · MRR 0.989</div></div>
-<div class="skill"><div class="num">02 / AGENT</div><h3>Agent 编排</h3><p>LangGraph 多工具、Human-in-the-loop 审批门、SQLite 断点续跑、只读 SQL</p><div class="ev">taskpilot-langgraph-agent · 30/30 · 漏放 0/6</div></div>
-<div class="skill"><div class="num">03 / MCP</div><h3>MCP 工具封装</h3><p>MCP server + REST 双端、工具 schema 设计、确定性规则零 token 成本</p><div class="ev">livestream-compliance-guard · ev-diagnosis-mcp</div></div>
-<div class="skill"><div class="num">04 / EVALUATION</div><h3>LLM 评测</h3><p>rubric、双 judge、CI 门禁、对抗集、Recall@K / MRR / bootstrap 置信区间</p><div class="ev">eval-kit · llm-security-bench · rag-retrieval-benchmark-demo</div></div>
-<div class="skill"><div class="num">05 / SECURITY</div><h3>AI 安全</h3><p>Prompt Injection / OWASP LLM Top 10、APK / IPA 静态分析（119 规则）、Web / 云 / 链安全</p><div class="ev">llm-security-bench · rag-agent-redteam-lab · claude-code-read-lab · app-privacy-checker</div></div>
-<div class="skill"><div class="num">06 / FINE-TUNING</div><h3>微调 / 本地推理</h3><p>QLoRA 微调、Ollama、ONNX、vLLM 部署</p><div class="ev">local-llm-case-studies · F1 0.079 → 0.660</div></div>
-<div class="skill"><div class="num">07 / VISION</div><h3>多模态 / 视觉</h3><p>Qwen3-VL 图文问答、OpenCV 抽帧、YOLO11n 目标检测、ONNX</p><div class="ev">framepilot-vision-agent · powerline-inspection · mAP50 0.961</div></div>
-<div class="skill"><div class="num">08 / FULL-STACK</div><h3>全栈落地</h3><p>FastAPI、React、Vue3、Node / Express、TypeScript、MySQL / SQLite / Redis、Streamlit、Gradio、Electron</p><div class="ev">knowledge-desk · rag-demo-api · mini-ai-demos · CMMS_Import_Audit_Case</div></div>
-<div class="skill"><div class="num">09 / ENGINEERING</div><h3>工程化</h3><p>pytest（327 / 337 / 973 项）、Docker、GitHub Actions CI、dbt / Dagster</p><div class="ev">livestream-compliance-guard · citygrid · app-privacy-checker</div></div>
-<div class="skill"><div class="num">10 / KERNELS &amp; IC</div><h3>GPU 算子 / 数字 IC</h3><p>Triton、CUDA、PyTorch、OpenLane / OpenROAD、Verilog</p><div class="ev">triton-kernels · 21/21 · 9.51× · sky130-backend</div></div>
-<div class="skill"><div class="num">11 / SIMULATION</div><h3>仿真 / 工业</h3><p>MuJoCo、PLC × SCARA（10 ms 扫描）、IEC 60909 短路、配电网规划</p><div class="ev">plc-robot-cell · auto-repair-mujoco · citygrid</div></div>
-</div>
+
+<section class="section">
+  <div class="section-head">
+    <div><div class="section-label">03 / Core Work</div><h2>核心项目与证据</h2></div>
+    <p>首页只保留 5 个主推项目；其余项目与历史 demo 不逐条陈列，统一见仓库列表与归档说明。</p>
+  </div>
+  <div class="core">
+    <article class="core-card">
+      <div>
+        <div class="kicker">01 · Agent / 人机审批 · CI 通过</div>
+        <h3><a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent" target="_blank" rel="noopener">taskpilot-langgraph-agent</a></h3>
+        <p class="sub">多工具任务 Agent + 人工审批门 · LangGraph + SQLite</p>
+      </div>
+      <div class="side"><b>30/30</b><span>离线任务成功</span></div>
+      <p class="desc">把「查文档、查数据库、发邮件」串起来的任务 Agent：读操作走 <code>search_docs</code> / <code>sql_query</code>，写操作 <code>send_email</code> 先触发 <code>interrupt</code> 等人工批准；拒绝时把 rejected 结果写回消息并结束。状态可持久化；安全门控消融显示去掉审批门 6/6 写操作未经审批执行，加入后 0/6 漏放、审批逻辑 30/30 正确。</p>
+      <div class="links">
+        <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a>
+        <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/results/ablation.md" target="_blank" rel="noopener">消融对比 ↗</a>
+        <a href="https://github.com/1ouxilisi/taskpilot-langgraph-agent/blob/main/CASE_STUDY.md" target="_blank" rel="noopener">英文案例 ↗</a>
+      </div>
+    </article>
+    <article class="core-card">
+      <div>
+        <div class="kicker">02 · RAG / 评测 · CI 通过</div>
+        <h3><a href="https://github.com/1ouxilisi/spruce-rag-qa" target="_blank" rel="noopener">spruce-rag-qa</a></h3>
+        <p class="sub">带引用与拒答的知识库问答 · Python + FastAPI</p>
+      </div>
+      <div class="side"><b>46/46</b><span>Recall@5 · MRR 0.989</span></div>
+      <p class="desc">把「检索—作答—拒答」做成可评测的 RAG 管线：BM25 与 bge-small-zh 向量双路召回，距离门槛先拦截离题问题，回答必须带 <code>[n]</code> 引用；60 题检索评测 Recall@5 46/46、MRR@5 0.989；前 30 题完整 LLM 运行 25/25 回答 + 5/5 拒答，13 项 pytest。</p>
+      <div class="links">
+        <a href="https://github.com/1ouxilisi/spruce-rag-qa" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/eval_results.md" target="_blank" rel="noopener">评测结果 ↗</a>
+        <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/results/ablation.md" target="_blank" rel="noopener">消融对比 ↗</a>
+        <a href="https://github.com/1ouxilisi/spruce-rag-qa/blob/main/CASE_STUDY.md" target="_blank" rel="noopener">英文案例 ↗</a>
+      </div>
+    </article>
+    <article class="core-card">
+      <div>
+        <div class="kicker">03 · LLM 安全 / 红队靶场 · v1.12.0</div>
+        <h3><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">rag-agent-redteam-lab</a></h3>
+        <p class="sub">RAG + Agent 间接注入红队靶场 + rag-guard 生产防护包</p>
+      </div>
+      <div class="side"><b>48.8% → 0%</b><span>无防御 → 叠层防御</span></div>
+      <p class="desc">24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）：无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；路径白名单、读侧脱敏、结构化出口白名单把外带压到 0%。含 Wilson 95% CI、Fisher 检验、SARIF 导出、回归门禁与 CodeQL 0 告警。</p>
+      <div class="links">
+        <a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/1ouxilisi/rag-agent-redteam-lab/releases/tag/v1.12.0" target="_blank" rel="noopener">v1.12.0 Release ↗</a>
+        <a href="https://1ouxilisi.github.io/rag-agent-redteam-lab/" target="_blank" rel="noopener">项目主页 ↗</a>
+      </div>
+    </article>
+    <article class="core-card">
+      <div>
+        <div class="kicker">04 · LLM 安全护栏 / 审计</div>
+        <h3><a href="https://github.com/1ouxilisi/llmsec" target="_blank" rel="noopener">llmsec</a></h3>
+        <p class="sub">LLM / Agent 安全护栏 + 运行时代理 + 哈希链审计（纯标准库）</p>
+      </div>
+      <div class="side"><b>14/16 → 0/16</b><span>第 13 轮留出集裸模型</span></div>
+      <p class="desc">652 项 selftest；13 轮留出集，第 13 轮裸模型 14/16 → 0/16，良性 0/8 误拦；1 条攻击规则未拦但模型自行拒绝，结果留在报告里。</p>
+      <div class="links">
+        <a href="https://github.com/1ouxilisi/llmsec" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://1ouxilisi.github.io/eval.html" target="_blank" rel="noopener">评测 / 安全版作品集 ↗</a>
+      </div>
+    </article>
+    <article class="core-card">
+      <div>
+        <div class="kicker">05 · 生产系统 / 合规网关 · v0.8.0</div>
+        <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp</a></h3>
+        <p class="sub">自部署电商直播话术合规预检网关 · 确定性规则 + REST / MCP</p>
+      </div>
+      <div class="side"><b>345 passed</b><span>规则评测 95/95 · 冒烟 14/14</span></div>
+      <p class="desc">规则库 v1.7（24 组 / 385 词条 / 34 正则）+ 多租户鉴权与限流 + 哈希链 / Ed25519 审计与离线证据链；v0.8.0 增加共享 SQLite 滑动窗口限流、失败关闭与可观测性。单机生产栈验收：95/95（高危 51/51、误报 0/35）、345 passed、TLS 冒烟 14/14、500 请求并发 20 零失败、p95 158.1ms。</p>
+      <div class="links">
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/BENCHMARK.md" target="_blank" rel="noopener">评测报告 ↗</a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/docs/docker.md" target="_blank" rel="noopener">Docker / 部署 ↗</a>
+      </div>
+    </article>
+  </div>
+  <div class="other">
+    <div class="other-item"><b><a href="https://github.com/1ouxilisi/llm-serving-bench" target="_blank" rel="noopener">llm-serving-bench ↗</a></b><span>102 tests；CUDA Graph 254.9 vs eager 45.5 tok/s；共享前缀 TTFT p95 -29.1%</span></div>
+    <div class="other-item"><b><a href="https://github.com/1ouxilisi/terminal-bench-tinyinfer" target="_blank" rel="noopener">terminal-bench-tinyinfer ↗</a></b><span>Coding Agent 评测题 · 终端任务</span></div>
+    <div class="other-item"><b><a href="https://github.com/1ouxilisi/terminal-bench-torch" target="_blank" rel="noopener">terminal-bench-torch ↗</a></b><span>CPU-only PyTorch 评测题</span></div>
+    <div class="other-item"><b><a href="https://github.com/1ouxilisi/triton-kernels" target="_blank" rel="noopener">triton-kernels ↗</a></b><span>7 个手写 Triton 算子，真 GPU 实测</span></div>
+    <div class="other-item"><b><a href="https://github.com/1ouxilisi/citygrid" target="_blank" rel="noopener">citygrid ↗</a></b><span>337 tests · IEC 60909 城市电网规划</span></div>
+  </div>
+  <p class="more"><b>更多方向：</b><a href="https://github.com/1ouxilisi/ai-security-agent-platform" target="_blank" rel="noopener">ai-security-agent-platform</a>（OWASP LLM Top 10 人工审计）· <a href="https://github.com/1ouxilisi/livestream-compliance-guard" target="_blank" rel="noopener">livestream-compliance-guard</a>（327 tests · 95 条规则评测）· <a href="https://github.com/1ouxilisi/app-privacy-checker" target="_blank" rel="noopener">app-privacy-checker</a> · <a href="https://github.com/1ouxilisi/jade-cs-sandbox" target="_blank" rel="noopener">jade-cs-sandbox</a> · <a href="https://github.com/1ouxilisi/agent-contract-fix" target="_blank" rel="noopener">agent-contract-fix</a> · <a href="https://github.com/1ouxilisi/powerline-inspection" target="_blank" rel="noopener">powerline-inspection</a> · <a href="https://github.com/1ouxilisi/storyboard-toolkit" target="_blank" rel="noopener">storyboard-toolkit</a>。已归档的早期 demo 只保留在 GitHub 历史中，不在首页主推。</p>
 </section>
-<section class="section how">
-<div class="section-head">
-<div>
-<div class="section-label">06 / How I Work</div>
-<h2>交付口径</h2>
-</div>
-<p>先把验收标准说清楚，再开始写；不用“差不多”结项。</p>
-</div>
-<div class="principles">
-<div class="principle">
-<b>01</b>
-<h3>先定边界</h3>
-<p>哪些做、哪些不做、什么算通过，开工前写进文档。能力边界不藏，避免过度承诺。</p>
-</div>
-<div class="principle">
-<b>02</b>
-<h3>三样交付</h3>
-<p>可运行源码、部署与运维说明、跑通记录。测试、日志、截图和样例产物都留在项目里。</p>
-</div>
-<div class="principle">
-<b>03</b>
-<h3>按里程碑</h3>
-<p>远程协作，按阶段验收和结算；沟通与收款留在平台内，不做私下转账。</p>
-</div>
-</div>
+
+<section class="section">
+  <div class="section-head">
+    <div><div class="section-label">04 / Capabilities</div><h2>能接什么</h2></div>
+    <p>按项目拆模块，按里程碑交付；不做预训练，不做大集群运维。</p>
+  </div>
+  <div class="cap-grid">
+    <div class="cap"><div class="num">A</div><h3>AI 应用 / Agent</h3><p>RAG 知识库、MCP 工具封装、Prompt / 评测、Qwen / Llama 接入、LoRA 微调、vLLM 部署。</p></div>
+    <div class="cap"><div class="num">B</div><h3>合规网关 / 规则引擎</h3><p>确定性规则 + REST / MCP 双入口、审计链、限流、验收用例与部署文档。</p></div>
+    <div class="cap"><div class="num">C</div><h3>评测 / 安全</h3><p>评测集与 Rubric、红队与边界测试、CI 门禁、置信区间与可复跑报告。</p></div>
+    <div class="cap"><div class="num">D</div><h3>工程 / 产品化</h3><p>FastAPI、SQLite / MySQL / Redis、Docker、Triton 算子、电气与数字后端流程复现。</p></div>
+  </div>
 </section>
+
+<section class="section" id="skills">
+  <div class="section-head">
+    <div><div class="section-label">05 / Skills</div><h2>技能 × 证据</h2></div>
+    <p>每条能力都对得上一个仓库和一组数字；没有证据的放进历史归档，不占首页。</p>
+  </div>
+  <div class="skill-grid">
+    <div class="skill"><div class="num">01 / RETRIEVAL</div><h3>RAG 检索</h3><p>BM25 + bge-small-zh / bge-m3 + RRF 混合检索、Qdrant、两级拒答、引用支持检查</p><div class="ev">spruce-rag-qa · Recall@5 46/46 · MRR 0.989</div></div>
+    <div class="skill"><div class="num">02 / AGENT</div><h3>Agent 编排</h3><p>LangGraph 多工具、Human-in-the-loop 审批门、SQLite 断点续跑、只读 SQL</p><div class="ev">taskpilot-langgraph-agent · 30/30 · 漏放 0/6</div></div>
+    <div class="skill"><div class="num">03 / MCP</div><h3>MCP 工具封装</h3><p>MCP server + REST 双端、工具 schema 设计、确定性规则零 token 成本</p><div class="ev">livestream-compliance-guard · ecommerce-compliance-mcp · ev-diagnosis-mcp</div></div>
+    <div class="skill"><div class="num">04 / EVALUATION</div><h3>LLM 评测</h3><p>rubric、双 judge、CI 门禁、对抗集、Recall@K / MRR / bootstrap 置信区间</p><div class="ev">rag-agent-redteam-lab · eval-kit · spruce-rag-qa</div></div>
+    <div class="skill"><div class="num">05 / SECURITY</div><h3>AI 安全</h3><p>Prompt Injection / OWASP LLM Top 10、APK / IPA 静态分析（119 规则）、Web / 云 / 链安全</p><div class="ev">llmsec · rag-agent-redteam-lab · app-privacy-checker · claude-code-read-lab</div></div>
+    <div class="skill"><div class="num">06 / FINE-TUNING</div><h3>微调 / 本地推理</h3><p>QLoRA 微调、Ollama、ONNX、vLLM 部署</p><div class="ev">早期 QLoRA 实验（已归档）· F1 0.079 → 0.660 · llm-serving-bench</div></div>
+    <div class="skill"><div class="num">07 / VISION</div><h3>多模态 / 视觉</h3><p>Qwen3-VL 图文问答、OpenCV 抽帧、YOLO11n 目标检测、ONNX</p><div class="ev">powerline-inspection · mAP50 0.961</div></div>
+    <div class="skill"><div class="num">08 / FULL-STACK</div><h3>全栈落地</h3><p>FastAPI、React、Vue3、Node / Express、TypeScript、MySQL / SQLite / Redis、Streamlit、Gradio、Electron</p><div class="ev">livestream-compliance-guard · mini-ai-demos · CMMS_Import_Audit_Case</div></div>
+    <div class="skill"><div class="num">09 / ENGINEERING</div><h3>工程化</h3><p>pytest、Docker、GitHub Actions CI、失败关闭与可观测性、dbt / Dagster</p><div class="ev">ecommerce-compliance-mcp · livestream-compliance-guard · citygrid</div></div>
+    <div class="skill"><div class="num">10 / KERNELS &amp; IC</div><h3>GPU 算子 / 数字 IC</h3><p>Triton、CUDA、PyTorch、OpenLane / OpenROAD、Verilog</p><div class="ev">triton-kernels · 21/21 · 9.51× · sky130-backend</div></div>
+    <div class="skill"><div class="num">11 / SIMULATION</div><h3>仿真 / 工业</h3><p>MuJoCo、PLC × SCARA（10 ms 扫描）、IEC 60909 短路、配电网规划</p><div class="ev">plc-robot-cell · auto-repair-mujoco · citygrid</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div><div class="section-label">06 / How I Work</div><h2>交付口径</h2></div>
+    <p>先把验收标准说清楚，再开始写；不用「差不多」结项。</p>
+  </div>
+  <div class="principles">
+    <div class="principle"><b>01</b><h3>先定边界</h3><p>哪些做、哪些不做、什么算通过，开工前写进文档。能力边界不藏，避免过度承诺。</p></div>
+    <div class="principle"><b>02</b><h3>三样交付</h3><p>可运行源码、部署与运维说明、跑通记录。测试、日志、截图和样例产物都留在项目里。</p></div>
+    <div class="principle"><b>03</b><h3>按里程碑</h3><p>远程协作，按阶段验收和结算；沟通与收款留在平台内，不做私下转账。</p></div>
+  </div>
+</section>
+
 <section class="closing">
-<div>
-<div class="section-label">07 / Contact</div>
-<h2>如果你在找一个人，把规则、模型和交付接起来。</h2>
-<p>可远程参与 AI 应用 / Agent、全栈与桌面、电气能源、技术产品类项目。先聊验收标准，再决定是否开始。</p>
-</div>
-<div class="closing-links">
-<div><a href="https://github.com/1ouxilisi" rel="noopener" target="_blank">github.com/1ouxilisi</a></div>
-<div>1401360873@qq.com</div>
-<div><a href="services.html">服务与报价</a> · <a href="rag-eval-audit.html">RAG 交付验收与回归评测</a> · <a href="rag-eval-article.html">RAG 评测避坑文章</a> · <a href="llm-serving-bench.html">LLM 服务压测实测</a></div>
-<div>云南 · 德宏</div>
-</div>
+  <div>
+    <div class="section-label">07 / Contact</div>
+    <h2>如果你在找一个人，把规则、模型和交付接起来。</h2>
+    <p>可远程参与 AI 应用 / Agent、评测与安全、合规网关、工程与产品类项目。先聊验收标准，再决定是否开始。</p>
+  </div>
+  <div class="closing-links">
+    <div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a></div>
+    <div>1401360873@qq.com</div>
+    <div><a href="services.html">服务与报价</a> · <a href="rag-eval-audit.html">RAG 交付验收</a> · <a href="llm-serving-bench.html">LLM 服务压测</a></div>
+    <div>云南 · 德宏 / 远程</div>
+  </div>
 </section>
 <footer>
-<span>张鸿鑫 · 欧西 / AI 应用与工程交付作品集</span>
-<span>2026.12 · github.com/1ouxilisi</span>
+  <span>张鸿鑫 · 欧西 / AI 应用与工程交付作品集</span>
+  <span>2026.12 · github.com/1ouxilisi</span>
 </footer>
 </div>
-<script>
-// 用 demo 自己的 /stats 证明它是活的：地址变了 publish-url 会改 data-api，这里只读它，不写死。
-// 「在线试用」的 href 指向固定跳转页 /go/rag/（PDF 里印的也是它），隧道换地址不会失效。
-(function () {
-  var link = document.getElementById('rag-live');
-  var count = document.getElementById('rag-count');
-  var state = document.getElementById('rag-state');
-  if (!link || !count || !state) return;
-  var base = (link.getAttribute('data-api') || '').replace(/\/$/, '');
-  if (!base) return;
-  fetch(base + '/stats', { signal: AbortSignal.timeout(4000) })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (s) {
-      if (!s) return;
-      if (!s.asks) { state.textContent = '在线 · 等待第一问'; return; }
-      count.textContent = '已答 ' + s.asks + ' 问';
-      count.parentNode.title = '累计统计，跨重启保留' + (s.since ? ' · 自 ' + String(s.since).slice(0, 10) : '');
-      var pct = Math.round((s.refusal_rate || 0) * 100);
-      state.textContent = '在线 · 平均 ' + s.avg_latency_s + 's · 拒答 ' + pct + '%';
-    })
-    .catch(function () { state.textContent = '演示当前离线 · 点开看仓库'; var tag = count.parentNode; if (tag) tag.textContent = 'DEMO · 8000 PASSAGES'; });
-})();
-</script>
 </body>
 </html>
