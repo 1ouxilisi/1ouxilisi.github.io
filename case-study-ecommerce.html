@@ -95,9 +95,9 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
     <h1>给直播话术加一道确定性合规预检门
       <span>ecommerce-compliance-mcp · 可自部署的电商直播话术合规网关</span>
     </h1>
-    <p class="lede">把“这句话能不能说”从人工逐条审核和不确定的模型判断，变成一套可复跑、可审计、可失败关闭的规则服务：REST / MCP 双入口，确定性规则，生产级鉴权、限流、审计证据链、启动期完整性预检、审计存储空间保护、审计写入与目录项落盘耐久保护、审计归档保留策略与签名保留清单、归档总字节预算与清单字节绑定。</p>
+    <p class="lede">把“这句话能不能说”从人工逐条审核和不确定的模型判断，变成一套可复跑、可审计、可失败关闭的规则服务：REST / MCP 双入口，确定性规则，生产级鉴权、限流、审计证据链、启动期完整性预检、审计存储空间保护、审计写入与目录项落盘耐久保护、审计归档保留策略与签名保留清单、归档总字节预算与清单字节绑定、按周期自动对账与调度健康看门狗。</p>
     <div class="chips">
-      <span class="chip">v0.16.0</span>
+      <span class="chip">v0.21.0</span>
       <span class="chip">Python · FastAPI · MCP</span>
       <span class="chip">24 组规则 · 385 词条 · 34 正则</span>
       <span class="chip">单机生产栈 · Docker · Caddy TLS</span>
@@ -220,7 +220,7 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
       <div class="card">
         <span class="tag">03 · FAIL CLOSED</span>
         <h3>审计损坏、磁盘将满或落盘失败时不带病运行</h3>
-        <p>v0.16.0 增加审计归档总字节预算与签名保留清单字节绑定（<code>AUDIT_RETENTION_MAX_BYTES</code>，默认 0 关闭；要求 <code>AUDIT_MAX_BYTES&gt;0</code> 且预算 <code>&gt;= AUDIT_MAX_BYTES</code>，否则生产启动拒绝；超预算按最旧归档段裁剪，至少保留最新 1 段，单段超预算时标记 <code>retention_over_budget=true</code>）：签名保留清单绑定 <code>policy_max_bytes</code> 与 <code>retained_bytes</code>，校验时核对活动段实际字节数，不一致报 <code>retention active segments size mismatch</code> 并失败关闭；兼容旧 v0.15 清单并在下一次轮转/对账自动升级。同时保留 v0.15.0 归档保留策略、v0.14.0 目录项 <code>fsync</code>、v0.13.0 每条记录 <code>flush</code> + <code>fsync</code>、v0.12.0 的 <code>AUDIT_MIN_FREE_BYTES</code>（默认 64 MiB 保留阈值）与 v0.11.0 的 <code>AUDIT_VERIFY_ON_START</code> 启动期审计链全量预检。</p>
+        <p>v0.21.0 把审计保留从“手动对账”推进到可观测的运行时自维护：<code>AUDIT_RETENTION_AUTO_INTERVAL_SECONDS</code> 按周期自动对账，<code>AUDIT_RETENTION_AUTO_OVERDUE_GRACE_SECONDS</code>（默认 300s）驱动健康看门狗；调度线程停止或超过截止时间 + 宽限期未完成时 <code>auto_retention_scheduler_degraded=true</code>，<code>/healthz</code> 降级、<code>/readyz</code> 返回 503，下一周期成功或恢复运行后自动恢复；<code>/api/v1/audit/status</code> 新增 8 个看门狗字段，<code>/metrics</code> 新增 4 个指标，且状态 / 健康读取不再被审计锁阻塞。此前 v0.20.0 周期自动对账、v0.19.0 手动对账接口、v0.18.0 段数策略签名绑定与只读计划预览、v0.17.0 年龄上限与启动期即时收敛、v0.16.0 字节预算绑定继续保留。</p>
       </div>
       <div class="card">
         <span class="tag">04 · OPERABLE</span>
@@ -231,17 +231,17 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">04</span><h2>实测结果</h2><span class="note">v0.16.0 · 2026-12-29 · SELF-HOSTED</span></div>
+    <div class="sec-head"><span class="num">04</span><h2>实测结果</h2><span class="note">v0.21.0 · 2026-12-30 · SELF-HOSTED</span></div>
     <div class="metrics">
-      <div class="metric good"><div class="big">442</div><div class="label">TESTS PASSED</div><div class="sub">全量测试，单机生产栈 v0.16.0</div></div>
+      <div class="metric good"><div class="big">488</div><div class="label">TESTS PASSED</div><div class="sub">全量测试，单机生产栈 v0.21.0</div></div>
       <div class="metric good"><div class="big">95/95</div><div class="label">RULE BENCHMARK</div><div class="sub">高危 51/51 · 干净误报 0/35</div></div>
-      <div class="metric good"><div class="big">24/24</div><div class="label">TLS SMOKE</div><div class="sub">API / MCP / Caddy 生产入口</div></div>
-      <div class="metric good"><div class="big">16/16</div><div class="label">BYTE BUDGET</div><div class="sub">归档字节预算实机验收 · 清单字节绑定</div></div>
+      <div class="metric good"><div class="big">30/30</div><div class="label">TLS SMOKE</div><div class="sub">API / MCP / Caddy 生产入口</div></div>
+      <div class="metric good"><div class="big">10/10</div><div class="label">WATCHDOG</div><div class="sub">自动调度看门狗实机验收 · 超时降级与恢复</div></div>
     </div>
     <div class="metrics" style="margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))">
       <div class="metric"><div class="big">500 × 20</div><div class="label">LOAD TEST</div><div class="sub">500 请求 / 并发 20 / 0 失败</div></div>
-      <div class="metric"><div class="big">92.11</div><div class="label">REQ/S</div><div class="sub">p50 185.396ms · p95 259.413ms</div></div>
-      <div class="metric"><div class="big">p99 286.603ms</div><div class="label">TAIL LATENCY</div><div class="sub">临时放宽限流后验收，测完恢复默认 60/min</div></div>
+      <div class="metric"><div class="big">77.53</div><div class="label">REQ/S</div><div class="sub">p50 224.452ms · p95 256.247ms</div></div>
+      <div class="metric"><div class="big">p99 515.254ms</div><div class="label">TAIL LATENCY</div><div class="sub">临时放宽限流后验收，测完恢复默认 60/min</div></div>
     </div>
     <div class="note-box">
       <b>口径说明：</b>95 条是仓库内自建规则层评测，不等同于第三方独立评测；规则层不覆盖语义暗示与多语种；合规结果不构成法律意见；当前为单机部署，SQLite 限流不是跨主机分布式限流。
@@ -264,9 +264,9 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
       <div class="links">
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 <span>CODE ↗</span></a>
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/BENCHMARK.md" target="_blank" rel="noopener">规则评测报告 <span>BENCHMARK.md ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/prod-smoke-v0.16.0.json" target="_blank" rel="noopener">生产 TLS 冒烟记录 <span>SMOKE JSON ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/live-retention-bytes-v0.16.0.json" target="_blank" rel="noopener">归档字节预算实机验收 <span>RETENTION JSON ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/load-test-v0.16.0-500x20.json" target="_blank" rel="noopener">负载测试记录 <span>LOAD JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/prod-smoke-v0.21.0.json" target="_blank" rel="noopener">生产 TLS 冒烟记录 <span>SMOKE JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/live-retention-watchdog-v0.21.0.json" target="_blank" rel="noopener">自动调度看门狗实机验收 <span>WATCHDOG JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/load-test-v0.21.0-500x20.json" target="_blank" rel="noopener">负载测试记录 <span>LOAD JSON ↗</span></a>
       </div>
     </div>
   </section>
@@ -307,7 +307,7 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
 
   <footer>
     <span>张鸿鑫 · 欧西 / AI 应用与工程交付</span>
-    <span>Case Study · ecommerce-compliance-mcp v0.16.0 · 2026.12</span>
+    <span>Case Study · ecommerce-compliance-mcp v0.21.0 · 2026.12</span>
   </footer>
 </div>
 <script>

@@ -156,7 +156,7 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="stat"><b>5</b><span>核心项目 · 可复跑</span></div>
       <div class="stat"><b>30/30</b><span>Agent 任务</span></div>
       <div class="stat"><b>46/46</b><span>RAG Recall@5</span></div>
-      <div class="stat"><b>442</b><span>合规网关 tests</span></div>
+      <div class="stat"><b>488</b><span>合规网关 tests</span></div>
     </div>
     <div class="contact">
       <div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a></div>
@@ -214,8 +214,8 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="kicker"><b>C</b> · 完整生产系统 · 工程纵深</div>
       <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp ↗</a></h3>
       <p class="sub">直播电商话术合规网关 · REST / MCP</p>
-      <p>确定性规则 24 组 / 385 词条 / 34 正则 + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭；v0.16.0 增加审计归档总字节预算与签名清单字节绑定（AUDIT_RETENTION_MAX_BYTES，默认 0 关闭；超预算按最旧归档段裁剪，清单签名绑定 policy_max_bytes / retained_bytes，活动段字节不一致失败关闭），并保留 v0.15.0 归档保留策略与签名保留清单、目录项 fsync、每条记录 fsync、审计存储空间保护与启动期审计链完整性预检。</p>
-      <div class="metric-line">规则评测 95/95 · 442 passed · 生产冒烟 24/24</div>
+      <p>确定性规则 24 组 / 385 词条 / 34 正则 + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭；v0.21.0 增加审计保留周期自动对账与调度健康看门狗（AUDIT_RETENTION_AUTO_INTERVAL_SECONDS / AUDIT_RETENTION_AUTO_OVERDUE_GRACE_SECONDS，超时降级、恢复自愈），并保留段数 / 字节预算 / 年龄保留、签名保留清单、只读计划预览与启动期收敛。</p>
+      <div class="metric-line">规则评测 95/95 · 488 passed · 生产冒烟 30/30</div>
     </div>
   </div>
 </section>
@@ -285,12 +285,12 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
     </article>
     <article class="core-card">
       <div>
-        <div class="kicker">05 · 生产系统 / 合规网关 · v0.16.0</div>
+        <div class="kicker">05 · 生产系统 / 合规网关 · v0.21.0</div>
         <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp</a></h3>
         <p class="sub">自部署电商直播话术合规预检网关 · 确定性规则 + REST / MCP</p>
       </div>
-      <div class="side"><b>442 passed</b><span>规则评测 95/95 · 冒烟 24/24</span></div>
-      <p class="desc">规则库 v1.7（24 组 / 385 词条 / 34 正则）+ 多租户鉴权与限流 + 哈希链 / Ed25519 审计与离线证据链；v0.16.0 增加审计归档总字节预算与签名清单字节绑定（AUDIT_RETENTION_MAX_BYTES，默认 0 关闭；超预算按最旧归档段裁剪，裁剪前原子写入带签名的保留清单并绑定 policy_max_bytes / retained_bytes，校验 / 查询 / 证据包与离线校验按清单基线验证，活动段字节不一致或篡改失败关闭），并保留 v0.15.0 归档保留策略、v0.14.0 目录项 fsync、v0.13.0 每条记录 fsync、v0.12.0 审计存储空间保护与 v0.11.0 启动期审计链完整性预检。单机生产栈验收：95/95（高危 51/51、误报 0/35）、442 passed、TLS 冒烟 24/24、字节预算实机验收 16/16、500 请求并发 20 零失败、p95 259.413ms、92.11 req/s。</p>
+      <div class="side"><b>488 passed</b><span>规则评测 95/95 · 冒烟 30/30</span></div>
+      <p class="desc">规则库 v1.7（24 组 / 385 词条 / 34 正则）+ 多租户鉴权与限流 + 哈希链 / Ed25519 审计与离线证据链；v0.21.0 增加审计保留周期自动对账与调度健康看门狗（超时降级 /readyz，恢复后自动恢复，新增 8 个 status 字段与 4 个指标，观测接口不被审计锁阻塞），并保留段数 / 字节预算 / 年龄保留、签名保留清单、只读计划预览与启动期收敛。单机生产栈验收：95/95（高危 51/51、误报 0/35）、488 passed、TLS 冒烟 30/30、看门狗实机验收 10/10、500 请求并发 20 零失败、p95 256.247ms、77.53 req/s。</p>
       <div class="links">
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
         <a href="case-study-ecommerce.html">一页 Case Study ↗</a>
