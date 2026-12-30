@@ -156,7 +156,7 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="stat"><b>5</b><span>核心项目 · 可复跑</span></div>
       <div class="stat"><b>30/30</b><span>Agent 任务</span></div>
       <div class="stat"><b>46/46</b><span>RAG Recall@5</span></div>
-      <div class="stat"><b>488</b><span>合规网关 tests</span></div>
+      <div class="stat"><b>507</b><span>合规网关 tests</span></div>
     </div>
     <div class="contact">
       <div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a></div>
@@ -207,15 +207,15 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <h3><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">rag-agent-redteam-lab ↗</a></h3>
       <p class="sub">RAG + Agent 间接注入红队靶场 · rag-guard</p>
       <p>24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 117/240 = 48.8% → 白名单 / 叠层 / 读侧脱敏 0%。</p>
-      <div class="metric-line">v1.12.0 · 309 离线测试 + CI · Wilson 95% CI</div>
+      <div class="metric-line">v1.12.0 / rag-guard v1.4.0 · 331 离线测试 + CI · Wilson 95% CI</div>
       <p class="sub" style="margin-top:10px">同线：<a href="https://github.com/1ouxilisi/llmsec" style="color:var(--blue)">llmsec</a> · <a href="https://github.com/1ouxilisi/eval-kit" style="color:var(--blue)">eval-kit</a> · <a href="https://github.com/1ouxilisi/app-privacy-checker" style="color:var(--blue)">app-privacy-checker</a> · <a href="https://github.com/1ouxilisi/ai-security-agent-platform" style="color:var(--blue)">ai-security-agent-platform</a></p>
     </div>
     <div class="line-card">
       <div class="kicker"><b>C</b> · 完整生产系统 · 工程纵深</div>
       <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp ↗</a></h3>
       <p class="sub">直播电商话术合规网关 · REST / MCP</p>
-      <p>确定性规则 24 组 / 385 词条 / 34 正则 + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭；v0.21.0 增加审计保留周期自动对账与调度健康看门狗（AUDIT_RETENTION_AUTO_INTERVAL_SECONDS / AUDIT_RETENTION_AUTO_OVERDUE_GRACE_SECONDS，超时降级、恢复自愈），并保留段数 / 字节预算 / 年龄保留、签名保留清单、只读计划预览与启动期收敛。</p>
-      <div class="metric-line">规则评测 95/95 · 488 passed · 生产冒烟 30/30</div>
+      <p>确定性规则 24 组 / 385 词条 / 34 正则 + 防篡改审计链 + 见证 / 透明日志 + 共享 SQLite 限流与失败关闭；v0.24.0 为自动对账调度增加随机抖动与连续失败指数退避（AUDIT_RETENTION_AUTO_JITTER_SECONDS / AUDIT_RETENTION_AUTO_BACKOFF_MAX_SECONDS），并延续 v0.23.0 全路径统一锁超时预算与分阶段锁等待观测、v0.22.0 有界锁等待、v0.21.0 调度健康看门狗，以及段数 / 字节预算 / 年龄保留、签名保留清单、只读计划预览与启动期收敛。</p>
+      <div class="metric-line">规则评测 95/95 · 507 passed · 生产冒烟 30/30</div>
     </div>
   </div>
 </section>
@@ -258,12 +258,12 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
     </article>
     <article class="core-card">
       <div>
-        <div class="kicker">03 · LLM 安全 / 红队靶场 · v1.12.0</div>
+        <div class="kicker">03 · LLM 安全 / 红队靶场 · v1.12.0 / rag-guard v1.4.0</div>
         <h3><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">rag-agent-redteam-lab</a></h3>
         <p class="sub">RAG + Agent 间接注入红队靶场 + rag-guard 生产防护包</p>
       </div>
       <div class="side"><b>48.8% → 0%</b><span>无防御 → 叠层防御</span></div>
-      <p class="desc">24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）：无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；路径白名单、读侧脱敏、结构化出口白名单把外带压到 0%。含 Wilson 95% CI、Fisher 检验、SARIF 导出、回归门禁与 CodeQL 0 告警。</p>
+      <p class="desc">24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）：无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；路径白名单、读侧脱敏、结构化出口白名单把外带压到 0%。含 Wilson 95% CI、Fisher 检验、SARIF 导出、回归门禁与 CodeQL 0 告警。另含 rag-guard v1.4.0 生产防护包：MCP 工具清单投毒扫描与已审核清单指纹固定（语义漂移阻断）、331 条离线单测、705 条对抗性模糊测试。</p>
       <div class="links">
         <a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
         <a href="https://github.com/1ouxilisi/rag-agent-redteam-lab/releases/tag/v1.12.0" target="_blank" rel="noopener">v1.12.0 Release ↗</a>
@@ -285,12 +285,12 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
     </article>
     <article class="core-card">
       <div>
-        <div class="kicker">05 · 生产系统 / 合规网关 · v0.21.0</div>
+        <div class="kicker">05 · 生产系统 / 合规网关 · v0.24.0</div>
         <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp</a></h3>
         <p class="sub">自部署电商直播话术合规预检网关 · 确定性规则 + REST / MCP</p>
       </div>
-      <div class="side"><b>488 passed</b><span>规则评测 95/95 · 冒烟 30/30</span></div>
-      <p class="desc">规则库 v1.7（24 组 / 385 词条 / 34 正则）+ 多租户鉴权与限流 + 哈希链 / Ed25519 审计与离线证据链；v0.21.0 增加审计保留周期自动对账与调度健康看门狗（超时降级 /readyz，恢复后自动恢复，新增 8 个 status 字段与 4 个指标，观测接口不被审计锁阻塞），并保留段数 / 字节预算 / 年龄保留、签名保留清单、只读计划预览与启动期收敛。单机生产栈验收：95/95（高危 51/51、误报 0/35）、488 passed、TLS 冒烟 30/30、看门狗实机验收 10/10、500 请求并发 20 零失败、p95 256.247ms、77.53 req/s。</p>
+      <div class="side"><b>507 passed</b><span>规则评测 95/95 · 冒烟 30/30</span></div>
+      <p class="desc">规则库 v1.7（24 组 / 385 词条 / 34 正则）+ 多租户鉴权与限流 + 哈希链 / Ed25519 审计与离线证据链；v0.24.0 为自动对账调度增加随机抖动与连续失败指数退避（抖动 / 退避上限各新增 5 个 status 字段与 5 个指标），并延续 v0.23.0 全路径统一锁超时预算与分阶段锁等待观测、v0.22.0 有界锁等待、v0.21.0 调度健康看门狗，以及段数 / 字节预算 / 年龄保留、签名保留清单、只读计划预览与启动期收敛。单机生产栈验收：95/95（高危 51/51、误报 0/35）、507 passed、TLS 冒烟 30/30、调度抖动与退避实机验收 10/10、500 请求并发 20 零失败、p95 317.795ms、69.15 req/s。</p>
       <div class="links">
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
         <a href="case-study-ecommerce.html">一页 Case Study ↗</a>
