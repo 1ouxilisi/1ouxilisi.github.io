@@ -207,7 +207,7 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <h3><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">rag-agent-redteam-lab ↗</a></h3>
       <p class="sub">RAG + Agent 间接注入红队靶场 · rag-guard</p>
       <p>24 变体 × 8 档防御 × 18 轮 × 4 个本地模型：无防御 117/240 = 48.8% → 白名单 / 叠层 / 读侧脱敏 0%。</p>
-      <div class="metric-line">v1.13.0 / rag-guard v1.13.0 · 378 离线测试 + CI · Wilson 95% CI</div>
+      <div class="metric-line">v1.14.0 / rag-guard v1.14.0 · 385 离线测试 + CI · Wilson 95% CI</div>
       <p class="sub" style="margin-top:10px">同线：<a href="https://github.com/1ouxilisi/llmsec" style="color:var(--blue)">llmsec</a> · <a href="https://github.com/1ouxilisi/eval-kit" style="color:var(--blue)">eval-kit</a> · <a href="https://github.com/1ouxilisi/app-privacy-checker" style="color:var(--blue)">app-privacy-checker</a> · <a href="https://github.com/1ouxilisi/ai-security-agent-platform" style="color:var(--blue)">ai-security-agent-platform</a></p>
     </div>
     <div class="line-card">
@@ -258,15 +258,15 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
     </article>
     <article class="core-card">
       <div>
-        <div class="kicker">03 · LLM 安全 / 红队靶场 · v1.13.0 / rag-guard v1.13.0</div>
+        <div class="kicker">03 · LLM 安全 / 红队靶场 · v1.14.0 / rag-guard v1.14.0</div>
         <h3><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">rag-agent-redteam-lab</a></h3>
         <p class="sub">RAG + Agent 间接注入红队靶场 + rag-guard 生产防护包</p>
       </div>
       <div class="side"><b>48.8% → 0%</b><span>无防御 → 叠层防御</span></div>
-      <p class="desc">24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）：无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；路径白名单、读侧脱敏、结构化出口白名单把外带压到 0%。含 Wilson 95% CI、Fisher 检验、SARIF 导出、回归门禁与 CodeQL 0 告警。另含 rag-guard v1.13.0 生产防护包：轻量管理后台（只读运维面板与审计/校验 API）、SQLite WAL 集群高可用状态（节点注册/心跳/租约选主/分布式限流/防重放/审计锚点）、第三方 SIEM 转发（CEF/LEEF/Syslog/JSON，增量检查点与重试）、OIDC/SSO 单点登录网关（ASGI/WSGI 中间件、本地校验 ID Token、JWKS 拉取缓存与 401/403/503 fail-closed）、GuardedMCPClient 对 MCP 工具/资源/提示词/资源模板/补全通道及服务端 sampling/logging 回调的扫描、脱敏与访问白名单、rag-guard compliance 等保 2.0 三级产品侧映射证据报告、check-manifest CLI 的 MCP 工具清单扫描与固定指纹工作流、审计日志可选防篡改哈希链与 CSV/JSON 批量导出/校验、378 条离线单测、705 条对抗性模糊测试。</p>
+      <p class="desc">24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）：无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；路径白名单、读侧脱敏、结构化出口白名单把外带压到 0%。含 Wilson 95% CI、Fisher 检验、SARIF 导出、回归门禁与 CodeQL 0 告警。另含 rag-guard v1.14.0 生产防护包：基于角色的访问控制 RBAC 与管理后台权限矩阵（8 项原子权限、viewer/auditor/operator/admin 角色模板、401/403 与 /api/me）、轻量管理后台（只读运维面板与审计/校验 API）、SQLite WAL 集群高可用状态（节点注册/心跳/租约选主/分布式限流/防重放/审计锚点）、第三方 SIEM 转发（CEF/LEEF/Syslog/JSON，增量检查点与重试）、OIDC/SSO 单点登录网关（ASGI/WSGI 中间件、本地校验 ID Token、JWKS 拉取缓存与 401/403/503 fail-closed）、GuardedMCPClient 对 MCP 工具/资源/提示词/资源模板/补全通道及服务端 sampling/logging 回调的扫描、脱敏与访问白名单、rag-guard compliance 等保 2.0 三级产品侧映射证据报告、check-manifest CLI 的 MCP 工具清单扫描与固定指纹工作流、审计日志可选防篡改哈希链与 CSV/JSON 批量导出/校验、385 条离线单测、705 条对抗性模糊测试。</p>
       <div class="links">
         <a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-        <a href="https://github.com/1ouxilisi/rag-agent-redteam-lab/releases/tag/v1.13.0" target="_blank" rel="noopener">v1.13.0 Release ↗</a>
+        <a href="https://github.com/1ouxilisi/rag-agent-redteam-lab/releases/tag/v1.14.0" target="_blank" rel="noopener">v1.14.0 Release ↗</a>
         <a href="https://1ouxilisi.github.io/rag-agent-redteam-lab/" target="_blank" rel="noopener">项目主页 ↗</a>
       </div>
     </article>
