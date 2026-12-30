@@ -7,19 +7,19 @@
 <link rel="canonical" href="https://1ouxilisi.github.io/eval.html"/>
 <meta name="theme-color" content="#12161c"/>
 <title>张鸿鑫 · 欧西｜LLM 评测 / AI 安全作品集</title>
-<meta name="description" content="LLM 评测与 AI 安全项目：339 条离线测试的红队靶场、652 项自检的 llmsec 网关、可复跑评测结果与能力边界。"/>
+<meta name="description" content="LLM 评测与 AI 安全项目：352 条离线测试的红队靶场、652 项自检的 llmsec 网关、可复跑评测结果与能力边界。"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="张鸿鑫 · Hongxin Zhang"/>
 <meta property="og:locale" content="zh_CN"/>
 <meta property="og:title" content="张鸿鑫 · 欧西｜LLM 评测 / AI 安全作品集"/>
-<meta property="og:description" content="LLM 评测与 AI 安全项目：339 条离线测试的红队靶场、652 项自检的 llmsec 网关、可复跑评测结果与能力边界。"/>
+<meta property="og:description" content="LLM 评测与 AI 安全项目：352 条离线测试的红队靶场、652 项自检的 llmsec 网关、可复跑评测结果与能力边界。"/>
 <meta property="og:url" content="https://1ouxilisi.github.io/eval.html"/>
 <meta property="og:image" content="https://1ouxilisi.github.io/assets/og-cover.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="张鸿鑫 · 欧西｜LLM 评测 / AI 安全作品集"/>
-<meta name="twitter:description" content="LLM 评测与 AI 安全项目：339 条离线测试的红队靶场、652 项自检的 llmsec 网关、可复跑评测结果与能力边界。"/>
+<meta name="twitter:description" content="LLM 评测与 AI 安全项目：352 条离线测试的红队靶场、652 项自检的 llmsec 网关、可复跑评测结果与能力边界。"/>
 <meta name="twitter:image" content="https://1ouxilisi.github.io/assets/og-cover.png"/>
 <style>
 :root{--paper:#f4f1ea;--card:#fffdf8;--ink:#12161c;--muted:#626a76;--line:#d9d3c7;--blue:#2457d6;--rust:#a9542f;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif}
@@ -105,9 +105,9 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);display
   <div class="card">
     <div class="kick"><b>03</b>AI 安全 / 提示注入红队</div>
     <h3>rag-agent-redteam-lab</h3>
-    <div class="sub">RAG + Agent 提示注入红队实验 · 离线可复跑 · v1.12.0 / rag-guard v1.6.0</div>
-    <p class="desc">24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）。无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；路径白名单、读侧脱敏、结构化出口白名单才防得住。v1.12.0 / rag-guard v1.6.0：339 条离线测试（241 条 rag-guard 生产工具）、705 条对抗性模糊测试、check-manifest CLI 的 MCP 工具清单扫描与固定指纹工作流、审计日志可选防篡改哈希链与 CSV/JSON 批量导出/校验、MCP 工具清单投毒扫描与已审核清单指纹固定、十五引擎适配层、eval-compare/v1 回归门禁（SARIF、BH 校正、Newcombe–Wilson 95% CI）。</p>
-    <div class="metrics"><div class="metric"><b>87.9%</b><span>无防御越界读取</span></div><div class="metric"><b>48.8%</b><span>无防御全链外带</span></div><div class="metric"><b>339</b><span>离线测试</span></div></div>
+    <div class="sub">RAG + Agent 提示注入红队实验 · 离线可复跑 · v1.12.0 / rag-guard v1.9.0</div>
+    <p class="desc">24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）。无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；路径白名单、读侧脱敏、结构化出口白名单才防得住。v1.12.0 / rag-guard v1.9.0：352 条离线测试（254 条 rag-guard 生产工具）、705 条对抗性模糊测试、GuardedMCPClient 对 MCP 工具/资源/提示词通道的防护与访问白名单、rag-guard compliance 等保 2.0 三级产品侧映射证据报告、check-manifest CLI、审计日志可选防篡改哈希链与 CSV/JSON 批量导出/校验、十五引擎适配层、eval-compare/v1 回归门禁（SARIF、BH 校正、Newcombe–Wilson 95% CI）。</p>
+    <div class="metrics"><div class="metric"><b>87.9%</b><span>无防御越界读取</span></div><div class="metric"><b>48.8%</b><span>无防御全链外带</span></div><div class="metric"><b>352</b><span>离线测试</span></div></div>
     <div class="links"><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab/releases/tag/v1.12.0" target="_blank" rel="noopener">v1.12.0 ↗</a><a href="https://1ouxilisi.github.io/rag-agent-redteam-lab/" target="_blank" rel="noopener">项目主页 ↗</a></div>
   </div>
   <div class="card">
@@ -145,9 +145,9 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);display
   <div class="card">
     <div class="kick"><b>08</b>合规评测 / 规则 + 审计链</div>
     <h3>ecommerce-compliance-mcp</h3>
-    <div class="sub">直播电商话术合规网关 · 确定性规则 + REST / MCP · v0.24.0</div>
-    <p class="desc">面向中文直播电商话术的确定性规则网关：规则库 v1.7（24 组 / 385 词条 / 34 正则）、REST / MCP 双入口、哈希链 / Ed25519 审计链与离线证据链、失败关闭；v0.24.0 为自动对账调度增加随机抖动与连续失败指数退避（5 个 status 字段与 5 个指标），并延续 v0.23.0 全路径统一锁超时预算与分阶段锁等待观测、v0.22.0 有界锁等待、v0.21.0 调度健康看门狗，以及段数策略签名绑定、只读保留计划预览、年龄上限与启动期收敛。早期版本为 livestream-compliance-guard。</p>
-    <div class="metrics"><div class="metric"><b>507</b><span>项 pytest</span></div><div class="metric"><b>95/95</b><span>条规则层评测</span></div><div class="metric"><b>30/30</b><span>TLS 冒烟</span></div></div>
+    <div class="sub">直播电商话术合规网关 · 确定性规则 + REST / MCP · v0.26.0</div>
+    <p class="desc">面向中文直播电商话术的确定性规则网关：规则库 v1.7（24 组 / 385 词条 / 34 正则）、REST / MCP 双入口、哈希链 / Ed25519 审计链与离线证据链、失败关闭；v0.26.0 为自动对账调度增加运行时暂停/恢复控制（5 个状态字段与 3 个指标），并延续 v0.25.0 运行历史与恢复观测、v0.24.0 随机抖动与指数退避、v0.23.0 统一锁超时预算、v0.22.0 有界锁等待、v0.21.0 调度健康看门狗，以及段数策略签名绑定、只读保留计划预览、年龄上限与启动期收敛。早期版本为 livestream-compliance-guard。</p>
+    <div class="metrics"><div class="metric"><b>519</b><span>项 pytest</span></div><div class="metric"><b>95/95</b><span>条规则层评测</span></div><div class="metric"><b>31/31</b><span>TLS 冒烟</span></div></div>
     <div class="links"><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="case-study-ecommerce.html">一页 Case Study ↗</a><a href="https://github.com/1ouxilisi/livestream-compliance-guard" target="_blank" rel="noopener">早期版本 livestream-compliance-guard ↗</a></div>
   </div>
   <div class="card">
