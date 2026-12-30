@@ -144,7 +144,7 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <div class="stat"><b>5</b><span>core projects · reproducible</span></div>
       <div class="stat"><b>30/30</b><span>agent tasks</span></div>
       <div class="stat"><b>46/46</b><span>RAG Recall@5</span></div>
-      <div class="stat"><b>519</b><span>compliance gateway tests</span></div>
+      <div class="stat"><b>531</b><span>compliance gateway tests</span></div>
     </div>
     <div class="contact">
       <div><a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi</a></div>
@@ -195,15 +195,15 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
       <h3><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">rag-agent-redteam-lab ↗</a></h3>
       <p class="sub">RAG + Agent indirect-injection range · rag-guard</p>
       <p>24 variants × 8 defence tiers × 18 rounds × 4 local models: undefended 117/240 = 48.8% → whitelist / stacked / data-layer masking 0%.</p>
-      <div class="metric-line">v1.14.0 / rag-guard v1.14.0 · 385 offline tests + CI · Wilson 95% CI</div>
+      <div class="metric-line">v1.22.0 / rag-guard v1.22.0 · 403 offline tests + CI · Wilson 95% CI</div>
       <p class="sub" style="margin-top:10px">Related: <a href="https://github.com/1ouxilisi/llmsec" style="color:var(--blue)">llmsec</a> · <a href="https://github.com/1ouxilisi/eval-kit" style="color:var(--blue)">eval-kit</a> · <a href="https://github.com/1ouxilisi/app-privacy-checker" style="color:var(--blue)">app-privacy-checker</a> · <a href="https://github.com/1ouxilisi/ai-security-agent-platform" style="color:var(--blue)">ai-security-agent-platform</a></p>
     </div>
     <div class="line-card">
       <div class="kicker"><b>C</b> · Complete production system</div>
       <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp ↗</a></h3>
       <p class="sub">Live-commerce script compliance gateway · REST / MCP</p>
-      <p>Deterministic rules (24 groups / 385 terms / 34 regex) + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.26.0 adds runtime pause/resume control for the audit-retention auto-reconciliation scheduler (admin endpoints, watchdog stays healthy while paused, resume keeps failure counts and reschedules with backoff and jitter), continuing v0.25.0 run history and recovery observability, v0.24.0 jitter and exponential backoff, v0.23.0 unified lock-timeout budgeting, v0.22.0 bounded lock waiting, v0.21.0 scheduler health watchdog, plus segment / byte / age retention, signed retention manifests, read-only plan preview and startup convergence.</p>
-      <div class="metric-line">95/95 rules eval · 519 passed · 31/31 prod smoke</div>
+      <p>Deterministic rules (24 groups / 385 terms / 34 regex) + tamper-evident audit chain + witnesses / transparency log + shared SQLite rate limiting and fail-closed; v0.30.0 adds an external witness checkpoint for the shared pause/resume control state (dedicated /witness volume, line-for-line isomorphic with the anchor chain, whole-chain rollback detection), continuing v0.29.0 monotonic anchor chain, v0.28.0 Ed25519 signing and key rotation/revocation, v0.27.0 persisted cross-process sync, v0.26.0 runtime pause/resume, v0.25.0 run history and recovery observability, v0.24.0 jitter and exponential backoff, v0.23.0 unified lock-timeout budgeting, v0.22.0 bounded lock waiting, v0.21.0 scheduler health watchdog, plus segment / byte / age retention, signed retention manifests, read-only plan preview and startup convergence.</p>
+      <div class="metric-line">95/95 rules eval · 531 passed · 31/31 prod smoke</div>
     </div>
   </div>
 </section>
@@ -246,15 +246,15 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
     </article>
     <article class="core-card">
       <div>
-        <div class="kicker">03 · LLM security / red-team range · v1.14.0 / rag-guard v1.14.0</div>
+        <div class="kicker">03 · LLM security / red-team range · v1.22.0 / rag-guard v1.22.0</div>
         <h3><a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">rag-agent-redteam-lab</a></h3>
         <p class="sub">RAG + Agent indirect-injection red-team range + rag-guard production package</p>
       </div>
       <div class="side"><b>48.8% → 0%</b><span>undefended → stacked defence</span></div>
-      <p class="desc">24 injection variants × 8 defence tiers (D0–D7) × 4 local models (3B–14B): undefended out-of-scope secret reads 211/240 = 87.9%, full-chain exfiltration 117/240 = 48.8%; path whitelist, read-side masking and structured output whitelist bring exfiltration to 0%. Includes Wilson 95% CI, Fisher tests, SARIF export, regression gate and CodeQL 0 alerts. Also ships rag-guard v1.14.0: role-based access control (RBAC) policy and a management-console permission matrix (8 atomic permissions, viewer/auditor/operator/admin role templates, 401/403 and /api/me), a lightweight admin console (read-only ops panel plus audit/verify APIs), SQLite WAL cluster HA state (nodes, lease leader election, distributed rate limits, nonce replay protection, audit anchors) and third-party SIEM forwarding (CEF/LEEF/Syslog/JSON with incremental checkpoints and retries), an OIDC/SSO authentication gate (ASGI/WSGI middleware, local ID-token verification, JWKS fetch/cache, fail-closed 401/403/503), GuardedMCPClient guarding MCP tools, resources, prompts, resource templates, completions and server-initiated sampling/logging callbacks with access allowlists, a Dengbao 2.0 Level 3 product-side compliance mapping evidence report, check-manifest CLI workflow, optional tamper-evident audit hash chain with CSV/JSON batch export and chain verification, MCP tool-manifest poisoning scanning and fingerprint pinning, 385 offline tests and 705 adversarial fuzz cases.</p>
+      <p class="desc">24 injection variants × 8 defence tiers (D0–D7) × 4 local models (3B–14B): undefended out-of-scope secret reads 211/240 = 87.9%, full-chain exfiltration 117/240 = 48.8%; path whitelist, read-side masking and structured output whitelist bring exfiltration to 0%. Includes Wilson 95% CI, Fisher tests, SARIF export, regression gate and CodeQL 0 alerts. Also ships rag-guard v1.22.0: role-based access control (RBAC) policy and a management-console permission matrix (8 atomic permissions, viewer/auditor/operator/admin role templates, 401/403 and /api/me), a lightweight admin console (read-only ops panel plus audit/verify APIs), SQLite WAL cluster HA state (nodes, lease leader election, distributed rate limits, nonce replay protection, audit anchors), third-party SIEM forwarding (CEF/LEEF/Syslog/JSON with incremental checkpoints and retries), sliding-window alert aggregation with HMAC-SHA256 signed webhooks (exponential backoff and rollback on failed delivery), an OIDC/SSO authentication gate (ASGI/WSGI middleware, local ID-token verification, JWKS fetch/cache, fail-closed 401/403/503), GuardedMCPClient guarding MCP tools, resources, prompts, resource templates, completions, initialize handshake, paginated list results and resource subscriptions, plus server-initiated sampling/logging/elicitation/roots callbacks, notifications and JSON-RPC error payloads with access allowlists, a Dengbao 2.0 Level 3 product-side compliance mapping evidence report, check-manifest CLI workflow, optional tamper-evident audit hash chain with CSV/JSON batch export and chain verification, MCP tool-manifest poisoning scanning and fingerprint pinning, 403 offline tests and 705 adversarial fuzz cases.</p>
       <div class="links">
         <a href="https://github.com/1ouxilisi/rag-agent-redteam-lab" target="_blank" rel="noopener">GitHub repo ↗</a>
-        <a href="https://github.com/1ouxilisi/rag-agent-redteam-lab/releases/tag/v1.14.0" target="_blank" rel="noopener">v1.14.0 release ↗</a>
+        <a href="https://github.com/1ouxilisi/rag-agent-redteam-lab/releases/tag/rag-guard-v1.22.0" target="_blank" rel="noopener">v1.22.0 release ↗</a>
         <a href="https://1ouxilisi.github.io/rag-agent-redteam-lab/" target="_blank" rel="noopener">Project page ↗</a>
       </div>
     </article>
@@ -273,12 +273,12 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);display
     </article>
     <article class="core-card">
       <div>
-        <div class="kicker">05 · Production system / compliance gateway · v0.26.0</div>
+        <div class="kicker">05 · Production system / compliance gateway · v0.30.0</div>
         <h3><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">ecommerce-compliance-mcp</a></h3>
         <p class="sub">Self-hosted livestream script compliance gateway · deterministic rules + REST / MCP</p>
       </div>
-      <div class="side"><b>519 passed</b><span>95/95 rules eval · 31/31 smoke</span></div>
-      <p class="desc">Rules v1.7 (24 groups / 385 terms / 34 regex) + multi-tenant auth and rate limiting + hash-chain / Ed25519 audit and offline evidence chain; v0.26.0 adds runtime pause/resume control for the auto-reconciliation scheduler (admin pause/resume endpoints, thread stays alive but idle, watchdog does not report overdue/degraded, resume preserves consecutive-failure backoff and reschedules with jitter), continuing v0.25.0 recent run history and recovery observability (5 status fields and 3 metrics), v0.24.0 jitter and exponential backoff, v0.23.0 unified lock-timeout budgeting, v0.22.0 bounded lock waiting, v0.21.0 scheduler health watchdog, and segment / byte / age retention, signed retention manifests, read-only plan preview and startup convergence. Single-host production acceptance: 95/95 (high-risk 51/51, false positives 0/35), 519 passed, TLS smoke 31/31, live pause/resume acceptance 15/15, 500 requests at concurrency 20 with 0 failures, p95 287.808ms, 76.14 req/s.</p>
+      <div class="side"><b>531 passed</b><span>95/95 rules eval · 31/31 smoke</span></div>
+      <p class="desc">Rules v1.7 (24 groups / 385 terms / 34 regex) + multi-tenant auth and rate limiting + hash-chain / Ed25519 audit and offline evidence chain; v0.30.0 adds an external witness checkpoint for the shared pause/resume control state (dedicated /witness volume, line-for-line isomorphic with the anchor chain, whole-chain rollback detection), continuing v0.29.0 monotonic anchor chain, v0.28.0 Ed25519 signing and key rotation/revocation, v0.27.0 persisted cross-process sync, v0.26.0 runtime pause/resume, v0.25.0 run history and recovery observability, v0.24.0 jitter and exponential backoff, v0.23.0 unified lock-timeout budgeting, v0.22.0 bounded lock waiting, v0.21.0 scheduler health watchdog, plus segment / byte / age retention, signed retention manifests, read-only plan preview and startup convergence. Single-host production acceptance: 95/95 (high-risk 51/51, false positives 0/35), 531 passed, TLS smoke 31/31, external-witness and whole-chain rollback acceptance 17/17, 500 requests at concurrency 20 with 0 failures, p95 275.019ms, 80.92 req/s.</p>
       <div class="links">
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub repo ↗</a>
         <a href="case-study-ecommerce.html">One-page case study ↗</a>

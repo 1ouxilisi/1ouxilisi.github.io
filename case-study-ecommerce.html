@@ -95,9 +95,9 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
     <h1>给直播话术加一道确定性合规预检门
       <span>ecommerce-compliance-mcp · 可自部署的电商直播话术合规网关</span>
     </h1>
-    <p class="lede">把“这句话能不能说”从人工逐条审核和不确定的模型判断，变成一套可复跑、可审计、可失败关闭的规则服务：REST / MCP 双入口，确定性规则，生产级鉴权、限流、审计证据链、启动期完整性预检、审计存储空间保护、审计写入与目录项落盘耐久保护、审计归档保留策略与签名保留清单、归档总字节预算与清单字节绑定、按周期自动对账、调度健康看门狗、有界锁等待与锁超时预算、调度随机抖动与连续失败指数退避、自动调度运行历史与暂停/恢复控制。</p>
+    <p class="lede">把“这句话能不能说”从人工逐条审核和不确定的模型判断，变成一套可复跑、可审计、可失败关闭的规则服务：REST / MCP 双入口，确定性规则，生产级鉴权、限流、审计证据链、启动期完整性预检、审计存储空间保护、审计写入与目录项落盘耐久保护、审计归档保留策略与签名保留清单、归档总字节预算与清单字节绑定、按周期自动对账、调度健康看门狗、有界锁等待与锁超时预算、调度随机抖动与连续失败指数退避、自动调度运行历史与暂停/恢复控制、共享控制状态持久化 / Ed25519 签名 / 追加式单调锚链 / 外部见证检查点。</p>
     <div class="chips">
-      <span class="chip">v0.26.0</span>
+      <span class="chip">v0.30.0</span>
       <span class="chip">Python · FastAPI · MCP</span>
       <span class="chip">24 组规则 · 385 词条 · 34 正则</span>
       <span class="chip">单机生产栈 · Docker · Caddy TLS</span>
@@ -220,7 +220,7 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
       <div class="card">
         <span class="tag">03 · FAIL CLOSED</span>
         <h3>审计损坏、磁盘将满或落盘失败时不带病运行</h3>
-        <p>v0.26.0 把自动对账调度从“只读观测”推进到可运行时控制：管理端 <code>POST /api/v1/audit/retention/auto/pause</code> 与 <code>/resume</code> 可在不杀线程的情况下暂停/恢复自动对账，暂停期间清空下轮截止时间且看门狗不误报 <code>overdue</code>/<code>scheduler_degraded</code>，正在执行的一轮允许完成，恢复时保留连续失败计数并按当前退避与抖动重新排期；重复调用幂等，未启用或线程未运行返回 HTTP 409 / code <code>1011</code>。此前 v0.25.0 增加 <code>AUDIT_RETENTION_AUTO_HISTORY_SIZE</code> 运行历史与恢复计数，v0.24.0 引入随机抖动与连续失败指数退避，v0.23.0 统一锁超时预算与分阶段观测，v0.22.0 有界跨进程锁等待，v0.21.0 调度健康看门狗（<code>auto_retention_scheduler_degraded=true</code> 时 <code>/healthz</code> 降级、<code>/readyz</code> 返回 503，恢复后自愈）继续保留；v0.20.0 周期自动对账、v0.19.0 手动对账接口、v0.18.0 段数策略签名绑定与只读预览、v0.17.0 年龄上限与启动收敛、v0.16.0 字节预算绑定也全部保留。</p>
+        <p>v0.30.0 把共享暂停/恢复控制状态推进到可检出的防回滚证据链：控制状态持久化到共享卷（v0.27.0）并经同目录锁跨进程串行，v0.28.0 复用 Ed25519 签名配置对状态签名并支持公钥轮换/吊销校验，v0.29.0 每次暂停/恢复追加带前序哈希的单调锚链，v0.30.0 再写入独立 <code>/witness</code> 卷的外部见证检查点（与锚链逐条同构、自动补齐崩溃滞后前缀），状态与整条锚链一起回滚到旧前缀仍可被检出；读取、启动、后台轮询与 pause/resume 命令全程验签、验链、验见证，失败关闭返回 HTTP 503 / code <code>1010</code> 且不覆盖文件，写见证失败会回滚见证、锚链与状态字节。此前 v0.26.0 运行时暂停/恢复、v0.25.0 运行历史与恢复计数、v0.24.0 随机抖动与连续失败指数退避、v0.23.0 统一锁超时预算、v0.22.0 有界跨进程锁等待、v0.21.0 调度健康看门狗，以及 v0.20.0 周期自动对账、v0.19.0 手动对账、v0.18.0 段数策略签名绑定与只读预览、v0.17.0 年龄上限与启动收敛、v0.16.0 字节预算绑定全部保留。</p>
       </div>
       <div class="card">
         <span class="tag">04 · OPERABLE</span>
@@ -231,17 +231,17 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
   </section>
 
   <section class="sec">
-    <div class="sec-head"><span class="num">04</span><h2>实测结果</h2><span class="note">v0.26.0 · 2026-12-30 · SELF-HOSTED</span></div>
+    <div class="sec-head"><span class="num">04</span><h2>实测结果</h2><span class="note">v0.30.0 · 2026-12-30 · SELF-HOSTED</span></div>
     <div class="metrics">
-      <div class="metric good"><div class="big">519</div><div class="label">TESTS PASSED</div><div class="sub">全量测试，单机生产栈 v0.26.0</div></div>
+      <div class="metric good"><div class="big">531</div><div class="label">TESTS PASSED</div><div class="sub">全量测试，单机生产栈 v0.30.0</div></div>
       <div class="metric good"><div class="big">95/95</div><div class="label">RULE BENCHMARK</div><div class="sub">高危 51/51 · 干净误报 0/35</div></div>
       <div class="metric good"><div class="big">31/31</div><div class="label">TLS SMOKE</div><div class="sub">API / MCP / Caddy 生产入口</div></div>
-      <div class="metric good"><div class="big">15/15</div><div class="label">SCHEDULER CONTROL</div><div class="sub">暂停 / 恢复 / 退避 / 锁超时实机验收 · 降级与恢复</div></div>
+      <div class="metric good"><div class="big">17/17</div><div class="label">WITNESS CHECKPOINT</div><div class="sub">外部见证 / 锚链 / 整链回滚 / 只读卷失败实机验收</div></div>
     </div>
     <div class="metrics" style="margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))">
       <div class="metric"><div class="big">500 × 20</div><div class="label">LOAD TEST</div><div class="sub">500 请求 / 并发 20 / 0 失败</div></div>
-      <div class="metric"><div class="big">76.14</div><div class="label">REQ/S</div><div class="sub">p50 227.267ms · p95 287.808ms</div></div>
-      <div class="metric"><div class="big">p99 338.372ms</div><div class="label">TAIL LATENCY</div><div class="sub">临时放宽限流后验收，测完恢复默认 60/min</div></div>
+      <div class="metric"><div class="big">80.92</div><div class="label">REQ/S</div><div class="sub">p50 209.461ms · p95 275.019ms</div></div>
+      <div class="metric"><div class="big">p99 323.988ms</div><div class="label">TAIL LATENCY</div><div class="sub">临时放宽限流后验收，测完恢复默认 60/min</div></div>
     </div>
     <div class="note-box">
       <b>口径说明：</b>95 条是仓库内自建规则层评测，不等同于第三方独立评测；规则层不覆盖语义暗示与多语种；合规结果不构成法律意见；当前为单机部署，SQLite 限流不是跨主机分布式限流。
@@ -264,9 +264,9 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
       <div class="links">
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 <span>CODE ↗</span></a>
         <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/BENCHMARK.md" target="_blank" rel="noopener">规则评测报告 <span>BENCHMARK.md ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/prod-smoke-v0.26.0.json" target="_blank" rel="noopener">生产 TLS 冒烟记录 <span>SMOKE JSON ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/live-retention-control-v0.26.0.json" target="_blank" rel="noopener">暂停/恢复与调度控制实机验收 <span>CONTROL JSON ↗</span></a>
-        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/load-test-v0.26.0-500x20.json" target="_blank" rel="noopener">负载测试记录 <span>LOAD JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/prod-smoke-v0.30.0.json" target="_blank" rel="noopener">生产 TLS 冒烟记录 <span>SMOKE JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/live-retention-control-v0.30.0.json" target="_blank" rel="noopener">外部见证与整链回滚实机验收 <span>CONTROL JSON ↗</span></a>
+        <a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp/blob/main/reports/load-test-v0.30.0-500x20.json" target="_blank" rel="noopener">负载测试记录 <span>LOAD JSON ↗</span></a>
       </div>
     </div>
   </section>
@@ -307,7 +307,7 @@ footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display
 
   <footer>
     <span>张鸿鑫 · 欧西 / AI 应用与工程交付</span>
-    <span>Case Study · ecommerce-compliance-mcp v0.26.0 · 2026.12</span>
+    <span>Case Study · ecommerce-compliance-mcp v0.30.0 · 2026.12</span>
   </footer>
 </div>
 <script>
