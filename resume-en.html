@@ -63,12 +63,12 @@
 <div class="item">
   <div class="item-head">
     <div class="item-title">ecommerce-compliance-mcp — live-commerce script compliance gateway</div>
-    <div class="item-meta">Python · v0.30.0 · 531 tests</div>
+    <div class="item-meta">Python · v0.32.0 · 534 tests</div>
   </div>
   <div class="item-link">github.com/1ouxilisi/ecommerce-compliance-mcp</div>
   <ul>
     <li>A self-hostable compliance pre-check gateway for agents and marketing automation, with REST / MCP entry points: <b>24 rule groups / 385 terms / 34 regex</b>, multi-tenant auth and rate limiting, hash-chain / Ed25519 audit evidence, fail-closed startup verification, audit segment retention with a signed manifest, shared control-state Ed25519 signing / monotonic anchor chain / external-witness rollback detection, and a Docker + Caddy TLS production stack.</li>
-    <li><b>531 pytest green</b>; 95 rule-layer cases with <b>51/51</b> high-risk detection and <b>0/35</b> clean false positives; production TLS smoke <b>31/31</b>, external-witness and whole-chain rollback acceptance <b>17/17</b>; 500 requests at concurrency 20 with <b>0 failures</b>, p95 <b>275.019ms</b>, 80.92 req/s.</li>
+    <li><b>534 pytest green</b>; 95 rule-layer cases with <b>51/51</b> high-risk detection and <b>0/35</b> clean false positives; production TLS smoke <b>31/31</b>, external-witness and whole-chain rollback acceptance <b>17/17</b>; 500 requests at concurrency 20 with <b>0 failures</b>, p95 <b>275.019ms</b>, 80.92 req/s.</li>
   </ul>
 </div>
 
@@ -90,14 +90,14 @@
   <li><b>taskpilot-langgraph-agent — multi-tool agent with approval gate</b> (LangGraph) — document search / read-only SQL / email with interrupt() approval and SQLite checkpoint resume; 30-task eval 30/30; gate ablation: no gate runs 6/6 writes unapproved, gate + reject runs 0/6 writes; real-LLM 10/10. github.com/1ouxilisi/taskpilot-langgraph-agent</li>
   <li><b>leadflow-ai-automation — inbound lead pipeline</b> (FastAPI / SQLite) — extraction, confidence routing, human review, dead-letter replay and idempotency; 30-email eval 30/30 routing, idempotency and replay PASS; router ablation: keyword baseline 83% vs shipped 100%; real-LLM 10/10. github.com/1ouxilisi/leadflow-ai-automation</li>
   <li><b>framepilot-vision-agent — image + frame-stream agent</b> (Qwen3-VL / OpenCV / FastAPI) — MP4 sampling + SQLite timeline; VLM 5/5 image, 4/4 stream (recorded); eval set expanded to 10 images + 8 stream questions; OCR baseline 8/10; English README + case study. github.com/1ouxilisi/framepilot-vision-agent</li>
-  <li><b>triton-operator-portfolio — 7 LLM kernels in Triton</b> (Triton / CUDA / PyTorch) — RTX 5060 Laptop GPU: 21/21 checks pass (max abs error ≤ 9.54e-7), best 9.51× vs PyTorch eager, FlashAttention-2 22.1 TFLOPS; RMSNorm at 8192×4096 (0.86×) kept in the report. github.com/1ouxilisi/triton-operator-portfolio</li>
+  <li><b>triton-kernels — 7 LLM kernels in Triton</b> (Triton / CUDA / PyTorch) — RTX 5060 Laptop GPU: 21/21 checks pass (max abs error ≤ 9.54e-7), best 9.51× vs PyTorch eager, FlashAttention-2 22.1 TFLOPS; RMSNorm at 8192×4096 (0.86×) kept in the report. github.com/1ouxilisi/triton-kernels</li>
   <li><b>powerline-inspection — power-line inspection vision</b> (YOLO11n / OpenCV) — corridor hazards, multi-frame aggregation + CPLID insulator defects; val mAP50 0.961; 48/50 defect images at conf 0.35; batch dashboard + unified review; ONNX 59.5 ms/img on host CPU; 100 tests. github.com/1ouxilisi/powerline-inspection</li>
 </ul>
 
 <h2>HOW I WORK</h2>
 <ul style="margin-top:1.2mm">
   <li><b>Delivery:</b> 10+ AI applications shipped end to end; Python / FastAPI / pytest / Git with regression cases first.</li>
-  <li><b>Evaluation harness:</b> every delivery ships with a rerun-able eval and regression set — 95 rule-layer cases + 531 regression tests, and Recall@3 / MRR@3 compared across vector, BM25 and hybrid RRF under one protocol.</li>
+  <li><b>Evaluation harness:</b> every delivery ships with a rerun-able eval and regression set — 95 rule-layer cases + 534 regression tests, and Recall@3 / MRR@3 compared across vector, BM25 and hybrid RRF under one protocol.</li>
   <li><b>Vertical agent:</b> domain knowledge structured into 6 MCP tools (fault-code lookup, structured diagnosis, safety rewriting, batch screening). One core serves Web / REST / MCP; deterministic tools cost no marginal tokens.</li>
   <li><b>Hardware:</b> SHA-256 accelerator from Verilog to GDSII on sky130A with OpenLane 1.1.1 — 18 ns timing closure, 218 DRC violations → 0, LVS matched across 34,289 instances / 94 ports, XOR diff 0.</li>
 </ul>
