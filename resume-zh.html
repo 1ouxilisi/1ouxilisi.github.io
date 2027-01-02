@@ -29,7 +29,7 @@
   .contact { font-size: 8.6pt; color: #444; border-bottom: .5pt solid #222; padding-bottom: 1.4mm; margin-bottom: 2.2mm; }
   .contact span { margin-right: 4mm; }
   h2 { font-size: 7.6pt; letter-spacing: .16em; color: #8a3a12; font-weight: 700;
-       margin: 1.1mm 0 0.7mm; padding-top: 0.6mm; border-top: .5pt solid #bbb; }
+       margin: 0.8mm 0 0.5mm; padding-top: 0.4mm; border-top: .5pt solid #bbb; }
   p { margin: 0 0 1mm; }
   ul { margin: 0; padding-left: 4.2mm; }
   li { margin: 0 0 .45mm; }
@@ -55,7 +55,7 @@
 </div>
 
 <h2>职业概述 PROFILE</h2>
-<p>6 年独立开发 AI 应用，电气工程本科出身。独立承接从需求拆解、技术选型到评测上线的完整交付，覆盖直播电商合规、新能源汽修后市场、翡翠零售、工业文档四类行业。习惯用可复跑指标（召回率、误报率、P50 延迟、DRC/LVS）而不是功能清单说明结果。另有 Triton LLM 算子真 GPU 实测（21/21 通过、最高 9.51×）、SHA-256 加速器 RTL→GDSII 流片、MuJoCo 具身仿真、城市配电网规划软件四块差异化经历。只接远程，按项目 / 里程碑交付。</p>
+<p>6 年独立开发 AI 应用，电气工程本科出身。独立承接从需求拆解、技术选型到评测上线的完整交付，覆盖直播电商合规、新能源汽修后市场、翡翠零售、工业文档四类行业；习惯用可复跑指标（召回率、误报率、P50 延迟、DRC/LVS）说明结果。另有 Triton 算子真 GPU 实测（21/21、最高 9.51×）、SHA-256 加速器 RTL→GDSII 流片、MuJoCo 仿真、城市配电网规划软件四块差异化经历。只接远程，按项目 / 里程碑交付。</p>
 
 <h2>代表项目 SELECTED WORK</h2>
 
@@ -85,9 +85,11 @@
 
 <h2>LLM 应用作品 LLM APPLICATIONS · 2026.12</h2>
 <ul>
-  <li><b>spruce-rag-qa · RAG 文档问答</b>（FastAPI / Streamlit）— Qdrant + BM25 + bge-small-zh + RRF 混合检索与拒答门禁；60 题评测 Recall@5 46/46、MRR@5 0.989（BM25-only 0.973、Dense-only 0.964）；真实 LLM 30 题 Answer 25/25、拒答 5/5；13 项测试。github.com/1ouxilisi/spruce-rag-qa</li>
-  <li><b>taskpilot-langgraph-agent · 多工具 Agent</b>（LangGraph）— 文档检索 / 只读 SQL / 邮件，<code>interrupt()</code> 人工审批与 SQLite 断点；30 条任务评测 30/30；门控消融：无门控 6/6 写操作未经审批执行、拒绝路径 0/6 写操作；真实 LLM 10/10。github.com/1ouxilisi/taskpilot-langgraph-agent</li>
-  <li><b>leadflow-ai-automation · 线索自动化</b>（FastAPI / SQLite）— 邮件抽取、置信度路由、人工复核、死信重放与幂等；30 封邮件评测 30/30 路由、幂等与重放 PASS；路由消融：关键词基线 83% vs 出货 100%；真实 LLM 10/10。github.com/1ouxilisi/leadflow-ai-automation</li>
+  <li><b>spruce-rag-qa · RAG 文档问答</b>（FastAPI / Streamlit）— Qdrant + BM25 + bge-small-zh + RRF 混合检索与拒答门禁；60 题评测 Recall@5 46/46、MRR@5 0.989；真实 LLM 30 题 Answer 25/25、拒答 5/5。github.com/1ouxilisi/spruce-rag-qa</li>
+  <li><b>taskpilot-langgraph-agent · 多工具 Agent</b> — 文档检索 / 只读 SQL / 邮件，<code>interrupt()</code> 人工审批与 SQLite 断点；30 条任务评测 30/30；无门控 6/6 写操作未经审批执行、拒绝路径 0/6。github.com/1ouxilisi/taskpilot-langgraph-agent</li>
+  <li><b>rag-agent-redteam-lab · RAG+Agent 提示注入红队靶场</b> — 24 个注入变体 × 8 档防御 × 4 个本地模型；无防御端到端外带 48.8% → 叠层防御 0%；rag-guard v1.38.1：448 passed + 333 subtests。github.com/1ouxilisi/rag-agent-redteam-lab</li>
+  <li><b>llmsec · LLM / Agent 安全护栏与审计</b> — OWASP LLM01–LLM10 评测、输入/输出护栏代理、哈希链 JSONL 审计；652 项 selftest；留出集攻击成功 14/16 → 0/16，良性误拦 0/8。github.com/1ouxilisi/llmsec</li>
+  <li><b>leadflow-ai-automation · 线索自动化</b> — 邮件抽取、置信度路由、人工复核、死信重放与幂等；30 封邮件评测 30/30 路由、幂等与重放 PASS；关键词基线 83% vs 出货 100%。github.com/1ouxilisi/leadflow-ai-automation</li>
   <li><b>framepilot-vision-agent · 图文 / 视频帧流智能体</b>（Qwen3-VL / OpenCV / FastAPI）— MP4 抽帧 + SQLite 时间线；VLM 已记录图文 5/5、帧流 4/4；评测集扩到 10 图文 + 8 帧流题，OCR 基线 8/10；英文 README 与案例页。github.com/1ouxilisi/framepilot-vision-agent</li>
   <li><b>triton-kernels · LLM 算子</b>（Triton / CUDA）— 7 个手写算子，RTX 5060 Laptop 真 GPU 21/21 数值对齐（最大误差 ≤ 9.54e-7）；最高 9.51×，FlashAttention-2 22.1 TFLOPS；RMSNorm 8192×4096 的 0.86× 如实保留。github.com/1ouxilisi/triton-kernels</li>
   <li><b>powerline-inspection · 电力巡检视觉检测</b>（YOLO11n）— 走廊隐患 + 多帧聚合 + CPLID 绝缘子缺陷；mAP50 0.961，48/50 缺陷图检出、1 FP；批量看板 + 统一复核单；ONNX 主机 59.5 ms/张；100 项测试。github.com/1ouxilisi/powerline-inspection</li>
