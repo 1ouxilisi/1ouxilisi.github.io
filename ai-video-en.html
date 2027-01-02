@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="canonical" href="https://1ouxilisi.github.io/ai-video-en.html"/>
+<meta name="theme-color" content="#12161c"/>
+<title>AI digital-human videos · 13 vertical clips | Hongxin Zhang</title>
+<meta name="description" content="13 AI digital-human talking-head clips: 1080×1920 vertical, 17–38 s — 3 channel-launch, 1 history, 9 product talks; 3 samples playable online, plus the script → digital human → subtitle template → batch export pipeline."/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="张鸿鑫 · Hongxin Zhang"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:title" content="AI digital-human videos · 13 vertical clips | Hongxin Zhang"/>
+<meta property="og:description" content="13 AI digital-human talking-head clips: 1080×1920 vertical, 17–38 s, 3 samples playable online."/>
+<meta property="og:url" content="https://1ouxilisi.github.io/ai-video-en.html"/>
+<meta property="og:image" content="https://1ouxilisi.github.io/assets/og-cover.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="AI digital-human videos · 13 vertical clips | Hongxin Zhang"/>
+<meta name="twitter:description" content="13 AI digital-human talking-head clips: 1080×1920 vertical, 17–38 s, 3 samples playable online."/>
+<meta name="twitter:image" content="https://1ouxilisi.github.io/assets/og-cover.png"/>
+<style>
+:root{--paper:#f4f1ea;--card:#fffdf8;--ink:#12161c;--muted:#626a76;--line:#d9d3c7;--blue:#2457d6;--rust:#a9542f;--green:#1f7a4d;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;--serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.page{max-width:1000px;margin:0 auto;padding:28px 22px 64px}
+.top{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted)}
+.top .name{font-family:var(--serif);font-size:20px;color:var(--ink);letter-spacing:0}
+.hero{padding:28px 0 8px}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--rust);text-transform:uppercase}
+h1{font-family:var(--serif);font-size:42px;line-height:1.18;margin-top:10px;letter-spacing:-.01em}
+h1 span{display:block;font-size:18px;letter-spacing:0;color:var(--muted);margin-top:8px;font-family:var(--sans);font-weight:500}
+.lede{color:var(--muted);font-size:14px;margin-top:14px;max-width:780px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-family:var(--mono);font-size:10px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted)}
+.sec{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:12px}
+.sec-head .num{font-family:var(--mono);font-size:10px;color:var(--rust)}
+.sec-head h2{font-family:var(--serif);font-size:23px}
+.sec-head .note{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted);text-align:right}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h3{font-family:var(--serif);font-size:17px;margin-bottom:6px}
+.card p{font-size:13px;color:var(--muted)}
+.card b{color:var(--ink)}
+.tag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--rust);border:1px solid rgba(169,84,47,.3);border-radius:4px;padding:2px 6px;margin-bottom:8px}
+ul.clean{list-style:none;display:grid;gap:8px}
+ul.clean li{font-size:13px;padding-left:17px;position:relative;color:var(--muted)}
+ul.clean li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;background:var(--blue);border-radius:50%}
+ul.clean li b{color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 13px 14px}
+.step .n{font-family:var(--mono);font-size:10px;color:var(--rust);letter-spacing:.08em}
+.step h3{font-family:var(--serif);font-size:15px;margin:5px 0 4px}
+.step p{font-size:11.5px;color:var(--muted);line-height:1.6}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12.5px}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;background:rgba(255,255,255,.4)}
+tr:last-child td{border-bottom:0}
+td.idx{font-family:var(--mono);font-size:11px;color:var(--muted);width:38px}
+td.dur{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.kind{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.04em;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--muted);white-space:nowrap}
+.kind.goods{color:var(--green);border-color:rgba(31,122,77,.35)}
+.kind.serie{color:var(--rust);border-color:rgba(169,84,47,.3)}
+.vidgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vidcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.vidcard video{width:100%;aspect-ratio:9/16;background:#0e1116;border-radius:8px;display:block}
+.vidcard .vt{font-size:12.5px;margin-top:8px;line-height:1.45}
+.vidcard .vs{font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:3px}
+.note-box{margin-top:12px;padding:12px 14px;border-left:3px solid var(--rust);background:rgba(169,84,47,.06);font-size:12px;color:var(--muted)}
+.note-box b{color:var(--ink)}
+.contact{background:var(--ink);color:#fff;border-radius:12px;padding:20px 22px;margin-top:34px;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.contact h3{font-family:var(--serif);font-size:21px}
+.contact p{font-size:12px;color:#b9c0cc;margin-top:5px}
+.contact a{color:#fff;border-bottom:1px solid rgba(255,255,255,.5);font-size:12px;white-space:nowrap}
+footer{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--muted)}
+@media(max-width:820px){.grid3,.vidgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){h1{font-size:32px}.grid2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.contact{align-items:flex-start;flex-direction:column}.top{flex-direction:column;gap:4px}}
+@media print{body{background:#fff}.page{max-width:none;padding:0}.card,.vidcard,.step{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div class="name">张鸿鑫 <span style="color:var(--muted);font-family:var(--mono);font-size:11px">/ 欧西</span></div>
+    <div>AI Video / Digital Human · 2027.01 · <a href="ai-video.html">中文版</a><br>Remote · China · UTC+8</div>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">AI Video / Digital Human · Sample Reel</div>
+    <h1>AI digital-human videos: 13 vertical clips
+      <span>Script → digital human → subtitle template → batch export, done by one person in 10 days</span>
+    </h1>
+    <p class="lede">One period-costume digital host, one layout (top title pill + sentence-level subtitles + a pale ring backdrop), 13 scripts of 20–40 seconds turned into 1080×1920 clips: 3 channel-launch, 1 history, 9 product talks. Every script is written to platform content rules and avoids absolute claims such as “best”, “No.1”, “100%”. Three samples play below.</p>
+    <div class="chips">
+      <span class="chip">13 clips</span>
+      <span class="chip">1080×1920 · 9:16</span>
+      <span class="chip">17–38 s each</span>
+      <span class="chip">Script + digital human + subtitle template</span>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">01</span><h2>What I can deliver</h2><span class="note">SCOPE OF WORK</span></div>
+    <div class="grid3">
+      <div class="card">
+        <span class="tag">SCRIPT</span>
+        <h3>Talking-head scripts / short-video copy</h3>
+        <p>20–40 s vertical scripts, 200–300 words each: a 3-second hook, one selling point in the middle, one closing call to action; written to skip absolute claims and unsupported efficacy words.</p>
+      </div>
+      <div class="card">
+        <span class="tag">DIGITAL HUMAN</span>
+        <h3>Digital-human talking-head clips</h3>
+        <p>A fixed digital host and voiceover rendered to <b>1080×1920</b>; a top title pill (e.g. “AI 数字人主播 · Day 1”, “5 斤 · ¥6.98”) carries the topic and price anchor, subtitles sit at the bottom.</p>
+      </div>
+      <div class="card">
+        <span class="tag">BATCH EDIT</span>
+        <h3>Template-based batch editing</h3>
+        <p>One 9:16 layout: centred host, pale ring backdrop, bottom subtitles. Swap the script or the product for the next clip: 13 clips from the same template, exported the same day, 17–38 s each.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">02</span><h2>How one clip gets made</h2><span class="note">PIPELINE · 5 STEPS</span></div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Topic → script</h3><p>200–300 words, 20–40 s; decide what to say, to whom, and what the viewer should do.</p></div>
+      <div class="step"><div class="n">02</div><h3>Digital human</h3><p>One fixed period-costume host + voiceover, rendered to a 1080×1920 vertical master.</p></div>
+      <div class="step"><div class="n">03</div><h3>Layout template</h3><p>Top title pill + sentence-level subtitles + pale ring backdrop; the same layout across all 13 clips.</p></div>
+      <div class="step"><div class="n">04</div><h3>Batch export</h3><p>13 clips, 17–38 s: longest 38.2 s (“Yuan Shikai”), shortest 17.3 s (gold-bar ornament).</p></div>
+      <div class="step"><div class="n">05</div><h3>Release schedule</h3><p>10 days, 1–2 clips a day; labelled as AI-generated as platforms require.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">03</span><h2>The 13 clips</h2><span class="note">13 CLIPS · 1080×1920</span></div>
+    <table>
+      <thead><tr><th>#</th><th>Title</th><th>Type</th><th>Length</th></tr></thead>
+      <tbody>
+        <tr><td class="idx">01</td><td>Who I am (pinned)</td><td><span class="kind serie">Channel launch</span></td><td class="dur">27.1 s</td></tr>
+        <tr><td class="idx">02</td><td>What you get by following</td><td><span class="kind serie">Channel launch</span></td><td class="dur">25.4 s</td></tr>
+        <tr><td class="idx">03</td><td>Can a digital human sell?</td><td><span class="kind serie">Channel launch</span></td><td class="dur">24.0 s</td></tr>
+        <tr><td class="idx">04</td><td>“Yuan Shikai” (book)</td><td><span class="kind">History</span></td><td class="dur">38.2 s</td></tr>
+        <tr><td class="idx">05</td><td>Camellia laundry detergent, 5 kg</td><td><span class="kind goods">Product talk</span></td><td class="dur">28.8 s</td></tr>
+        <tr><td class="idx">06</td><td>Disposable kung-fu tea set</td><td><span class="kind goods">Product talk</span></td><td class="dur">23.2 s</td></tr>
+        <tr><td class="idx">07</td><td>SmartDevil tempered-glass screen protector</td><td><span class="kind goods">Product talk</span></td><td class="dur">23.7 s</td></tr>
+        <tr><td class="idx">08</td><td>Men's fleece-lined winter shoes</td><td><span class="kind goods">Product talk</span></td><td class="dur">23.6 s</td></tr>
+        <tr><td class="idx">09</td><td>Men's modal underwear, 3-pack</td><td><span class="kind goods">Product talk</span></td><td class="dur">21.4 s</td></tr>
+        <tr><td class="idx">10</td><td>BeBeBus diaper trial pack</td><td><span class="kind goods">Product talk</span></td><td class="dur">19.4 s</td></tr>
+        <tr><td class="idx">11</td><td>Western Wind “Nine Worms” protein bait</td><td><span class="kind goods">Product talk</span></td><td class="dur">19.0 s</td></tr>
+        <tr><td class="idx">12</td><td>Biyiqi bentonite cat litter, 5 kg</td><td><span class="kind goods">Product talk</span></td><td class="dur">18.8 s</td></tr>
+        <tr><td class="idx">13</td><td>Gold-bar ornament</td><td><span class="kind goods">Product talk</span></td><td class="dur">17.3 s</td></tr>
+      </tbody>
+    </table>
+    <div class="note-box"><b>Note:</b> titles are topic names only — the clips carry no affiliate links and no real transactions; price and efficacy wording follows the brief supplied by the client.</div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">04</span><h2>Watch 3 of 13</h2><span class="note">PLAY 3 SAMPLES</span></div>
+    <div class="vidgrid">
+      <div class="vidcard">
+        <video controls preload="none" playsinline poster="assets/video/01-intro.jpg"><source src="assets/video/01-intro.mp4" type="video/mp4"/>Your browser does not support video — download: <a href="assets/video/01-intro.mp4">01-intro.mp4</a></video>
+        <div class="vt">01 Who I am (channel launch · pinned)</div>
+        <div class="vs">27.1 s · 720×1280 web encode</div>
+      </div>
+      <div class="vidcard">
+        <video controls preload="none" playsinline poster="assets/video/03-digital-host.jpg"><source src="assets/video/03-digital-host.mp4" type="video/mp4"/>Your browser does not support video — download: <a href="assets/video/03-digital-host.mp4">03-digital-host.mp4</a></video>
+        <div class="vt">03 Can a digital human sell? (opinion)</div>
+        <div class="vs">24.0 s · 720×1280 web encode</div>
+      </div>
+      <div class="vidcard">
+        <video controls preload="none" playsinline poster="assets/video/05-laundry.jpg"><source src="assets/video/05-laundry.mp4" type="video/mp4"/>Your browser does not support video — download: <a href="assets/video/05-laundry.mp4">05-laundry.mp4</a></video>
+        <div class="vt">05 Camellia laundry detergent, 5 kg (product talk)</div>
+        <div class="vs">28.8 s · 720×1280 web encode</div>
+      </div>
+    </div>
+    <div class="note-box"><b>Note:</b> the page embeds 720×1280 encodes; masters are 1080×1920. All 13 clips, 720p: <a href="assets/video/digital-human-13-clips-720p.zip">digital-human-13-clips-720p.zip</a> (≈14 MB, 13 mp4 files).</div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><span class="num">05</span><h2>Fit and limits</h2><span class="note">WHERE IT FITS</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Fits</h3>
+        <ul class="clean">
+          <li><b>Batch digital-human talking-heads:</b> product clips, channel launch, daily columns.</li>
+          <li><b>Script rewriting:</b> turn product sheets into 20–40 s scripts that stay clear of banned wording.</li>
+          <li><b>Template editing:</b> swap script or images into a fixed layout for steady output.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Not promised / limits</h3>
+        <ul class="clean">
+          <li><b>No promises on views, followers or GMV:</b> distribution is a separate matter.</li>
+          <li><b>Product data comes from the client:</b> price, ingredients, efficacy must be sourced — no invented numbers.</li>
+          <li><b>Likeness and voice must be licensed;</b> clips carry visible AI-generated labels as required by China's labelling rules.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div>
+      <h3>Want a test clip — or all 13?</h3>
+      <p>Send a product sheet or a topic and I will produce one sample clip first; or just name the role (digital-human live, AI drama editing, short-video editing).</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:9px;align-items:flex-start">
+      <a href="mailto:1401360873@qq.com">1401360873@qq.com</a>
+      <a href="https://github.com/1ouxilisi" target="_blank" rel="noopener">github.com/1ouxilisi ↗</a>
+      <a href="portfolio-en.html">← Back to portfolio</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>张鸿鑫 · 欧西 / AI applications &amp; engineering delivery · AI digital-human videos</span>
+    <span>13 clips · 3 web samples · 2027.01</span>
+  </footer>
+</div>
+</body>
+</html>
