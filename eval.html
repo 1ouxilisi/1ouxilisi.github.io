@@ -146,7 +146,7 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);display
     <div class="kick"><b>08</b>合规评测 / 规则 + 审计链</div>
     <h3>ecommerce-compliance-mcp</h3>
     <div class="sub">直播电商话术合规网关 · 确定性规则 + REST / MCP · v0.32.0</div>
-    <p class="desc">面向中文直播电商话术的确定性规则网关：规则库 v1.7（24 组 / 385 词条 / 34 正则）、REST / MCP 双入口、哈希链 / Ed25519 审计链与离线证据链、失败关闭；v0.32.0 增加 witness pin 单调推进与滞后观测、v0.31.0 增加只读 witness pin 检查点（三文件回滚检出）、v0.30.0 为共享暂停/恢复控制状态增加外部见证检查点（独立 /witness 卷、与锚链逐条同构、整链回滚检出），并延续 v0.29.0 追加式单调锚链、v0.28.0 Ed25519 签名与密钥轮换/吊销、v0.27.0 持久化跨进程同步、v0.26.0 运行时暂停/恢复、v0.25.0 运行历史与恢复观测、v0.24.0 随机抖动与指数退避、v0.23.0 统一锁超时预算、v0.22.0 有界锁等待、v0.21.0 调度健康看门狗，以及段数 / 字节预算 / 年龄保留、签名保留清单、只读计划预览与启动期收敛。早期版本为 livestream-compliance-guard。</p>
+    <p class="desc">面向中文直播电商话术的确定性规则网关：规则库 v1.7（24 组 / 385 词条 / 34 正则）、REST / MCP 双入口、哈希链 / Ed25519 审计链与离线证据链、失败关闭；含 witness pin 单调推进、外部见证检查点与整链回滚检出。生产栈验收 95/95（高危 51/51、误报 0/35）、534 passed、TLS 冒烟 31/31、外部见证与整链回滚 17/17。逐版变更见 GitHub Release；早期版本为 livestream-compliance-guard。</p>
     <div class="metrics"><div class="metric"><b>534</b><span>项 pytest</span></div><div class="metric"><b>95/95</b><span>条规则层评测</span></div><div class="metric"><b>31/31</b><span>TLS 冒烟</span></div></div>
     <div class="links"><a href="https://github.com/1ouxilisi/ecommerce-compliance-mcp" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="case-study-ecommerce.html">一页 Case Study ↗</a><a href="https://github.com/1ouxilisi/livestream-compliance-guard" target="_blank" rel="noopener">早期版本 livestream-compliance-guard ↗</a></div>
   </div>
