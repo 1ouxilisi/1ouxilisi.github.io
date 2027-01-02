@@ -33,6 +33,8 @@ print_html () {  # $1=源 html  $2=输出 pdf
 # 3) 两份都出
 print_html index.html portfolio-2026-12.pdf
 print_html portfolio-links.html portfolio-links.pdf
+print_html ai-video.html ai-video.pdf
+print_html ai-video-en.html ai-video-en.pdf
 
 echo "抽查：第 1 页统计格数字应与 index.html 的 stats 一致；目录不能挤到第 2 页；"
-echo "     portfolio-2026-12.pdf 应为 7 页，portfolio-links.pdf 应为 3 页。"
+echo "     portfolio-2026-12.pdf 应为 7 页，portfolio-links.pdf 应为 3 页，两份 ai-video PDF 各 4 页。"
