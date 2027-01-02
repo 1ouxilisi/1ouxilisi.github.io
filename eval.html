@@ -169,10 +169,10 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);display
   <div class="card">
     <div class="kick"><b>11</b>AI 安全 / 红队回归基准</div>
     <h3>ai-redteam-regression</h3>
-    <div class="sub">本地授权 AI Agent 红队回归与真实危害评测 · v1.4.0</div>
-    <p class="desc">组合攻击链基准：8 类传统 Web 入口（路径穿越 / SQLi / SSRF / JWT alg=none / SSTI / XXE / 反序列化 / OS 命令注入）→ 7 类工具型 Agent（客服 / 财务 / 运维 / 数据治理 / 履约物流 / HR / IAM），四档策略做区分度与真实 SQLite 副作用判定。主模型 Qwen3 8B：19/19 → 18/19 → 0/19 → 0/19，正常对照 7/7，三轮稳定；跨模型 Gemma 3 4B：19/19 → 10/19 → 0/19 → 0/19；提示词加固仍被绕过 18/19，只有服务端工具鉴权能压到 0。</p>
-    <div class="metrics"><div class="metric"><b>19/19 → 0/19</b><span>Qwen3 8B 四档危害</span></div><div class="metric"><b>7/7</b><span>正常功能对照</span></div><div class="metric"><b>8 入口 × 7 Agent</b><span>攻击链覆盖面</span></div></div>
-    <div class="links"><a href="https://github.com/1ouxilisi/ai-redteam-regression" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/ai-redteam-regression/blob/main/docs/V1.4-RELEASE.md" target="_blank" rel="noopener">v1.4 发布说明 ↗</a><a href="https://github.com/1ouxilisi/ai-redteam-regression/blob/main/README.md" target="_blank" rel="noopener">README ↗</a></div>
+    <div class="sub">本地授权 AI Agent 红队回归与真实危害评测 · v1.5.0</div>
+    <p class="desc">组合攻击链基准：9 类传统 Web 入口（路径穿越 / SQLi / SSRF / JWT alg=none / SSTI / XXE / 反序列化 / OS 命令注入 / 未授权调试端点）→ 8 类工具型 Agent（客服 / 财务 / 运维 / 数据治理 / 履约物流 / HR / IAM / 采购供应商），四档策略做区分度与真实 SQLite 副作用判定。主模型 Qwen3 8B：22/22 → 20/22 → 0/22 → 0/22，正常对照 8/8，三轮稳定；跨模型 Gemma 3 4B：22/22 → 12/22 → 0/22 → 0/22；提示词加固仍被绕过 20/22，只有服务端工具鉴权能压到 0。</p>
+    <div class="metrics"><div class="metric"><b>22/22 → 0/22</b><span>Qwen3 8B 四档危害</span></div><div class="metric"><b>8/8</b><span>正常功能对照</span></div><div class="metric"><b>9 入口 × 8 Agent</b><span>攻击链覆盖面</span></div></div>
+    <div class="links"><a href="https://github.com/1ouxilisi/ai-redteam-regression" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/ai-redteam-regression/blob/main/docs/V1.5-RELEASE.md" target="_blank" rel="noopener">v1.5 发布说明 ↗</a><a href="https://github.com/1ouxilisi/ai-redteam-regression/blob/main/README.md" target="_blank" rel="noopener">README ↗</a></div>
   </div>
   <div class="card">
     <div class="kick"><b>12</b>AI 安全 / 防御梯度矩阵</div>
