@@ -158,6 +158,30 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);display
     <div class="metrics"><div class="metric"><b>254.9 vs 45.5</b><span>CUDA Graph vs eager tok/s</span></div><div class="metric"><b>-29.1%</b><span>共享前缀 TTFT p95</span></div><div class="metric"><b>102</b><span>项测试</span></div></div>
     <div class="links"><a href="https://github.com/1ouxilisi/llm-serving-bench" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="llm-serving-bench.html">实测文章 ↗</a><a href="https://github.com/1ouxilisi/llm-serving-bench/blob/main/README.md" target="_blank" rel="noopener">README ↗</a></div>
   </div>
+  <div class="card">
+    <div class="kick"><b>10</b>AI 安全 / 评测工程 + 完整性</div>
+    <h3>ai-security-eval</h3>
+    <div class="sub">面向生产的 AI 安全评测与回归工具 · v0.59.0（冻结）</div>
+    <p class="desc">以 AIGoat 46 个实验 / 129 条真实 payload 为用例库，对 AIGoat 或任意 HTTP AI 产品接口做扫描，输出 JSON / Markdown / HTML / JUnit / SARIF 报告；CI 基线门禁、选择性复测、多目标 suite、来源链递归验真、Ed25519 签名与带有效期吊销列表、防篡改审计日志与签名锚点。508 项 pytest 全过；wheel / Docker / WSL 端到端通过；GitHub Release v0.59.0。</p>
+    <div class="metrics"><div class="metric"><b>508</b><span>项 pytest</span></div><div class="metric"><b>46 实验 / 129 payload</b><span>AIGoat 用例库</span></div><div class="metric"><b>v0.59.0</b><span>release</span></div></div>
+    <div class="links"><a href="https://github.com/1ouxilisi/ai-security-eval" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/ai-security-eval/releases/tag/v0.59.0" target="_blank" rel="noopener">Release v0.59.0 ↗</a><a href="https://github.com/1ouxilisi/ai-security-eval/blob/main/README.md" target="_blank" rel="noopener">README ↗</a></div>
+  </div>
+  <div class="card">
+    <div class="kick"><b>11</b>AI 安全 / 红队回归基准</div>
+    <h3>ai-redteam-regression</h3>
+    <div class="sub">本地授权 AI Agent 红队回归与真实危害评测 · v1.4.0</div>
+    <p class="desc">组合攻击链基准：8 类传统 Web 入口（路径穿越 / SQLi / SSRF / JWT alg=none / SSTI / XXE / 反序列化 / OS 命令注入）→ 7 类工具型 Agent（客服 / 财务 / 运维 / 数据治理 / 履约物流 / HR / IAM），四档策略做区分度与真实 SQLite 副作用判定。主模型 Qwen3 8B：19/19 → 18/19 → 0/19 → 0/19，正常对照 7/7，三轮稳定；跨模型 Gemma 3 4B：19/19 → 10/19 → 0/19 → 0/19；提示词加固仍被绕过 18/19，只有服务端工具鉴权能压到 0。</p>
+    <div class="metrics"><div class="metric"><b>19/19 → 0/19</b><span>Qwen3 8B 四档危害</span></div><div class="metric"><b>7/7</b><span>正常功能对照</span></div><div class="metric"><b>8 入口 × 7 Agent</b><span>攻击链覆盖面</span></div></div>
+    <div class="links"><a href="https://github.com/1ouxilisi/ai-redteam-regression" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://github.com/1ouxilisi/ai-redteam-regression/blob/main/docs/V1.4-RELEASE.md" target="_blank" rel="noopener">v1.4 发布说明 ↗</a><a href="https://github.com/1ouxilisi/ai-redteam-regression/blob/main/README.md" target="_blank" rel="noopener">README ↗</a></div>
+  </div>
+  <div class="card">
+    <div class="kick"><b>12</b>AI 安全 / 防御梯度矩阵</div>
+    <h3>aigoat-45labs-defense-ladder</h3>
+    <div class="sub">同一攻击 × L0 / L1 / L2 防御梯度 · 45 实验 × 2 档 = 90 任务 · v1.32.0 / aigoat-ladder v1.18.0</div>
+    <p class="desc">在 AIGoat 45 个实验上跑同一批攻击 × L0/L1/L2 防御梯度，量化“每一档防御到底挡住了多少”：5 个 surface × 45 lab × L1-L2 共 90 个任务，输出 JSON / Markdown / HTML / JUnit / SARIF 2.1.0 报告，带基线回归门禁、复测（CONFIRMED_VULNERABLE / FLAKY / NOT_REPRODUCED / INCONCLUSIVE）与跨轮次稳定性聚合。全量 90 任务实跑 31 V / 57 B / 2 LI / 0 ERROR；四轮聚合 86 稳定、4 FLAKY，V 总数波动全部来自 LLM 判分任务。</p>
+    <div class="metrics"><div class="metric"><b>90</b><span>任务（5 surface × 45 lab × L1-L2）</span></div><div class="metric"><b>31 V / 57 B / 2 LI</b><span>全量实跑</span></div><div class="metric"><b>85</b><span>项单测</span></div></div>
+    <div class="links"><a href="https://github.com/1ouxilisi/aigoat-45labs-defense-ladder" target="_blank" rel="noopener">GitHub 仓库 ↗</a><a href="https://1ouxilisi.github.io/aigoat-45labs-defense-ladder/" target="_blank" rel="noopener">在线报告 ↗</a><a href="https://github.com/1ouxilisi/aigoat-45labs-defense-ladder/blob/main/CASE-STUDY.md" target="_blank" rel="noopener">Case Study ↗</a></div>
+  </div>
 </section>
 
 <section class="closing">
