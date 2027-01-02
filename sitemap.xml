@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://1ouxilisi.github.io/</loc></url>
-  <url><loc>https://1ouxilisi.github.io/portfolio-en.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/eval.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/services.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/services-en.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/resume-zh.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/resume-en.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/portfolio-links.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/case-study-ecommerce.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/ai-video.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/ai-video-en.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/videos/</loc></url>
-  <url><loc>https://1ouxilisi.github.io/videos/taskpilot.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/videos/spruce.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/videos/leadflow.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/llm-serving-bench.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/rag-eval-article.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/rag-eval-audit.html</loc></url>
-  <url><loc>https://1ouxilisi.github.io/rag-eval-sample-report.html</loc></url>
+  <url><loc>https://1ouxilisi.github.io/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/portfolio-en.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/eval.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/services.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/services-en.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/resume-zh.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/resume-en.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/portfolio-links.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/case-study-ecommerce.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/ai-video.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/ai-video-en.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/videos/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/videos/taskpilot.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/videos/spruce.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/videos/leadflow.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/llm-serving-bench.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/rag-eval-article.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/rag-eval-audit.html</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://1ouxilisi.github.io/rag-eval-sample-report.html</loc><lastmod>2027-01-02</lastmod></url>
   <url><loc>https://1ouxilisi.github.io/doc-extraction-lite/</loc></url>
   <url><loc>https://1ouxilisi.github.io/samples/fdroid-report.html</loc></url>
   <url><loc>https://1ouxilisi.github.io/powerline/</loc></url>
@@ -28,5 +28,5 @@
   <url><loc>https://1ouxilisi.github.io/powerline/insulator_batch/</loc></url>
   <url><loc>https://1ouxilisi.github.io/powerline/robustness/</loc></url>
   <url><loc>https://1ouxilisi.github.io/powerline/sequence/</loc></url>
-  <url><loc>https://1ouxilisi.github.io/portfolio-archive.html</loc></url>
+  <url><loc>https://1ouxilisi.github.io/portfolio-archive.html</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>
