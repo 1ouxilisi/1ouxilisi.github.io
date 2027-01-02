@@ -1,0 +1,51 @@
+name: Fix resume CI marker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/fix-resume-ci.yml
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fix HTML and rebuild resumes
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('resume-zh.html', 'resume-en.html'):
+              p = Path(name)
+              s = p.read_bytes().decode('utf-8')
+              s = s.replace('+ CI + CI', '+ CI')
+              p.write_bytes(s.encode('utf-8'))
+          PY
+          BROWSER=""
+          for c in google-chrome google-chrome-stable chromium chromium-browser; do
+            if command -v "$c" >/dev/null 2>&1; then BROWSER="$c"; break; fi
+          done
+          [ -n "$BROWSER" ]
+          echo "browser: $BROWSER"
+          for pair in "resume-zh.html:resume.pdf" "resume-en.html:resume-en.pdf"; do
+            src="${pair%%:*}"; out="${pair##*:}"
+            "$BROWSER" --headless=new --disable-gpu --no-sandbox --no-first-run \
+              --no-default-browser-check --user-data-dir="${TMPDIR:-/tmp}/pdf-profile-$$" \
+              --window-size=1280,900 --no-pdf-header-footer --virtual-time-budget=15000 \
+              --print-to-pdf="$out" "file://$(pwd)/$src" >/dev/null 2>&1
+            echo "ok: $out"
+          done
+          pdftotext resume.pdf - | grep -q '+ CI + CI' && exit 1 || true
+          pdftotext resume-en.pdf - | grep -q '+ CI + CI' && exit 1 || true
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resume-zh.html resume-en.html resume.pdf resume-en.pdf
+          git diff --cached --quiet && exit 0
+          git commit -m "docs(site): fix duplicate CI marker in resumes"
+          git push
