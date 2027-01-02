@@ -1,0 +1,60 @@
+name: Sync site release metadata
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/sync-site-release.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply release metadata sync
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          files = ['index.html', 'portfolio-en.html', 'eval.html', 'portfolio-links.html', 'services.html', 'services-en.html', 'resume-zh.html', 'resume-en.html']
+          for name in files:
+              p = Path(name)
+              s = p.read_bytes().decode('utf-8')
+              s = s.replace('rag-guard-v1.22.0', 'rag-guard-v1.38.1')
+              s = s.replace('rag-guard v1.22.0', 'rag-guard v1.38.1')
+              s = s.replace('v1.22.0', 'v1.38.1')
+              s = s.replace('403 条离线测试', '448 passed + 333 subtests')
+              s = s.replace('403 离线测试', '448 passed + 333 subtests')
+              s = s.replace('403 测试', '448 passed + 333 subtests')
+              s = s.replace('403 offline tests', '448 passed + 333 subtests')
+              s = s.replace('403 tests', '448 passed + 333 subtests + CI' if name.startswith('resume-') else '448 passed + 333 subtests')
+              s = s.replace('subtests的红队靶场', 'subtests 的红队靶场')
+              if name == 'eval.html':
+                  s = s.replace('<b>403</b><span>离线测试</span>', '<b>448</b><span>passed + 333 subtests</span>')
+                  s = re.sub(r'<p class="desc">24 个注入变体.*?Newcombe–Wilson 95% CI）。</p>', '<p class="desc">24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）。无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；路径白名单、读侧脱敏、结构化出口白名单才防得住。rag-guard v1.38.1：入库扫描、工具最小权限、输出 DLP、fail-closed 中间件、MCP 2.x 兼容、告警与审计链；448 passed + 333 subtests、705 条对抗性模糊测试、eval-compare/v1 回归门禁（SARIF、BH 校正、Newcombe–Wilson 95% CI）。</p>', s, flags=re.S)
+              if name == 'index.html':
+                  s = s.replace('已归档的早期 demo', '已归档或冻结的早期 demo')
+                  s = re.sub(r'<p class="desc">24 个注入变体.*?705 条对抗性模糊测试。</p>', '<p class="desc">24 个注入变体 × 8 档防御（D0–D7）× 4 个本地模型（3B–14B）：无防御读到越界密钥 211/240 = 87.9%、全链外带 117/240 = 48.8%；路径白名单、读侧脱敏、结构化出口白名单把外带压到 0%。含 Wilson 95% CI、Fisher 检验、SARIF 导出、回归门禁。另含 rag-guard v1.38.1 生产防护包：入库扫描、工具最小权限、输出 DLP、fail-closed 中间件、MCP 2.x 兼容、告警与审计链；448 passed + 333 subtests、705 条对抗性模糊测试。</p>', s, flags=re.S)
+              if name == 'portfolio-en.html':
+                  s = re.sub(r'<p class="desc">24 injection variants.*?705 adversarial fuzz cases.</p>', '<p class="desc">24 injection variants × 8 defence tiers (D0–D7) × 4 local models (3B–14B): undefended out-of-scope secret reads 211/240 = 87.9%, full-chain exfiltration 117/240 = 48.8%; path whitelist, read-side masking and structured output whitelist bring exfiltration to 0%. Includes Wilson 95% CI, Fisher tests, SARIF export and regression gate. Also ships rag-guard v1.38.1: ingest scanning, least-privilege tool allowlists, output DLP, fail-closed middleware, MCP 2.x compatibility, alerting and audit chains; 448 passed + 333 subtests and 705 adversarial fuzz cases.</p>', s, flags=re.S)
+              if name == 'portfolio-links.html':
+                  s = s.replace('已归档的早期 demo', '已归档或冻结的早期 demo')
+              p.write_bytes(s.encode('utf-8'))
+          PY
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html portfolio-en.html eval.html portfolio-links.html services.html services-en.html resume-zh.html resume-en.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "docs(site): sync rag-guard v1.38.1 and current test counts"
+          git push
